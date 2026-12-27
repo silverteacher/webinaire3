@@ -220,7 +220,7 @@ nav.steps a[aria-current] .pp{background:#fff3;color:#fff}
 .ctl button.main,.main{background:var(--or);color:#fff;font-weight:800}
 .ctl .note2{font-size:14px;color:var(--mut)}
 .dice{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.die{width:84px;height:84px;border-radius:18px;background:#0b2540;color:#fff;display:grid;place-items:center;font:800 46px Outfit,sans-serif;box-shadow:0 10px 24px -12px #0b2540}
+.die{width:170px;height:136px;position:relative;display:grid;place-items:center}.die img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.die b{position:relative;font:800 38px Outfit,sans-serif;color:#0b2540;background:#fffe;border-radius:999px;min-width:52px;height:52px;display:grid;place-items:center;margin-top:-10px;box-shadow:0 2px 8px #0003}
 .die.roll{animation:roll .6s ease-out}
 @keyframes roll{0%{transform:rotate(-200deg) scale(.6)}100%{transform:none}}
 .out{font-weight:700;font-size:clamp(17px,1.4vw,20px)}
@@ -263,7 +263,6 @@ body.part .anim-only{display:none!important}
 .membtn{display:inline-block;background:var(--or);color:#fff;font-weight:800;border-radius:10px;padding:10px 18px;text-decoration:none}
 .ctl2{display:grid;gap:6px}.ctl2 button{min-height:56px;font-size:18px}
 .mynotes{display:grid;gap:6px}.mynotes textarea{width:100%;border:2px solid var(--or);border-radius:12px;padding:10px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
-
 </style>
 </head>
 <body>
@@ -2595,6 +2594,7 @@ const MEMORY_URL="memo3.html";
 const IMG_JFK="jfk-1973.jpg";
 const IMG_JFK_DEFI="jfk-defi.jpg";
 const IMG_CERVEAU="cerveau.jpg";
+const IMG_DE="d20.png";
 
 /* ===================== LE LIVRE-JEU ===================== */
 const GAUGES=[["a","Attention"],["m","Motivation"],["e","Engagement"],["b","Bien-être"]];
@@ -2629,7 +2629,7 @@ const S=[
  links:[["Live Quiz (Forge des communs numériques)","https://live-quiz.forge.apps.education.fr"]],
  vote:{q:"Quelle activité choisissez-vous ?",o:[{t:"Un Kahoot sur tablettes, avec classement",go:"p8"},{t:"Live Quiz en mode cartes papier, scannées par l'enseignante",go:"p9"},{t:"Ardoises et questions orales, sans outil",go:"p10"},{t:"Une séance sans quiz, construite sur l'oral",go:"p10",pw:"ens",fx:{e:1}}]}},
 {id:"p8",n:8,nav:"§8",lieu:L1,t:"Le Kahoot",txt:["Les élèves crient de joie. Mais deux élèves en bas du classement se ferment."],fx:{m:2,b:-1},
- dice:{txt:"De 1 à 2, le wifi tombe et des notifications s'affichent. De 3 à 6, le quiz se déroule bien.",r:[[1,2,{a:-2},"Le wifi tombe, des notifications s'affichent."],[3,6,{a:1},"Le quiz se déroule bien."]]},go:"p11"},
+ dice:{role:"Une activité sur écran dépend aussi de la technique : le même choix peut bien ou mal tourner.",txt:"De 1 à 7, le wifi tombe et des notifications s'affichent. De 8 à 20, le quiz se déroule bien.",r:[[1,7,{a:-2},"Le wifi tombe, des notifications s'affichent."],[8,20,{a:1},"Le quiz se déroule bien."]]},go:"p11"},
 {id:"p9",n:9,nav:"§9",lieu:L1,t:"Les cartes Live Quiz",txt:["Les élèves lèvent leur carte, l'enseignante scanne la classe avec son téléphone.","Pas d'écran côté élèves, et un retour immédiat pour tous."],fx:{a:1,e:1},inv:"cartes",go:"p11"},
 {id:"p10",n:10,nav:"§10",lieu:L1,t:"Les ardoises",txt:["Tout le monde répond au même signal."],fx:{a:1,e:1},go:"p11"},
 {id:"p11",n:11,nav:"§11",lieu:L1,t:"Le verdict du CNESCO",reveal:true,
@@ -2644,7 +2644,7 @@ const S=[
 {id:"p13",n:13,nav:"§13",lieu:L2,t:"L'image inversée",txt:["On retrouve des images sources et le montage apparaît."],fx:{e:1},inv:"loupe",go:"p16"},
 {id:"p14",n:14,nav:"§14",lieu:L2,t:"La lecture latérale",txt:["Les élèves quittent la page et vérifient la source ailleurs, comme le font les vérificateurs professionnels (Wineburg et McGrew, 2019)."],fx:{e:1,a:1},inv:"lecture",go:"p16"},
 {id:"p15",n:15,nav:"§15",lieu:L2,t:"L'IA",txt:["La classe interroge une IA générative."],
- dice:{txt:"De 1 à 3, l'IA confirme l'image avec assurance. De 4 à 6, l'IA signale un probable montage, mais sans source.",r:[[1,3,{},"L'IA confirme l'image avec assurance.","p17"],[4,6,{},"L'IA signale un probable montage, mais sans source.","p16"]]},
+ dice:{role:"Une IA générative peut se tromper avec assurance, et sa réponse varie d'une fois à l'autre.",txt:"De 1 à 10, l'IA confirme l'image avec assurance. De 11 à 20, l'IA signale un probable montage, mais sans source.",r:[[1,10,{},"L'IA confirme l'image avec assurance.","p17"],[11,20,{},"L'IA signale un probable montage, mais sans source.","p16"]]},
  pwAct:{k:"doc",label:"Ouvrir le CDI : l'IA est confrontée aux sources du CDI, pas de dé",go:"p16"}},
 {id:"p17",n:17,nav:"§17",lieu:L2,t:"Impasse : l'intox circule",impasse:true,txt:["La classe a partagé l'image comme vraie et un parent écrit au collège.","Retournez au §12 et choisissez une autre méthode."],fx:{e:-1,b:-1},go:"p12"},
 {id:"p16",n:16,nav:"§16",lieu:L2,t:"La Charte et la feuille de route",reveal:true,img:IMG_JFK,fake:true,imgAlt:"La fausse une du New York Times",clues:["Kennedy est mort en 1963, dix ans avant cette date.","La légende parle du « President Kennedy », alors que l'article cite le président Richard Nixon, qui était bien en fonction en 1973.","Le 27 janvier 1973 était un samedi, pas un lundi.","Henry Kissinger n'est devenu secrétaire d'État qu'en septembre 1973."],
@@ -2666,7 +2666,7 @@ const S=[
 {id:"p19",n:19,nav:"§19",lieu:L3,t:"Que fait le CPE ?",txt:["Il est 22 h 45 et l'internat ne dort pas."],
  vote:{q:"Que décidez-vous ?",o:[{t:"Ramasser les téléphones à 22 h",go:"p20"},{t:"Instaurer un temps calme co-construit avec les internes",go:"p21"},{t:"Ne rien changer, c'est leur temps libre",go:"p22"},{t:"Lancer un défi sommeil avec les internes et l'infirmière",go:"p21",need:"sommeil",fx:{b:1}},{t:"Réunir le CVL",go:"p21",pw:"cpe"}]}},
 {id:"p20",n:20,nav:"§20",lieu:L3,t:"Le ramassage",txt:["Les téléphones sont rangés dans une boîte au bureau des surveillants."],fx:{b:1,m:-1},
- dice:{txt:"De 1 à 2, un interne cachait un second téléphone et la confiance se dégrade.",r:[[1,2,{b:-1},"Un interne cachait un second téléphone : la confiance se dégrade."],[3,6,{},"La soirée se passe sans incident."]]},go:"p27"},
+ dice:{role:"Une interdiction peut être contournée : son effet n'est jamais garanti.",txt:"De 1 à 7, un interne cachait un second téléphone et la confiance se dégrade.",r:[[1,7,{b:-1},"Un interne cachait un second téléphone : la confiance se dégrade."],[8,20,{},"La soirée se passe sans incident."]]},go:"p27"},
 {id:"p21",n:21,nav:"§21",lieu:L3,t:"Le temps calme co-construit",txt:["Les internes proposent eux-mêmes des activités : lecture, jeux de société, musique."],fx:{b:2,e:1},inv:"charte",go:"p27"},
 {id:"p22",n:22,nav:"§22",lieu:L3,t:"Rien ne change",txt:["Les lumières s'éteignent vers une heure du matin."],fx:{b:-2,a:-1},go:"p27"},
 {id:"p27",n:27,nav:"§27",lieu:L3,t:"Dormir pour apprendre",reveal:true,
@@ -2681,7 +2681,7 @@ const S=[
  apport:["Le cadre national suspend déjà les notifications de l'ENT de 20 h à 7 h et le week-end : un établissement peut aller plus loin (enquête de La Brèche).","Aucune de ces mesures n'a encore été évaluée : une décision locale doit prévoir son évaluation."],
  pwAct:{k:"dir",label:"Faire voter la mesure en CA après consultation du CVC ou du CVL",fx:{b:1}}},
 {id:"p42",n:42,nav:"§42",lieu:LCA,t:"Le retour au papier",txt:["Les élèves respirent, mais des familles se plaignent d'être moins informées.","L'affichage des absences dans le hall demande une nouvelle organisation à la vie scolaire."],fx:{b:2,m:-1},
- dice:{txt:"De 1 à 2, un groupe de parents saisit l'inspection académique.",r:[[1,2,{b:-1},"Un groupe de parents saisit l'inspection académique."],[3,6,{},"Les familles s'adaptent."]]},rc:"Informer n'est pas surveiller.",go:"p28"},
+ dice:{role:"Une décision locale peut susciter des réactions imprévues.",txt:"De 1 à 7, un groupe de parents saisit l'inspection académique.",r:[[1,7,{b:-1},"Un groupe de parents saisit l'inspection académique."],[8,20,{},"Les familles s'adaptent."]]},rc:"Informer n'est pas surveiller.",go:"p28"},
 {id:"p43",n:43,nav:"§43",lieu:LCA,t:"La trêve des notes",txt:["Les notes restent consultables, mais le rythme se calme."],fx:{b:1,a:1},inv:"treve",rc:"Informer n'est pas surveiller.",go:"p28"},
 {id:"p44",n:44,nav:"§44",lieu:LCA,t:"Pronote inchangé",txt:["Les familles sont rassurées, mais l'angoisse de la moyenne demeure."],fx:{m:1,b:-1},rc:"Informer n'est pas surveiller.",go:"p28"},
 {id:"p28",n:28,nav:"§28",lieu:L4,t:"Le projet créatif",
@@ -2782,7 +2782,7 @@ function majority(){const s=S[cur];const{c}=counts('v'+s.id,s.vote.o.length);con
 function usePower(){const s=S[cur],p=s.pwAct;if(!ANIM||!p)return;const st=game();if(st.pw[p.k])return msg('Ce pouvoir a déjà été utilisé.');
   pushHist(st);st.pw[p.k]=true;if(p.go){enter(st,p.go,p.fx);saveGame(st);go(IDX[p.go])}else{addFx(st,p.fx);saveGame(st)}}
 function roll(){const s=S[cur];if(!ANIM||!s.dice)return;const st=game();if(st.dice&&st.dice.s===s.id)return;
-  pushHist(st);const v=1+Math.floor(Math.random()*6);const r=s.dice.r.find(x=>v>=x[0]&&v<=x[1]);addFx(st,r[2]);st.dice={s:s.id,v,txt:r[3],go:r[4]||null,at:Date.now()};saveGame(st)}
+  pushHist(st);const v=1+Math.floor(Math.random()*20);const r=s.dice.r.find(x=>v>=x[0]&&v<=x[1]);addFx(st,r[2]);st.dice={s:s.id,v,txt:r[3],go:r[4]||null,at:Date.now()};saveGame(st)}
 function cont(){const s=S[cur];const st=game();
   if(s.dice){const d=st.dice&&st.dice.s===s.id?st.dice:null;if(!d)return msg("Lancez d'abord le dé.");if(d.go){pushHist(st);enter(st,d.go);saveGame(st);return go(IDX[d.go])}}
   if(s.comptes){const g=st.g,to=g.b+g.e>=14?'p38':g.a>g.m?'p39':'p40';pushHist(st);enter(st,to);saveGame(st);return go(IDX[to])}
@@ -2889,8 +2889,8 @@ function qcmHTML(s){const q=s.qcm,st=game(),rv=!!(st.rev&&st.rev[q.id]),{a,c,tot
   return h+(s.mod?'':nextHTML(s))+`<p class="msg" id="msg"></p></section>`}
 function toggleRev(){const s=S[cur];if(!ANIM||!s.qcm)return;const st=game();st.rev=Object.assign({},st.rev||{});if(st.rev[s.qcm.id])delete st.rev[s.qcm.id];else st.rev[s.qcm.id]=true;saveGame(st)}
 function diceHTML(s){const st=game(),d=st.dice&&st.dice.s===s.id?st.dice:null;
-  return `<section class="mod" aria-live="polite"><p class="tag">Le dé</p><h2>${d?'Le sort en est jeté':'Un imprévu ?'}</h2><p>${esc(s.dice.txt)}</p>
-  <div class="dice"><div class="die${d&&Date.now()-d.at<4000?' roll':''}">${d?d.v:'?'}</div>${d?`<div><p class="out">${esc(d.txt)}</p>${fxHTML(s.dice.r.find(x=>d.v>=x[0]&&d.v<=x[1])[2])}</div>`:''}</div>
+  return `<section class="mod" aria-live="polite"><p class="tag">Le dé</p><h2>${d?'Le sort en est jeté':'Un imprévu ?'}</h2>${s.dice.role?`<p><b>${esc(s.dice.role)}</b></p>`:''}<p>${esc(s.dice.txt)}</p>
+  <div class="dice"><div class="die${d&&Date.now()-d.at<4000?' roll':''}"><img src="${esc(IMG_DE)}" alt=""><b>${d?d.v:'?'}</b></div>${d?`<div><p class="out">${esc(d.txt)}</p>${fxHTML(s.dice.r.find(x=>d.v>=x[0]&&d.v<=x[1])[2])}</div>`:''}</div>
   ${ANIM?`<div class="ctl">${d?`<button class="main" id="bCont">Continuer → §${S[IDX[d.go||s.go]].n}</button>`:`<button class="main" id="bRoll">Lancer le dé</button><span class="note2">Touche D</span>`}</div>`:`<p class="msg">${d?'':'L\'animatrice lance le dé…'}</p>`}
   ${powerHTML(s)}<p class="msg" id="msg"></p></section>`}
 function nextHTML(s){if(!ANIM)return '';const st=game();
