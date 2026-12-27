@@ -289,7 +289,7 @@ body.part .anim-only{display:none!important}
 </div>
 <div class="sharetip" id="sharetip" hidden></div>
 <div class="keyhelp" id="keyhelp" hidden><div class="khc"><b>Raccourcis clavier (écran animatrice)</b><dl>
-<dt>→ ou espace</dt><dd>suivant : ouvre un défi, affiche la correction, applique le vote majoritaire, lance le dé ou continue (les activités facultatives sont sautées)</dd><dt>←</dt><dd>paragraphe précédent sur le chemin</dd>
+<dt>→ ou espace</dt><dd>suivant : ouvre un défi, affiche la correction, applique le vote majoritaire, lance le dé ou continue (les activités facultatives sont sautées)</dd><dt>←</dt><dd>étape précédente du paragraphe (scène, gros plan, réponses…), puis paragraphe précédent</dd>
 <dt>V</dt><dd>appliquer le choix majoritaire</dd><dt>R</dt><dd>afficher ou masquer la réponse d'un QCM ou les réponses d'un mur</dd><dt>D</dt><dd>lancer le dé</dd><dt>U</dt><dd>annuler le dernier choix</dd>
 <dt>M</dt><dd>mode partage : cacher ou réafficher les commandes</dd><dt>F</dt><dd>plein écran</dd><dt>H</dt><dd>afficher ou fermer cette aide</dd></dl><p>Cliquez d'abord une fois dans la page pour que le clavier agisse sur elle.</p></div></div>
 
@@ -2866,11 +2866,15 @@ const revd=k=>!!(game().rev||{})[k];
 const optOn=s=>!s.opt||revd('opt:'+s.id);
 const ansOn=s=>!s.after||revd('ans:'+s.id);
 function setRev(k,v){const st=game();st.rev=Object.assign({},st.rev||{});if(v)st.rev[k]=true;else delete st.rev[k];saveGame(st)}
+const stageKeys=s=>[s.defi&&s.defi.zoom?'zoom:'+s.id:null,s.defi?'open:'+s.id:null,s.mod&&s.mod.type==='wall'&&s.vote?'wall:'+s.mod.id:null,s.opt?'opt:'+s.id:null,s.after?'ans:'+s.id:null].filter(Boolean);
+function resetStages(s){if(!ANIM)return;const ks=stageKeys(s);const st=game();if(!ks.some(k=>(st.rev||{})[k]))return;st.rev=Object.assign({},st.rev);ks.forEach(k=>delete st.rev[k]);saveGame(st)}
+function stageBack(s){const ks=stageKeys(s).filter(k=>revd(k));if(!ks.length)return false;setRev(ks[ks.length-1],false);return true}
 const zoomed=s=>!(s.defi&&s.defi.zoom)||revd('zoom:'+s.id);
 const opened=s=>!s.defi||!!(game().rev||{})['open:'+s.id];
 const qrev=s=>!s.qcm||!!(game().rev||{})[s.qcm.id];
 function openDefi(){const s=S[cur];if(!ANIM||!s.defi)return;const st=game();st.rev=Object.assign({},st.rev||{});st.rev['open:'+s.id]=true;saveGame(st)}
 function imgHTML(s){if(!s.img)return '';return `<figure class="pic${s.fake?' fake':''}"><img src="${esc(s.img)}" alt="${esc(s.imgAlt||'')}" loading="lazy">${s.fake?'<span class="stamp">FAUX</span>':''}</figure>${s.clues&&qrev(s)?`<div class="apport"><b>Les indices du faux</b><ul>${s.clues.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>`:''}`}
+const zoomPic=s=>`<figure class="pic"><img src="${esc(s.defi.zoom.img)}" alt="${esc(s.defi.zoom.alt)}"></figure><p class="msg"><a href="${esc(s.img)}" target="_blank" rel="noopener">🔍 Voir la une en grand</a></p>`;
 const phHTML=s=>s.ph?`<figure class="pic"><img src="${esc(s.ph[0])}" alt="${esc(s.ph[1])}" loading="lazy"><figcaption class="msg">${s.phCap?esc(s.phCap)+' · ':''}Image générée par IA</figcaption></figure>`:'';
 function sceneHTML(s){const st=game();
   if(!opened(s)&&!zoomed(s)){const z=s.defi.zoom;return `<section class="scene"><p class="kick">${esc(s.lieu)}</p><h1><span class="num">§${s.n}</span> · ${esc(s.defi.t)}</h1><p>${esc(z.txt)}</p><figure class="pic"><img src="${esc(z.img)}" alt="${esc(z.alt)}"></figure></section>`}
@@ -2878,13 +2882,13 @@ function sceneHTML(s){const st=game();
   const num=s.n?`<span class="num">§${s.n}</span> · `:s.nav.startsWith('§')?`<span class="num">${esc(s.nav)}</span> · `:'';
   let h=`<section class="scene${s.fin?' end3':''}"><p class="kick">${esc(s.lieu)}</p><h1>${num}${esc(s.t)}</h1>`;
   /* téléphones : une phrase seulement, le détail reste sur l'écran de l'animatrice */
-  if(!ANIM){const t=s.short||(s.txt&&s.txt[0]);if(t)h+=`<p>${esc(t)}</p>`;h+=imgHTML(s)+phHTML(s);if(s.fin&&s.jeanne)h+=`<div class="rcard"><small>Et Jeanne ?</small>${esc(s.jeanne)}</div>`;if(s.phImg)h+=`<figure class="pic"><img src="${esc(s.phImg)}" alt="${esc(s.phAlt||'')}"></figure>`;if(s.notes)h+=`<div class="mynotes"><label for="ntxt"><b>📝 Mes notes</b> · ${esc(s.notes.q)}</label><textarea id="ntxt" data-nid="${esc(s.notes.id)}" rows="5" placeholder="Vos repérages (gardés sur ce téléphone, copiés dans le récap final)">${esc(notes[s.notes.id]||'')}</textarea><p class="msg" id="nmsg2"></p></div>`;if(s.fx||s.inv)h+=fxHTML(s.fx,s.inv);if(flash)h+=`<div class="won">${ico(flash,'lg')}</div>`;if(s.rc&&qrev(s))h+=`<div class="rcard"><small>Carte ressource gagnée</small>${esc(s.rc)}</div>`;
+  if(!ANIM){const t=s.short||(s.txt&&s.txt[0]);if(t)h+=`<p>${esc(t)}</p>`;h+=(s.defi&&s.defi.zoom&&s.vote&&wallRev(s.mod))?zoomPic(s):imgHTML(s)+phHTML(s);if(s.fin&&s.jeanne)h+=`<div class="rcard"><small>Et Jeanne ?</small>${esc(s.jeanne)}</div>`;if(s.phImg)h+=`<figure class="pic"><img src="${esc(s.phImg)}" alt="${esc(s.phAlt||'')}"></figure>`;if(s.notes)h+=`<div class="mynotes"><label for="ntxt"><b>📝 Mes notes</b> · ${esc(s.notes.q)}</label><textarea id="ntxt" data-nid="${esc(s.notes.id)}" rows="5" placeholder="Vos repérages (gardés sur ce téléphone, copiés dans le récap final)">${esc(notes[s.notes.id]||'')}</textarea><p class="msg" id="nmsg2"></p></div>`;if(s.fx||s.inv)h+=fxHTML(s.fx,s.inv);if(flash)h+=`<div class="won">${ico(flash,'lg')}</div>`;if(s.rc&&qrev(s))h+=`<div class="rcard"><small>Carte ressource gagnée</small>${esc(s.rc)}</div>`;
     if(s.after)h+=ansOn(s)?`<div class="rcard" style="border-style:solid"><small>La réponse</small>${esc(ENIGME.o[ENIGME.ok])}</div><p>${esc(s.txt[0])}</p>`:'';if(s.opt&&optOn(s))h+=`<p><b>${esc(s.opt.label)} :</b> ${esc(s.opt.txt)}</p>`;return h+`</section>`}
   if(s.after&&!ansOn(s)){h+=`<p>${esc(s.short)}</p>`;return h+`</section>`}
   if(s.after)h+=`<div class="rcard" style="border-style:solid"><small>La réponse</small>${esc(ENIGME.o[ENIGME.ok])}</div>`;
   (s.txt||[]).forEach(p=>h+=`<p>${esc(p)}</p>`);
   if(s.opt&&optOn(s))h+=`<p><b>${esc(s.opt.label)} :</b> ${esc(s.opt.txt)}</p>`;
-  h+=imgHTML(s)+phHTML(s);
+  h+=(s.defi&&s.defi.zoom&&s.vote&&wallRev(s.mod))?zoomPic(s):imgHTML(s)+phHTML(s);
   if(s.fx||s.inv)h+=fxHTML(s.fx,s.inv);
   if(s.apport&&qrev(s))h+=`<div class="apport"><b>Ce que dit la recherche, ce que dit le cadre</b><ul>${s.apport.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
   if(s.yt!==undefined)h+=videoHTML(s);
@@ -2978,7 +2982,7 @@ function modHTML(s){const m=s.mod;let h=`<section class="mod" aria-live="polite"
     if(!ANIM)h+=`<div class="choice">${m.o.map((o,i)=>`<button data-ans="${i}" data-pid="${m.id}" aria-pressed="${my===i}">${esc(o)}</button>`).join('')}</div>`;
     if(ANIM||Number.isInteger(my))h+=barsHTML(m.id,m.o,!s.cmp);
     if(s.cmp&&(ANIM||Number.isInteger(my))){h=h.replace(/<div class="bars">/,'<div class="cmp"><div><h3>Maintenant</h3><div class="bars">');h+=`</div><div><h3>Au §1</h3>${barsHTML(s.cmp,m.o,false)}</div></div>`}}
-  if(m.type==='wall'){const rvw=wallRev(m),nw=items(m.id).length;h+=`${s.jury?'':`<p class="tag">Mur des réponses</p><h2>${esc(m.q)}</h2>`}<form class="add" id="add"><input id="inp" maxlength="280" placeholder="Votre réponse…" aria-label="Votre réponse" autocomplete="off"><button id="send" disabled>Envoyer ➤</button></form>${rvw?wallHTML(m.id):`<div class="empty"><b style="font-size:1.6em;color:var(--ink)">${nw}</b><br>réponse${nw>1?'s':''} reçue${nw>1?'s':''}. ${ANIM?'Elles restent masquées sur tous les écrans.':'Les réponses seront affichées par l\'animatrice.'}</div>`}${ANIM?`<div class="ctl"><button class="${rvw?'':'main'}" id="bRevW">${rvw?'Masquer les réponses':'Révéler les réponses'}</button><span class="note2">Touche R</span></div>`:''}`}
+  if(m.type==='wall'){const rvw=wallRev(m)||!!(s.defi&&s.defi.showMod),nw=items(m.id).length;h+=`${s.jury?'':`<p class="tag">Mur des réponses</p><h2>${esc(m.q)}</h2>`}<form class="add" id="add"><input id="inp" maxlength="280" placeholder="Votre réponse…" aria-label="Votre réponse" autocomplete="off"><button id="send" disabled>Envoyer ➤</button></form>${rvw?wallHTML(m.id):`<div class="empty"><b style="font-size:1.6em;color:var(--ink)">${nw}</b><br>réponse${nw>1?'s':''} reçue${nw>1?'s':''}. ${ANIM?'Elles restent masquées sur tous les écrans.':'Les réponses seront affichées par l\'animatrice.'}</div>`}${ANIM?`<div class="ctl"><button class="${rvw?'':'main'}" id="bRevW">${rvw?'Masquer les réponses':'Révéler les réponses'}</button><span class="note2">Touche R</span></div>`:''}`}
   if(s.after&&ANIM&&!ansOn(s))h+=`<div class="ctl"><button class="main" id="bAns">Révéler la réponse</button><span class="note2">Touche →</span></div>`;
   if(s.epreuve)h+=`<p class="tag">Points du labo</p>`+ptsHTML();
   if(!s.vote&&ansOn(s)&&opened(s))h+=nextHTML(s);
@@ -3075,7 +3079,7 @@ const fromHash=()=>{const i=S.findIndex(s=>'#'+s.id===location.hash);return i<0?
 /* Suivant : selon le paragraphe, appliquer le vote, lancer le dé ou continuer */
 function next(){const s=S[cur];if(s.wait)return go(IDX.p1);if(!zoomed(s))return setRev('zoom:'+s.id,true);if(!opened(s))return openDefi();if(s.vote&&s.mod&&!wallRev(s.mod))return revWall();if(s.qcm&&!qrev(s))return toggleRev();if(s.after&&!ansOn(s))return setRev('ans:'+s.id,true);if(s.vote){const{bi,best}=majority();if(bi>=0&&best>0)return choose(bi);return msg('Aucun vote pour l\'instant : utilisez les boutons « Aller au § ».')}
   if(s.dice){const st=game();if(!(st.dice&&st.dice.s===s.id))return roll()}cont()}
-function prev(){const st=game();const p=st.path;const i=p.lastIndexOf(S[cur].id);if(i>0)return go(IDX[p[i-1]]);go(cur-1)}
+function prev(){if(ANIM&&stageBack(S[cur]))return;const st=game();const p=st.path;const i=p.lastIndexOf(S[cur].id);if(i>0)return go(IDX[p[i-1]]);go(cur-1)}
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.ans!==undefined){if(S[cur].vote&&b.dataset.pid==='v'+S[cur].id&&!canVote(S[cur]))return;answer(b.dataset.pid,+b.dataset.ans);setIn(['answers',b.dataset.pid,me],{v:+b.dataset.ans,at:Date.now()});render();return}
@@ -3110,7 +3114,7 @@ document.addEventListener('keydown',e=>{if(!ANIM||e.target.matches('input,textar
   else if(k==='r')toggleRev();else if(k==='v'){if(S[cur].vote)next()}else if(k==='d')roll();else if(k==='u')undo();
   else if(k==='m')setShare(!shareOn);else if(k==='f')$('#fs').click();
   else if(k==='h'||k==='?'){const x=$('#keyhelp');x.hidden=!x.hidden}else if(k==='escape')$('#keyhelp').hidden=true});
-window.addEventListener('hashchange',()=>{if(ANIM)go(fromHash())});
+window.addEventListener('hashchange',()=>{if(ANIM){const i=fromHash();if(i!==cur){go(i);resetStages(S[i])}}});
 $('#hdate').textContent=DATE_WEBINAIRE;
 if(ANIM){$('#keys').hidden=false;$('#keyhelp').onclick=()=>{$('#keyhelp').hidden=true};$('#share').hidden=false;$('#share').onclick=()=>setShare(true);$('#dlqr').hidden=false;$('#rstall').hidden=false;$('#bCarte').hidden=false;if(shareOn)document.body.classList.add('share')}
 else document.body.classList.add('part');
