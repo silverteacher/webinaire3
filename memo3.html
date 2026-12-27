@@ -37,18 +37,24 @@ header p{margin:2px 0 0;opacity:.85}
 .card .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.8,.2,1.15)}
 .card.up .in{transform:rotateY(180deg)}
 .card .b,.card .f{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;overflow:hidden}
-.card .b{background:linear-gradient(145deg,var(--c),color-mix(in srgb,var(--c) 55%,#0b2540));box-shadow:0 6px 0 color-mix(in srgb,var(--c) 50%,#0b2540),0 14px 26px #0b254033;align-items:center;justify-content:center;color:#fff}
+.card .b{--k:#24507f;background:linear-gradient(145deg,var(--k),color-mix(in srgb,var(--k) 55%,#0b2540));box-shadow:0 6px 0 color-mix(in srgb,var(--k) 50%,#0b2540),0 14px 26px #0b254033;align-items:center;justify-content:center;color:#fff;transition:visibility 0s .22s,background .3s}
+.card.up .b{visibility:hidden}
+.grid.fam .card .b{--k:var(--c)}
+.card .b .q{position:relative;z-index:1;width:clamp(44px,6vw,64px);height:clamp(44px,6vw,64px);border-radius:50%;display:grid;place-items:center;background:#ffffff1f;border:2px solid #ffffff66;font-weight:800;font-size:clamp(24px,3.4vw,34px);text-shadow:0 2px 3px #0006}
+.card .b em,.card .b small{display:none}.grid.fam .card .b em,.grid.fam .card .b small{display:block}.grid.fam .card .b .q{display:none}
 .card .b:before{content:"";position:absolute;inset:8px;border:2px dashed #ffffff55;border-radius:12px}
 .card .b:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,#ffffff10 0 10px,transparent 10px 20px)}
-.card .b em{font-style:normal;font-size:clamp(26px,4vw,40px);filter:drop-shadow(0 3px 4px #0005);position:relative;z-index:1}
+.card .b em{font-style:normal;font-size:clamp(26px,4vw,40px);text-shadow:0 3px 4px #0005;position:relative;z-index:1}
 .card .b small{position:relative;z-index:1;font-weight:700;font-size:clamp(11px,1.3vw,14px);opacity:.95;margin-top:4px;text-transform:uppercase;letter-spacing:.06em}
-.card .f{transform:rotateY(180deg);background:#fff;border:3px solid var(--c);box-shadow:0 6px 0 color-mix(in srgb,var(--c) 40%,#fff),0 14px 26px #0b254026;padding:10px 12px;text-align:left;gap:4px}
-.card .f small{font-weight:800;color:var(--c);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.card .f{transform:rotateY(180deg);background:#fff;border:3px solid #c9d4e0;box-shadow:0 6px 0 #c9d4e0,0 14px 26px #0b254026;padding:10px 12px;text-align:left;gap:4px}
+.card .f small{font-weight:800;color:var(--c);font-size:12px;text-transform:uppercase;letter-spacing:.05em;visibility:hidden}.card.done .f small{visibility:visible}
+.card.done .f{border-color:var(--c);box-shadow:0 6px 0 color-mix(in srgb,var(--c) 40%,#fff),0 14px 26px #0b254026}
 .card .f strong{font-size:clamp(13px,1.5vw,17px);line-height:1.2}
 .card .f span{font-size:clamp(11px,1.15vw,13px);color:var(--mut);margin-top:auto}
 .card.done .f{background:color-mix(in srgb,var(--c) 12%,#fff)}
 .card.done .f:after{content:"✓";position:absolute;right:10px;top:6px;font-weight:800;color:var(--green);font-size:20px}
 .card.bad .in{animation:shake .45s}
+.grid.peek .card .in{transform:rotateY(180deg)}.grid.peek .card .b{visibility:hidden}
 .card.glow .b{box-shadow:0 0 0 4px #ffd166,0 0 30px 8px #ffd166aa,0 6px 0 #b8860b}
 .card.pop .in{animation:pop .5s}
 @keyframes shake{0%,100%{transform:rotateY(180deg) translateX(0)}25%{transform:rotateY(180deg) translateX(-8px)}75%{transform:rotateY(180deg) translateX(8px)}}
@@ -79,7 +85,7 @@ body.embed header{padding:10px 0}body.embed h1{font-size:24px}body.embed header 
 </head>
 <body>
 <header><div class="wrap">
-<div><h1>Le memory du labo</h1><p>Trois niveaux, de plus en plus de cartes. Chaque paire est reliée par une idée de la formation.</p></div>
+<div><h1>Le memory du labo</h1><p>Trois niveaux, de plus en plus de cartes. Mémorisez-les pendant l'aperçu, puis retrouvez les paires reliées par une idée.</p></div>
 <div class="stats"><div><b id="sLvl">1</b>niveau</div><div><b id="sPairs">0/4</b>paires</div><div><b id="sTries">0</b>essais</div><div><b id="sTime">0:00</b>temps</div></div>
 </div></header>
 <div class="wrap">
@@ -109,7 +115,7 @@ const PAIRS=[
 {id:9,ah:"La loi",bh:"Ce que dit l\'article",kind:"Texte officiel et ce qu'il prévoit",a:"Article L. 511-5 du code de l'éducation",b:"Portable interdit jusqu'au lycée depuis 2026",link:"Le téléphone portable est interdit à l'école, au collège et, depuis la rentrée 2026, au lycée (article L. 511-5 du code de l'éducation), avec des dérogations prévues par le règlement intérieur. Le « portable en pause » est généralisé dans les collèges et lycées. Les mises à jour de l'ENT sont suspendues de 20 h à 7 h et du vendredi 20 h au lundi 7 h.",src:"Éduscol, « Interdiction du téléphone portable et numérique raisonné ».",tag:"etabli"},
 {id:10,ah:"Deux textes de cadrage",bh:"L\'esprit critique, mission de l\'École",kind:"Texte officiel et ce qu'il prévoit",a:"Charte et stratégie du numérique",b:"Décrypter une image, déjouer les arnaques",link:"La Charte pour l'éducation à la culture et à la citoyenneté numériques et la stratégie du numérique pour l'éducation 2023-2027 font de l'esprit critique une mission de l'École : vérifier une information ou une image, trouver les bonnes sources, se protéger des arnaques. Déconnecter n'est donc pas toujours la réponse.",src:"Ministère de l'Éducation nationale, Stratégie du numérique pour l'éducation 2023-2027 ; Charte pour l'éducation à la culture et à la citoyenneté numériques.",tag:"etabli"}
 ];const FAM={"Notion et situation":{c:"#1e88e5",i:"🧠",n:"Notions",l:["Notion","Situation"]},"Étude et résultat":{c:"#f08a24",i:"🔬",n:"Études",l:["Étude","Résultat"]},"Idée reçue et recherche":{c:"#e0465f",i:"💬",n:"Idées reçues",l:["Idée reçue","Ce que dit la recherche"]},"Texte officiel et ce qu'il prévoit":{c:"#7b4fd6",i:"📜",n:"Textes officiels",l:["Texte officiel","Ce qu'il prévoit"]}};
-const LEVELS=[{n:1,ids:[1,4,7,9],cols:4,mcols:2,name:"Échauffement"},{n:2,ids:[2,3,5,6,8,10],cols:4,mcols:3,name:"Entraînement"},{n:3,ids:[1,2,3,4,5,6,7,8,9,10],cols:5,mcols:4,name:"Le grand labo"}];
+const LEVELS=[{n:1,ids:[1,2,4,5],cols:4,mcols:2,name:"Échauffement"},{n:2,ids:[3,6,7,8,9,10],cols:4,mcols:3,name:"Entraînement"},{n:3,ids:[1,2,3,4,5,6,7,8,9,10],cols:5,mcols:4,name:"Le grand labo"}];
 const TAGS={etabli:"Établi",debattu:"Débattu",recent:"Résultat récent"};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -123,7 +129,9 @@ const SFX={flip:()=>tone(520,0,.08,"triangle",.12),match:()=>{tone(660,0,.15);to
 /* ---------- état ---------- */
 function deckFor(l){const d=[];LEVELS[l].ids.forEach(id=>{d.push({p:id,s:"a"});d.push({p:id,s:"b"})});for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}return d}
 function fresh(){return{lvl:0,unlocked:0,deck:deckFor(0),found:[],tries:0,t0:0,t1:0,hints:3,best:{}}}
-function startLevel(l){clearInterval(tick);G.lvl=l;G.deck=deckFor(l);G.found=[];G.tries=0;G.t0=0;G.t1=0;G.hints=l===0?2:l===1?3:4;open=[];lock=false;miss=0;save();render();coach(LEVELS[l].name+" : "+LEVELS[l].ids.length+" paires. Astuce : une paire a toujours la même couleur.")}
+function startLevel(l){clearInterval(tick);G.lvl=l;G.deck=deckFor(l);G.found=[];G.tries=0;G.t0=0;G.t1=0;G.hints=l===0?2:l===1?3:5;open=[];lock=false;miss=0;save();render();preview()}
+const PEEK=[4,6,9];
+function preview(){const l=G.lvl,n=PEEK[l];lock=true;$("grid").classList.add("peek");let t=n;coach("👀 Mémorisez les cartes : "+t+" s");const iv=setInterval(()=>{t--;if(t>0)coach("👀 Mémorisez les cartes : "+t+" s");else{clearInterval(iv);$("grid").classList.remove("peek");lock=false;SFX.flip();coach(L().name+" : à vous de jouer !")}},1000)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}}
 const L=()=>LEVELS[G.lvl];
 function coach(t){const c=$("coach");c.textContent=t||"";c.classList.toggle("on",!!t)}
@@ -134,7 +142,7 @@ function render(){
   const fams=[...new Set(lv.ids.map(id=>P(id).kind))];
   $("legend").innerHTML=fams.map(k=>`<span><i style="background:${FAM[k].c}"></i>${FAM[k].i} ${esc(FAM[k].l[0])} ↔ ${esc(FAM[k].l[1])}</span>`).join("");
   $("grid").innerHTML=G.deck.map((c,i)=>{const p=P(c.p),f=FAM[p.kind],done=G.found.includes(c.p),role=f.l[c.s==="a"?0:1];
-    return `<button class="card${done?" up done":""}" style="--c:${f.c}" data-i="${i}" type="button" aria-label="${done?esc(p[c.s]):"Carte "+(i+1)+", famille "+esc(f.n)+", face cachée"}"><span class="in"><span class="b"><em>${f.i}</em><small>${esc(f.n)}</small></span><span class="f"><small>${esc(role)}</small><strong>${esc(p[c.s])}</strong><span>${esc(c.s==="a"?p.ah:p.bh)}</span></span></span></button>`}).join("");
+    return `<button class="card${done?" up done":""}" style="--c:${f.c}" data-i="${i}" type="button" aria-label="${done?esc(p[c.s]):"Carte "+(i+1)+", face cachée"}"><span class="in"><span class="b"><span class="q">?</span><em>${f.i}</em><small>${esc(f.n)}</small></span><span class="f"><small>${esc(role)}</small><strong>${esc(p[c.s])}</strong><span>${esc(c.s==="a"?p.ah:p.bh)}</span></span></span></button>`}).join("");
   $("bHint").textContent="💡 Indice ("+G.hints+")";$("bHint").disabled=G.hints<=0||G.found.length===lv.ids.length;
   $("bSnd").textContent=snd?"🔊 Son":"🔇 Son coupé";$("bSnd").setAttribute("aria-pressed",snd);
   stats();ending();
@@ -157,14 +165,13 @@ function flip(btn){
       if(G.lvl===LEVELS.length-1){try{parent!==window&&parent.postMessage({type:"labo-memory-done",tries:G.tries,s:Math.floor((G.t1-G.t0)/1000)},"*")}catch(e){}}}
     save();stats();coach(all?"":"Bravo ! Encore "+(L().ids.length-G.found.length)+" paire"+(L().ids.length-G.found.length>1?"s":"")+".");setTimeout(()=>show(P(x.p)),450)}
   else{lock=true;miss++;SFX.miss();open.forEach(b=>b.classList.add("bad"));
-    const sameFam=P(x.p).kind===P(y.p).kind;
-    coach(sameFam?"Bonne famille, mais pas la bonne idée. Relisez les deux cartes.":"Couleurs différentes : une paire a toujours la même couleur.");
+    coach("Pas une paire. Mémorisez ces deux cartes.");
     if(miss>=3&&G.hints>0)coach("Besoin d'un coup de pouce ? Touchez 💡 Indice.");
     setTimeout(()=>{open.forEach(b=>{b.classList.remove("up","bad");b.setAttribute("aria-label","Carte face cachée")});open=[];lock=false;save()},1200)}
 }
 function hint(){if(G.hints<=0||lock)return;const cards=[...document.querySelectorAll(".card")];let target=null;
   if(open.length===1){const c=G.deck[+open[0].dataset.i];target=cards.find(b=>b!==open[0]&&G.deck[+b.dataset.i].p===c.p)}
-  else{const left=L().ids.filter(id=>!G.found.includes(id));const id=left[Math.floor(Math.random()*left.length)];const two=cards.filter(b=>G.deck[+b.dataset.i].p===id);two.forEach(b=>b.classList.add("glow"));setTimeout(()=>two.forEach(b=>b.classList.remove("glow")),1600);target=null;G.hints--;SFX.hint();save();render();const again=[...document.querySelectorAll(".card")].filter(b=>G.deck[+b.dataset.i].p===id);again.forEach(b=>b.classList.add("glow"));setTimeout(()=>again.forEach(b=>b.classList.remove("glow")),1800);coach("Ces deux cartes brillantes vont ensemble. Retenez leur place !");return}
+  else{G.hints--;SFX.hint();save();$("bHint").textContent="💡 Indice ("+G.hints+")";$("bHint").disabled=G.hints<=0;$("grid").classList.add("fam");coach("Les familles s'affichent pendant 4 secondes : une paire est toujours dans la même famille.");setTimeout(()=>{$("grid").classList.remove("fam");coach("")},4000);return}
   if(target){G.hints--;SFX.hint();save();$("bHint").textContent="💡 Indice ("+G.hints+")";$("bHint").disabled=G.hints<=0;target.classList.add("glow");coach("La carte qui brille va avec celle que vous avez retournée.")}}
 function show(p){const f=FAM[p.kind];$("dh").style.setProperty("--c",f.c);
   $("dKind").textContent=f.i+" "+p.kind;$("dTitle").textContent="Paire trouvée !";
@@ -202,7 +209,7 @@ G=saved&&saved.deck&&LEVELS[saved.lvl]&&saved.deck.length===LEVELS[saved.lvl].id
 if(G.t0&&!G.t1)tick=setInterval(stats,1000);
 setAnim(location.hash==="#animatrice");
 if(new URLSearchParams(location.search).has("embed")){document.body.classList.add("embed");$("bAnim").hidden=true}
-render();if(!G.t0)coach(L().name+" : "+L().ids.length+" paires. Astuce : une paire a toujours la même couleur.");
+render();if(!G.t0&&!G.found.length)preview();
 }
 </script>
 </body>
