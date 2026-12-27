@@ -262,6 +262,7 @@ body.part .anim-only{display:none!important}
 .stamp{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%) rotate(-14deg);border:6px solid var(--ko);color:var(--ko);background:#fffd;font:800 clamp(36px,8vw,72px) Outfit,sans-serif;padding:0 18px;border-radius:10px;letter-spacing:.06em}
 .membtn{display:inline-block;background:var(--or);color:#fff;font-weight:800;border-radius:10px;padding:10px 18px;text-decoration:none}
 .ctl2{display:grid;gap:6px}.ctl2 button{min-height:56px;font-size:18px}
+.mynotes{display:grid;gap:6px}.mynotes textarea{width:100%;border:2px solid var(--or);border-radius:12px;padding:10px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
 
 </style>
 </head>
@@ -2592,6 +2593,7 @@ const BASE="https://le-mur-des-savoirs-default-rtdb.europe-west1.firebasedatabas
 const YT_GORILLE="";
 const MEMORY_URL="memo3.html";
 const IMG_JFK="jfk-1973.jpg";
+const IMG_CERVEAU="cerveau.jpg";
 
 /* ===================== LE LIVRE-JEU ===================== */
 const GAUGES=[["a","Attention"],["m","Motivation"],["e","Engagement"],["b","Bien-être"]];
@@ -2650,7 +2652,7 @@ const S=[
  links:[["Charte (Éduscol)","https://eduscol.education.gouv.fr/6765/charte-pour-l-education-la-culture-et-la-citoyennete-numeriques"],["Stratégie du numérique 2023-2027","https://www.education.gouv.fr/strategie-du-numerique-pour-l-education-2023-2027-344263"]],
  rc:"Déconnecter n'est pas toujours la réponse.",qcm:{id:"q16",item:"q_oeil",q:"Quel indice prouve à lui seul que cette une est fausse ?",o:["Le papier jauni","Kennedy est mort en 1963","Le prix de 25 cents","La police du titre"],ok:1,ex:"Kennedy a été assassiné en 1963 : il ne peut pas signer un accord en 1973. Le papier jauni ou la police s'imitent facilement."},go:"p18"},
 
-{id:"p18",n:18,nav:"§18",lieu:L3,t:"22 h 45, l'internat",epreuve:true,yt:"SOlQsuCYPGc",vt:"Grégoire Borst, « Parlons temps d'écran et qualité des contenus » (CLEMI)",
+{id:"p18",n:18,nav:"§18",lieu:L3,t:"22 h 45, l'internat",epreuve:true,phImg:IMG_CERVEAU,phAlt:"Illustration : un chemin sinueux à travers un cerveau, jalonné de jeux et d'énigmes",yt:"SOlQsuCYPGc",vt:"Grégoire Borst, « Parlons temps d'écran et qualité des contenus » (CLEMI)",
  txt:["Les écrans sont encore allumés. Un interne actualise Pronote en boucle en attendant une note.","Épreuve de la sketchnote : pendant la vidéo, prenez des notes dessinées sur papier. Trois volontaires partageront leur feuille à l'écran."],
  apport:["L'angoisse des notes : la chronique de France Inter et l'enquête de La Brèche.","Deux collèges parisiens limitent Pronote : trêve des notes en fin de mois pour l'un, accès des élèves coupé pour l'autre.","Le principal fait état d'une baisse du cyberharcèlement, mais ce n'est pas une évaluation."],
  links:[["La Brèche : des établissements résistent à Pronote","https://journal-labreche.fr/des-etablissements-resistent-a-pronote-lappli-de-lhyperconnexion-scolaire/"],["Chronique de France Inter (11 mai 2026)","https://www.radiofrance.fr/franceinter/podcasts/les-80/les-80-de-florence-paracuellos-du-lundi-11-mai-2026-4515546"]],
@@ -2690,10 +2692,10 @@ const S=[
 {id:"p30",n:30,nav:"§30",lieu:L4,t:"Le fait main",txt:["Les idées sont les plus variées, mais la qualité varie fortement d'un groupe à l'autre (Romero)."],fx:{e:1,a:1,m:-1},go:"p32"},
 {id:"p31",n:31,nav:"§31",lieu:L4,t:"La main, puis l'IA",txt:["Les élèves réfléchissent d'abord seuls, puis confrontent leurs idées à l'IA.","C'est la condition « IA différée » rapportée par Romero : des idées plus diverses, et de meilleurs résultats ensuite, même sans IA."],fx:{e:2},go:"p32"},
 {id:"p32",n:32,nav:"§32",lieu:L4,t:"Ludifier sans écran ?",epreuve:true,
- txt:["Question provocatrice : « Ludifier, c'est mettre un écran ? »","Épreuve des crêpes : dans « Être et avoir » (Nicolas Philibert, 2002), le maître fait préparer des crêpes, puis fait expliquer aux enfants ce qu'ils ont fait."],
+ txt:["Question provocatrice : « Ludifier, c'est mettre un écran ? »","Épreuve des crêpes : dans « Être et avoir » (Nicolas Philibert, 2002), le maître fait préparer des crêpes, puis fait expliquer aux enfants ce qu'ils ont fait. Pendant l'extrait, repérez la place des erreurs : où surviennent-elles, et qu'en fait le maître ?"],
  links:[["« Être et avoir » : la scène des crêpes (à 22 min 12 s)","https://youtu.be/4U32HimPOMI?t=1332"]],
  apport:["La ludification, c'est utiliser des mécaniques de jeu (défis, récit, points, choix), pas un support.","Ce livre-jeu en est la preuve."],
- mod:{type:"wall",id:"crepes",q:"Qu'apprennent les enfants dans cette scène ?"},pts:"1 point par réponse retenue (langage, procédure, attention conjointe…).",
+ notes:{id:"n32",q:"Pendant l'extrait, notez où apparaissent les erreurs et ce qu'en fait le maître."},mod:{type:"wall",id:"crepes",q:"La place de l'erreur : qu'avez-vous repéré ?"},pts:"1 point par repérage retenu.",
  rc:"Le jeu est une mécanique, pas un écran.",qcm:{id:"q32",item:"q_jeu",q:"Ludifier une séance, c'est d'abord…",o:["utiliser des écrans","utiliser des mécaniques de jeu : défi, récit, choix","distribuer des récompenses","jouer en fin de cours"],ok:1,ex:"La ludification utilise des éléments de jeu hors du jeu. Ce livre-jeu en est l'exemple : il fonctionnerait aussi sur papier."},go:"p33"},
 
 {id:"p33",n:33,nav:"§33",lieu:LE,t:"Les comptes",comptes:true,txt:["Faites le total des jauges.","Si Bien-être + Engagement atteint 14 ou plus, allez au §38. Sinon, si Attention dépasse Motivation, allez au §39. Sinon, allez au §40."]},
@@ -2791,6 +2793,7 @@ function undo(){const st=game();const h=st.hist||[];if(!h.length)return msg('Rie
 function newGame(){const st=G0();saveGame(st);req('/resets/all','PUT',{'.sv':'timestamp'});req('/pick','DELETE');go(IDX.accueil)}
 function addPts(k,d){const st=game();st.pts[k]=Math.max(0,(st.pts[k]||0)+d);saveGame(st)}
 
+let notes={};try{notes=JSON.parse(localStorage.getItem('w3-notes')||'{}')}catch(e){}
 /* votes et sondages */
 const livePeople=()=>{const p=get('people')||{},t=+get('resets','all')||0,o={};for(const k in p)if(p[k]&&(+p[k].at||0)>t)o[k]=p[k];return o};
 const since=m=>Math.max(+get('resets',m)||0,+get('resets','all')||0);
@@ -2811,7 +2814,7 @@ let myInv={},myAw={};try{myInv=JSON.parse(localStorage.getItem('w3-myinv')||'{}'
 let flash=null;
 const optItem=o=>o.pw==='cpe'?'charte':(S[IDX[o.go]]||{}).inv||null;
 function checkAward(){if(ANIM)return;const ra=+get('resets','all')||0;let seen=0;try{seen=+localStorage.getItem('w3-reset')||0}catch(e){}
-  if(ra>seen){try{localStorage.setItem('w3-reset',String(ra));if(seen){['w3-prof','w3-myinv','w3-myaw'].forEach(k=>localStorage.removeItem(k))}}catch(e){}if(seen){myProf='';myInv={};myAw={}}}
+  if(ra>seen){try{localStorage.setItem('w3-reset',String(ra));if(seen){['w3-prof','w3-myinv','w3-myaw','w3-notes'].forEach(k=>localStorage.removeItem(k))}}catch(e){}if(seen){myProf='';myInv={};myAw={};notes={}}}
   {const s=S[cur],q=s.qcm,g=game();if(q&&g.rev&&g.rev[q.id]&&liveAns(q.id)[me]===q.ok&&!myAw['q:'+q.id]){myAw['q:'+q.id]=q.item;myInv[q.item]=true;try{localStorage.setItem('w3-myinv',JSON.stringify(myInv));localStorage.setItem('w3-myaw',JSON.stringify(myAw))}catch(e){}}}
   const st=game(),l=st.last;if(!l||!l.from)return;const vs=S[IDX[l.from]];if(!vs||!vs.vote)return;
   const key=l.from+'>'+l.to+'@'+(st.path||[]).length;if(myAw[key]!==undefined){flash=myAw[key]&&S[cur].id===l.to?myAw[key]:null;return}
@@ -2849,7 +2852,7 @@ function sceneHTML(s){const st=game();
   const num=s.n?`<span class="num">§${s.n}</span> · `:s.nav.startsWith('§')?`<span class="num">${esc(s.nav)}</span> · `:'';
   let h=`<section class="scene${s.fin?' end3':''}"><p class="kick">${esc(s.lieu)}</p><h1>${num}${esc(s.t)}</h1>`;
   /* téléphones : une phrase seulement, le détail reste sur l'écran de l'animatrice */
-  if(!ANIM){const t=s.short||(s.txt&&s.txt[0]);if(t)h+=`<p>${esc(t)}</p>`;h+=imgHTML(s);if(s.fx||s.inv)h+=fxHTML(s.fx,s.inv);if(flash)h+=`<div class="won">${ico(flash,'lg')}</div>`;if(s.rc)h+=`<div class="rcard"><small>Carte ressource gagnée</small>${esc(s.rc)}</div>`;
+  if(!ANIM){const t=s.short||(s.txt&&s.txt[0]);if(t)h+=`<p>${esc(t)}</p>`;h+=imgHTML(s);if(s.phImg)h+=`<figure class="pic"><img src="${esc(s.phImg)}" alt="${esc(s.phAlt||'')}"></figure>`;if(s.notes)h+=`<div class="mynotes"><label for="ntxt"><b>📝 Mes notes</b> · ${esc(s.notes.q)}</label><textarea id="ntxt" data-nid="${esc(s.notes.id)}" rows="5" placeholder="Vos repérages (gardés sur ce téléphone, copiés dans le récap final)">${esc(notes[s.notes.id]||'')}</textarea><p class="msg" id="nmsg2"></p></div>`;if(s.fx||s.inv)h+=fxHTML(s.fx,s.inv);if(flash)h+=`<div class="won">${ico(flash,'lg')}</div>`;if(s.rc)h+=`<div class="rcard"><small>Carte ressource gagnée</small>${esc(s.rc)}</div>`;
     if(s.fin)h+=`<div class="rcard"><small>Réponse à l'énigme</small>Moins d'écrans ne garantit rien : tout dépend de ce que l'écran remplace et de l'objectif.</div>`;return h+`</section>`}
   (s.txt||[]).forEach(p=>h+=`<p>${esc(p)}</p>`);
   h+=imgHTML(s);
@@ -2925,7 +2928,7 @@ function recapText(){const st=game();const rcs=S.filter(s=>s.rc&&st.path.include
   fin?"Notre fin : "+fin.t.replace(/^Fin : /,''):"","",
   rcs.length?"MES CARTES RESSOURCES\n"+rcs.map(r=>"- "+r).join("\n"):"",
   Object.keys(myInv).filter(k=>ITEMS[k]).length?"\nMES ATOUTS\n"+Object.keys(myInv).filter(k=>ITEMS[k]).map(k=>"- "+ITEMS[k]).join("\n"):"",
-  "","À FAIRE DANS LES JOURS QUI VIENNENT","Rejouer au memory du labo : "+absURL(MEMORY_URL),"",
+  Object.keys(notes).length?"\nMES NOTES\n"+S.filter(s=>s.notes&&notes[s.notes.id]).map(s=>(s.notes.id==='n32'?"« Être et avoir », la place de l'erreur : ":"")+notes[s.notes.id].trim()).join("\n"):"","","À FAIRE DANS LES JOURS QUI VIENNENT","Rejouer au memory du labo : "+absURL(MEMORY_URL),"",
   "LES LIENS",...allLinks().map(([n,u])=>"- "+n+" : "+u),"",
   "RÉFÉRENCES","- Tricot et Chesné (2020), Numérique et apprentissages scolaires, CNESCO","- Simons et Chabris (1999), « Gorillas in our midst », Perception","- Wineburg et McGrew (2019), lecture latérale","- Goodyear et al. (2025), étude SMART Schools","- Margarida Romero (2026), AIdiots. L'intelligence artificielle va-t-elle nous rendre idiots ?, HAL","- Proust (2021), Penser vite ou penser bien ?, Odile Jacob","- « Être et avoir », Nicolas Philibert (2002)"].filter((x,i,arr)=>x!==""||arr[i-1]!=="").join("\n")}
 async function copyRecap(){const t=recapText();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
@@ -2953,7 +2956,7 @@ function render(){const s=S[cur];checkAward();
   $('#pos').textContent=ANIM?`${s.lieu}`:'';
   $('#pv').disabled=cur===0;$('#nx').hidden=!!s.end;
   /* garder la saisie en cours */
-  const ae=document.activeElement,keepId=ae&&(ae.id==='inp'||ae.id==='iname'||ae.id==='xnames')?ae.id:null,keepV=keepId?ae.value:null;
+  const ae=document.activeElement,keepId=ae&&(ae.id==='inp'||ae.id==='iname'||ae.id==='xnames'||ae.id==='ntxt')?ae.id:null,keepV=keepId?ae.value:null;
   let h;
   if(s.wait)h=waitHTML();
   else if(s.memory)h=sceneHTML(s)+memoryHTML(s);
@@ -3005,7 +3008,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 document.addEventListener('submit',async e=>{e.preventDefault();
   if(e.target.id==='fname'){myName=$('#iname').value.trim().slice(0,30);try{localStorage.setItem('w3-name',myName)}catch(x){}req(`/people/${me}`,'PUT',{p:myProf||'',n:myName,at:{'.sv':'timestamp'}});$('#iname').blur();render();msg('Merci !');return}
   if(e.target.id==='add'){const v=$('#inp').value.trim();const m=S[cur].mod;if(!v||!m)return;const ok=await addItem(m.id,v.slice(0,280));if(ok){$('#inp').value='';$('#send').disabled=true;msg('Merci, c\'est envoyé !')}}});
-document.addEventListener('input',e=>{if(e.target.id==='inp')$('#send').disabled=!e.target.value.trim();if(e.target.id==='xnames'){try{localStorage.setItem('w3-names',e.target.value)}catch(x){}}});
+document.addEventListener('input',e=>{if(e.target.id==='inp')$('#send').disabled=!e.target.value.trim();if(e.target.id==='xnames'){try{localStorage.setItem('w3-names',e.target.value)}catch(x){}}if(e.target.id==='ntxt'){const k=e.target.dataset.nid,v=e.target.value;if(v.trim())notes[k]=v;else delete notes[k];try{localStorage.setItem('w3-notes',JSON.stringify(notes))}catch(x){}const m=$('#nmsg2');if(m)m.textContent='Enregistré sur ce téléphone.'}});
 /* le memory (dans l'iframe) signale la fin de la partie */
 window.addEventListener('message',e=>{const d=e.data;if(!d||d.type!=='labo-memory-done')return;req(`/memdone/${me}`,'PUT',{n:myName||'',tries:+d.tries||0,s:+d.s||0,at:{'.sv':'timestamp'}})});
 $('#pv').onclick=prev;$('#nx').onclick=next;
