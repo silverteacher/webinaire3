@@ -287,8 +287,8 @@ body.part .anim-only{display:none!important}
 </div>
 <div class="sharetip" id="sharetip" hidden></div>
 <div class="keyhelp" id="keyhelp" hidden><div class="khc"><b>Raccourcis clavier (écran animatrice)</b><dl>
-<dt>→ ou espace</dt><dd>suivant : applique le vote majoritaire, lance le dé ou continue</dd><dt>←</dt><dd>paragraphe précédent sur le chemin</dd>
-<dt>V</dt><dd>appliquer le choix majoritaire</dd><dt>R</dt><dd>afficher la réponse d'un QCM</dd><dt>D</dt><dd>lancer le dé</dd><dt>U</dt><dd>annuler le dernier choix</dd>
+<dt>→ ou espace</dt><dd>suivant : ouvre un défi, affiche la correction, applique le vote majoritaire, lance le dé ou continue (les activités facultatives sont sautées)</dd><dt>←</dt><dd>paragraphe précédent sur le chemin</dd>
+<dt>V</dt><dd>appliquer le choix majoritaire</dd><dt>R</dt><dd>afficher ou masquer la réponse d'un QCM ou les réponses d'un mur</dd><dt>D</dt><dd>lancer le dé</dd><dt>U</dt><dd>annuler le dernier choix</dd>
 <dt>M</dt><dd>mode partage : cacher ou réafficher les commandes</dd><dt>F</dt><dd>plein écran</dd><dt>H</dt><dd>afficher ou fermer cette aide</dd></dl><p>Cliquez d'abord une fois dans la page pour que le clavier agisse sur elle.</p></div></div>
 
 <script>
@@ -2607,7 +2607,7 @@ const VOTE_CROISE=true;
 const PROFILS={ens:"Enseignant",doc:"Professeur documentaliste",cpe:"CPE",dir:"Personnel de direction"};
 const POWERS={ens:"Changer de séance (§7)",doc:"Ouvrir le CDI (§15)",cpe:"Réunir le CVL (§19)",dir:"Modifier le règlement (§2 ou §41)"};
 const L0="Prologue · 7 h 50, la grille",L1="Lieu 1 · La classe : l'attention",L2="Lieu 2 · Le CDI : s'informer",L3="Lieu 3 · L'internat : déconnecter",LCA="18 h 30 · Le conseil d'administration",L4="Lieu 4 · L'atelier : le temps long",LE="Épilogue · Le jury";
-const ENIGME={q:"Moins d'écrans garantit-il plus d'attention, de motivation, d'engagement et de bien-être chez les élèves ?",o:["Oui, sur les quatre plans","Oui, mais pas sur tous les plans","Ça dépend des conditions","Non"]};
+const ENIGME={q:"Moins d'écrans garantissent-ils plus d'attention, de motivation, d'engagement et de bien-être chez les élèves ?",o:["Oui, sur les quatre plans","Oui, mais sur certains plans seulement","Non, rien n'est garanti : tout dépend des conditions","Non, réduire les écrans n'a aucun effet"],ok:2};
 
 const S=[
 {id:"accueil",wait:true,nav:"Accueil",lieu:"Accueil"},
@@ -2661,11 +2661,11 @@ const S=[
  rc:"Déconnecter n'est pas toujours la réponse.",qcm:{id:"q16",item:"q_oeil",q:"Quel indice prouve à lui seul que cette une est fausse ? (Il peut y en avoir plusieurs.)",o:["Le papier jauni","La date du journal","La mention « Late City Edition »","Le titre donné à Henry Kissinger dans l'article","La typographie du titre"],ok:[1,3],ex:"La une est datée « Monday, January 27, 1973 » : ce jour-là était un samedi. L'article cite le « Secretary of State Henry A. Kissinger ». En janvier 1973, Kissinger est conseiller à la sécurité nationale de Nixon, et le secrétaire d'État est William P. Rogers. Kissinger ne le devient que le 22 septembre 1973. Autre indice : Kennedy, nommé dans la légende, est mort en 1963. Le papier jauni, la mention d'édition ou la typographie s'imitent facilement."},go:"p18"},
 
 {id:"p18",n:18,nav:"§18",lieu:L3,t:"22 h 45, l'internat",epreuve:true,phImg:IMG_CERVEAU,phAlt:"Illustration : un chemin sinueux à travers un cerveau, jalonné de jeux et d'énigmes",yt:"SOlQsuCYPGc",vt:"Grégoire Borst, « Parlons temps d'écran et qualité des contenus » (CLEMI)",
- txt:["Les écrans sont encore allumés. Un interne actualise Pronote en boucle en attendant une note.","Épreuve de la sketchnote : pendant la vidéo, prenez des notes dessinées sur papier. Trois volontaires partageront leur feuille à l'écran."],
+ txt:["Les écrans sont encore allumés. Un interne actualise Pronote en boucle en attendant une note."],
  apport:["L'angoisse des notes : la chronique de France Inter et l'enquête de La Brèche.","Deux collèges parisiens limitent Pronote : trêve des notes en fin de mois pour l'un, accès des élèves coupé pour l'autre.","Le principal fait état d'une baisse du cyberharcèlement, mais ce n'est pas une évaluation."],
  links:[["La Brèche : des établissements résistent à Pronote","https://journal-labreche.fr/des-etablissements-resistent-a-pronote-lappli-de-lhyperconnexion-scolaire/"],["Chronique de France Inter (11 mai 2026)","https://www.radiofrance.fr/franceinter/podcasts/les-80/les-80-de-florence-paracuellos-du-lundi-11-mai-2026-4515546"]],
- mod:{type:"poll",id:"sketch",q:"Quelle sketchnote est la plus claire ?",o:["Feuille 1","Feuille 2","Feuille 3"]},pts:"La sketchnote élue rapporte 2 points à l'équipe de son auteur. Clin d'œil : l'écran sert ici à partager une production faite à la main.",go:"inter"},
-{id:"inter",nav:"§18 bis",lieu:L3,t:"Les activités intercalaires",short:"Transformer pour comprendre : un texte devient un schéma.",
+ opt:{label:"Épreuve de la sketchnote",min:5,txt:"Pendant la vidéo, prenez des notes dessinées sur papier. Trois volontaires partageront leur feuille à l'écran."},mod:{type:"poll",id:"sketch",q:"Quelle sketchnote est la plus claire ?",o:["Feuille 1","Feuille 2","Feuille 3"]},pts:"La sketchnote élue rapporte 2 points à l'équipe de son auteur. Clin d'œil : l'écran sert ici à partager une production faite à la main.",go:"inter"},
+{id:"inter",optional:{label:"Activités intercalaires (§18 bis)",min:6},nav:"§18 bis",lieu:L3,t:"Les activités intercalaires",short:"Transformer pour comprendre : un texte devient un schéma.",
  txt:["Avec Frédéric Guilleray : entre deux apports, de courtes activités obligent chacun à transformer l'information, plutôt qu'à la relire.","Exemples : expliquer le lien entre a et b, trouver des exemples et des contre-exemples, compléter un tableau, transformer un texte en schéma ou en sketchnote."],
  apport:["Objectif : permettre à tout le monde de quitter l'illusion de maîtrise et lutter contre le décrochage (Proust, 2021, Penser vite ou penser bien ?, Odile Jacob).","L'IA peut aider l'enseignant à générer des exercices intercalaires pertinents.","À distance, ces exercices servent à vérifier la compréhension."],
  links:[["Conférence de Frédéric Guilleray (Podeduc)","https://podeduc.apps.education.fr/video/171336-conference-de-frederic-guilleray-les-sciences-cognitives-au-service-de-laccessibilite-des-apprentissages/"]],
@@ -2716,8 +2716,8 @@ const S=[
  txt:["Chaque profil répond à sa question de jury en trois phrases : l'objectif, le mécanisme, une référence.","Des volontaires témoignent ensuite à l'oral."],
  jury:{ens:"§34 · Faut-il du numérique pour capter l'attention de vos élèves ?",doc:"§35 · Vous voyez un élève endormi au CDI. Que faites-vous ?",cpe:"§36 · Un parent conteste le ramassage des téléphones à l'internat. Que lui répondez-vous ?",dir:"§37 · Comment appliquez-vous le portable en pause sans renoncer au numérique pédagogique ?"},
  mod:{type:"wall",id:"jury",q:"Votre réponse au jury, en trois phrases"},go:"enigme"},
-{id:"enigme",nav:"L'énigme",lieu:LE,t:"Retour à l'énigme",
- txt:["Moins d'écrans ne garantit rien. Cela aide quand on supprime des interruptions non choisies, quand on protège le sommeil et quand on libère du temps pour la relation.","Cela n'aide pas quand l'écran sert une activité exigeante (simulation, vérification d'une image, évaluation avec retour immédiat), ou quand l'interdiction ne propose aucune alternative."],
+{id:"enigme",nav:"L'énigme",lieu:LE,t:"Retour à l'énigme",after:true,short:"Votez de nouveau : votre avis a-t-il changé depuis le §1 ?",
+ txt:["Moins d'écrans ne garantissent rien. Cela aide quand on supprime des interruptions non choisies, quand on protège le sommeil et quand on libère du temps pour la relation.","Cela n'aide pas quand l'écran sert une activité exigeante (simulation, vérification d'une image, évaluation avec retour immédiat), ou quand l'interdiction ne propose aucune alternative."],
  mod:{type:"poll",id:"enigme2",q:ENIGME.q,o:ENIGME.o},cmp:"enigme1",go:"ressources"},
 {id:"ressources",nav:"Ressources",lieu:"Pour aller plus loin",t:"Ressources",res:true,end:true}
 ];
@@ -2792,11 +2792,11 @@ function usePower(){const s=S[cur],p=s.pwAct;if(!ANIM||!p)return;const st=game()
   pushHist(st);st.pw[p.k]=true;if(p.go){enter(st,p.go,p.fx);saveGame(st);go(IDX[p.go])}else{addFx(st,p.fx);saveGame(st)}}
 function roll(){const s=S[cur];if(!ANIM||!s.dice)return;const st=game();if(st.dice&&st.dice.s===s.id)return;
   pushHist(st);const v=1+Math.floor(Math.random()*20);const r=s.dice.r.find(x=>v>=x[0]&&v<=x[1]);addFx(st,r[2]);st.dice={s:s.id,v,txt:r[3],go:r[4]||null,at:Date.now()};saveGame(st)}
-function cont(){const s=S[cur];const st=game();
+function cont(doOpt){const s=S[cur];const st=game();
   if(s.dice){const d=st.dice&&st.dice.s===s.id?st.dice:null;if(!d)return msg("Lancez d'abord le dé.");if(d.go){pushHist(st);enter(st,d.go);saveGame(st);return go(IDX[d.go])}}
   if(s.comptes){const g=st.g,to=g.b+g.e>=14?'p38':g.a>g.m?'p39':'p40';pushHist(st);enter(st,to);saveGame(st);return go(IDX[to])}
-  if(s.go){const t=S[IDX[s.go]];if(t.fx||t.inv){pushHist(st);enter(st,s.go);saveGame(st)}else if(st.path[st.path.length-1]!==s.go){st.path=st.path.concat(s.go);saveGame(st)}
-    return go(IDX[s.go])}
+  if(s.go){let g=s.go;if(S[IDX[g]].optional&&doOpt!==true)g=S[IDX[g]].go;const t=S[IDX[g]];if(t.fx||t.inv){pushHist(st);enter(st,g);saveGame(st)}else if(st.path[st.path.length-1]!==g){st.path=st.path.concat(g);saveGame(st)}
+    return go(IDX[g])}
   go(cur+1)}
 function undo(){const st=game();const h=st.hist||[];if(!h.length)return msg('Rien à annuler.');const p=JSON.parse(h[h.length-1]);
   const nst={g:p.g,inv:p.inv||{},pw:p.pw||{},pts:p.pts,path:p.path,dice:p.dice||null,last:p.last||null,rev:st.rev||{},hist:h.slice(0,-1)};saveGame(nst);if(p.at&&IDX[p.at]!==undefined)go(IDX[p.at])}
@@ -2852,11 +2852,16 @@ function sheetHTML(){const st=game(),l=st.last,ch=k=>l&&l.before&&S[IDX[l.to]]&&
   const gg=GAUGES.map(([k,n])=>{const d=ch(k);return `<div class="g ${k}${d>0?' up':d<0?' down':''}" title="${n}"><i>${n}</i><span class="gt"><span class="gf" style="width:${st.g[k]*10}%"></span></span><b>${st.g[k]}${d>0?'▲':d<0?'▼':''}</b></div>`}).join('');
   const inv=Object.keys(ANIM?st.inv:myInv).filter(k=>(ANIM?st.inv:myInv)[k]&&ITEMS[k]).map(k=>ANIM?`<span class="chip">${ico(k,'sm')} ${esc(ITEMS[k])}</span>`:ico(k,'md')).join('')||'<span class="msg">vide</span>';
   const pws=Object.keys(PROFILS).map(k=>`<span class="chip pw${st.pw[k]?' used':''}" title="${esc(POWERS[k])}">⚡ ${esc(PROFILS[k].split(' ')[0])}</span>`).join('');
-  return `<div class="gg">${gg}</div><span class="lbl">${ANIM?'Inventaire':'Atouts'}</span><div class="inv">${inv}</div><span class="lbl hp">Pouvoirs</span><div class="inv pws">${pws}</div>${myProf&&!ANIM?`<span class="chip pw" style="margin-left:auto">${esc(PROFILS[myProf])}${myName?' · '+esc(myName):''}</span>`:''}`}
+  return `<div class="gg">${gg}</div><span class="lbl">Atouts</span><div class="inv">${inv}</div><span class="lbl hp">Pouvoirs</span><div class="inv pws">${pws}</div>${!ANIM?`<button class="chip pw" id="bMe" style="margin-left:auto;cursor:pointer">👤 ${myProf?esc(PROFILS[myProf])+(myName?' · '+esc(myName):''):'Mon profil'}</button>`:''}${!ANIM&&(meOpen||(!myProf&&S[cur]&&!S[cur].wait&&!S[cur].profil))?`<div class="mepanel" style="flex-basis:100%">${profilHTML()}</div>`:''}`}
+let meOpen=false;
 function linksHTML(s){if(!s.links||!s.links.length)return '';return `<div class="lks">${s.links.map(([n,u])=>ANIM?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`:`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}</div>`}
 function videoHTML(s){if(!ANIM)return `<p class="msg">▶ ${esc(s.vt)} : vidéo diffusée sur l'écran partagé.</p>`;
   if(!s.yt)return '';
   return `<figure class="vid" style="margin:0"><iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(s.yt)}?rel=0&modestbranding=1&playsinline=1" title="${esc(s.vt)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption class="msg">${esc(s.vt)}</figcaption></figure>`}
+const revd=k=>!!(game().rev||{})[k];
+const optOn=s=>!s.opt||revd('opt:'+s.id);
+const ansOn=s=>!s.after||revd('ans:'+s.id);
+function setRev(k,v){const st=game();st.rev=Object.assign({},st.rev||{});if(v)st.rev[k]=true;else delete st.rev[k];saveGame(st)}
 const opened=s=>!s.defi||!!(game().rev||{})['open:'+s.id];
 const qrev=s=>!s.qcm||!!(game().rev||{})[s.qcm.id];
 function openDefi(){const s=S[cur];if(!ANIM||!s.defi)return;const st=game();st.rev=Object.assign({},st.rev||{});st.rev['open:'+s.id]=true;saveGame(st)}
@@ -2867,16 +2872,19 @@ function sceneHTML(s){const st=game();
   let h=`<section class="scene${s.fin?' end3':''}"><p class="kick">${esc(s.lieu)}</p><h1>${num}${esc(s.t)}</h1>`;
   /* téléphones : une phrase seulement, le détail reste sur l'écran de l'animatrice */
   if(!ANIM){const t=s.short||(s.txt&&s.txt[0]);if(t)h+=`<p>${esc(t)}</p>`;h+=imgHTML(s);if(s.phImg)h+=`<figure class="pic"><img src="${esc(s.phImg)}" alt="${esc(s.phAlt||'')}"></figure>`;if(s.notes)h+=`<div class="mynotes"><label for="ntxt"><b>📝 Mes notes</b> · ${esc(s.notes.q)}</label><textarea id="ntxt" data-nid="${esc(s.notes.id)}" rows="5" placeholder="Vos repérages (gardés sur ce téléphone, copiés dans le récap final)">${esc(notes[s.notes.id]||'')}</textarea><p class="msg" id="nmsg2"></p></div>`;if(s.fx||s.inv)h+=fxHTML(s.fx,s.inv);if(flash)h+=`<div class="won">${ico(flash,'lg')}</div>`;if(s.rc&&qrev(s))h+=`<div class="rcard"><small>Carte ressource gagnée</small>${esc(s.rc)}</div>`;
-    if(s.fin)h+=`<div class="rcard"><small>Réponse à l'énigme</small>Moins d'écrans ne garantit rien : tout dépend de ce que l'écran remplace et de l'objectif.</div>`;return h+`</section>`}
+    if(s.after)h+=ansOn(s)?`<div class="rcard" style="border-style:solid"><small>La réponse</small>${esc(ENIGME.o[ENIGME.ok])}</div><p>${esc(s.txt[0])}</p>`:'';if(s.opt&&optOn(s))h+=`<p><b>${esc(s.opt.label)} :</b> ${esc(s.opt.txt)}</p>`;return h+`</section>`}
+  if(s.after&&!ansOn(s)){h+=`<p>${esc(s.short)}</p>`;return h+`</section>`}
+  if(s.after)h+=`<div class="rcard" style="border-style:solid"><small>La réponse</small>${esc(ENIGME.o[ENIGME.ok])}</div>`;
   (s.txt||[]).forEach(p=>h+=`<p>${esc(p)}</p>`);
+  if(s.opt&&optOn(s))h+=`<p><b>${esc(s.opt.label)} :</b> ${esc(s.opt.txt)}</p>`;
   h+=imgHTML(s);
   if(s.fx||s.inv)h+=fxHTML(s.fx,s.inv);
   if(s.apport&&qrev(s))h+=`<div class="apport"><b>Ce que dit la recherche, ce que dit le cadre</b><ul>${s.apport.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
   if(s.yt!==undefined)h+=videoHTML(s);
   h+=linksHTML(s);
   if(s.rc&&qrev(s))h+=`<div class="rcard"><small>Carte ressource gagnée</small>${esc(s.rc)}</div>`;
-  if(s.fin)h+=`<div class="gains"><div><b>Ce que l'on gagne</b><br>${esc(s.gain)}</div><div><b>Ce que l'on perd</b><br>${esc(s.perte)}</div></div><div class="rcard"><small>Réponse à l'énigme</small>Moins d'écrans ne garantit rien : cela dépend de ce que l'écran remplace, de l'objectif et des alternatives proposées.</div>`;
-  if(s.pts&&qrev(s))h+=`<p class="msg">🏅 ${esc(s.pts)}</p>`;
+  if(s.fin)h+=`<div class="gains"><div><b>Ce que l'on gagne</b><br>${esc(s.gain)}</div><div><b>Ce que l'on perd</b><br>${esc(s.perte)}</div></div>`;
+  if(s.pts&&qrev(s)&&optOn(s))h+=`<p class="msg">🏅 ${esc(s.pts)}</p>`;
   return h+`</section>`}
 function barsHTML(id,o,showCtl){const{c,tot}=counts(id,o.length);
   return `<div class="bars">${o.map((t,i)=>{const n=c[i],p=tot?Math.round(100*n/tot):0;return `<div class="bar"><span class="lab">${esc(typeof t==='string'?t:t.t)}</span><span class="n">${n} · ${p} %</span>${ANIM&&showCtl?`<div class="pm ctl"><button data-poll="${i}" data-pid="${esc(id)}" data-d="1" aria-label="Ajouter une réponse">+1</button><button data-poll="${i}" data-pid="${esc(id)}" data-d="-1" aria-label="Retirer une réponse">−1</button></div>`:''}<div class="track"><div class="fill" style="width:${p}%"></div></div></div>`}).join('')}</div><p class="msg">${tot} réponse${tot>1?'s':''}</p>`}
@@ -2907,7 +2915,7 @@ function qcmHTML(s){const q=s.qcm,st=game(),rv=!!(st.rev&&st.rev[q.id]),{a,c,tot
 
 /* ===== Carte des choix (écran animatrice, nouvel onglet) ===== */
 function stepKinds(s){const k=[];if(s.defi)k.push('défi');if(s.yt!==undefined||s.links&&s.links.some(l=>/youtu/.test(l[1])))k.push('vidéo');if(s.img||s.phImg)k.push('image');if(s.vote)k.push('vote');if(s.qcm)k.push('QCM');if(s.dice)k.push('dé');if(s.mod&&s.mod.type==='poll')k.push('sondage');if(s.mod&&s.mod.type==='wall')k.push('mur');if(s.notes)k.push('notes');if(s.jury)k.push('jury');if(s.fin)k.push('fin');if(s.reveal)k.push('révélation');if(!k.length)k.push('récit');return k}
-function stepDur(s){let m=1;if(s.vote)m+=2;if(s.qcm)m+=2;if(s.dice)m+=1;if(s.mod&&s.mod.type==='poll')m+=1;if(s.mod&&s.mod.type==='wall')m+=4;if(s.defi)m+=2;if(s.yt!==undefined)m+=2;if(s.notes)m+=4;if(s.apport)m+=2;if(s.jury)m+=4;if(s.res||s.wait)m=1;return m}
+function stepDur(s){let m=1;if(s.vote)m+=2;if(s.qcm)m+=2;if(s.dice)m+=1;if(s.mod&&s.mod.type==='poll'&&!s.opt)m+=1;if(s.mod&&s.mod.type==='wall')m+=4;if(s.defi)m+=2;if(s.yt!==undefined)m+=2;if(s.notes)m+=4;if(s.apport)m+=2;if(s.jury)m+=4;if(s.res||s.wait)m=1;return m}
 function stepProf(s){const f=voteFor(s);if(f)return 'Vote : '+f.map(k=>PROFILS[k]).join(', ');if(s.jury)return 'Chaque profil';const p=[];if(s.vote)s.vote.o.forEach(o=>{if(o.pw&&!p.includes(PROFILS[o.pw]))p.push('Pouvoir '+PROFILS[o.pw])});return p.join(', ')||'Tous'}
 function drawCarte(){document.title='Carte des choix · Webinaire 3';
   const lab=id=>S[IDX[id]]?(S[IDX[id]].n?'§'+S[IDX[id]].n:S[IDX[id]].nav):id;
@@ -2920,7 +2928,7 @@ function drawCarte(){document.title='Carte des choix · Webinaire 3';
     else if(s.go)suites=`<li>→ <b>${esc(lab(s.go))}</b></li>`;
     if(s.pwAct&&s.pwAct.go)suites+=`<li>Pouvoir ${esc(PROFILS[s.pwAct.k])} → <b>${esc(lab(s.pwAct.go))}</b></li>`;
     const extra=[s.qcm?`QCM : ${esc(s.qcm.q)}`:'',s.mod&&s.mod.q?`${s.mod.type==='wall'?'Mur':'Sondage'} : ${esc(s.mod.q)}`:'',s.vote?`Vote : ${esc(s.vote.q)}`:'',s.inv?`Atout : ${esc(ITEMS[s.inv]||s.inv)}`:''].filter(Boolean).join('<br>');
-    rows+=`<tr><td class="n">${esc(s.n?'§'+s.n:s.nav)}</td><td><b>${esc(s.t||'')}</b>${extra?`<div class="x">${extra}</div>`:''}</td><td>${stepKinds(s).join(', ')}<br><small>${esc(stepProf(s))}</small></td><td class="d">${stepDur(s)} min</td><td><ul>${suites}</ul></td></tr>`});
+    rows+=`<tr><td class="n">${esc(s.n?'§'+s.n:s.nav)}</td><td><b>${esc(s.t||'')}</b>${extra?`<div class="x">${extra}</div>`:''}</td><td>${stepKinds(s).join(', ')}<br><small>${esc(stepProf(s))}</small></td><td class="d">${stepDur(s)} min${s.opt?`<br><small>+ ${s.opt.min} min si « ${esc(s.opt.label)} »</small>`:''}${s.optional?'<br><small>facultatif</small>':''}</td><td><ul>${suites}</ul></td></tr>`});
   [...document.body.children].forEach(el=>{if(el.tagName!=='SCRIPT')el.style.display='none'});document.body.className='carte';
   const cv=document.createElement('div');document.body.appendChild(cv);cv.innerHTML=`<style>
   body.carte{background:#fff;color:#0b2540;font:14px/1.4 system-ui,sans-serif;padding:24px;max-width:1200px;margin:auto}
@@ -2946,7 +2954,7 @@ function diceHTML(s){const st=game(),d=st.dice&&st.dice.s===s.id?st.dice:null;
   ${powerHTML(s)}<p class="msg" id="msg"></p></section>`}
 function nextHTML(s){if(!ANIM)return '';const st=game();
   if(s.comptes){const g=st.g;return `<section class="mod"><p class="tag">Les comptes</p><h2>Bien-être + Engagement = ${g.b+g.e}</h2><p>Attention ${g.a} · Motivation ${g.m}</p><div class="ctl"><button class="main" id="bCont">Révéler la fin</button></div><div class="path">${st.path.map(p=>`<span>${esc(S[IDX[p]]?S[IDX[p]].nav:p)}</span>`).join('')}</div><p class="msg" id="msg"></p></section>`}
-  const to=s.go?S[IDX[s.go]]:null;return to?`<div class="ctl"><button class="main" id="bCont">Continuer → ${esc(to.n?'§'+to.n:to.nav)}</button><span class="note2">Touche →</span>${game().hist.length?'<button id="bUndo">↶ Annuler le dernier choix</button>':''}</div>`:''}
+  let to=s.go?S[IDX[s.go]]:null;const op=to&&to.optional;if(op)to=S[IDX[to.go]];return to?`<div class="ctl"><button class="main" id="bCont">Continuer → ${esc(to.n?'§'+to.n:to.nav)}</button>${op?`<button id="bDoOpt">Si vous avez le temps : ${esc(op.label)}, ≈ ${op.min} min</button>`:''}<span class="note2">Touche →</span>${game().hist.length?'<button id="bUndo">↶ Annuler le dernier choix</button>':''}</div>`:''}
 function profilHTML(){const ppl=livePeople(),cnt={ens:0,doc:0,cpe:0,dir:0};for(const k in ppl)if(ppl[k]&&cnt[ppl[k].p]!==undefined)cnt[ppl[k].p]++;
   if(ANIM)return `<div class="pts">${Object.keys(PROFILS).map(k=>`<div><span>${esc(PROFILS[k])}</span><b>${cnt[k]}</b></div>`).join('')}</div>`;
   return `<p class="tag">Votre profil</p><div class="prof">${Object.keys(PROFILS).map(k=>`<button data-prof="${k}" aria-pressed="${myProf===k}">${esc(PROFILS[k])}</button>`).join('')}</div>
@@ -2964,8 +2972,9 @@ function modHTML(s){const m=s.mod;let h=`<section class="mod" aria-live="polite"
     if(ANIM||Number.isInteger(my))h+=barsHTML(m.id,m.o,!s.cmp);
     if(s.cmp&&(ANIM||Number.isInteger(my))){h=h.replace(/<div class="bars">/,'<div class="cmp"><div><h3>Maintenant</h3><div class="bars">');h+=`</div><div><h3>Au §1</h3>${barsHTML(s.cmp,m.o,false)}</div></div>`}}
   if(m.type==='wall'){const rvw=wallRev(m),nw=items(m.id).length;h+=`${s.jury?'':`<p class="tag">Mur des réponses</p><h2>${esc(m.q)}</h2>`}<form class="add" id="add"><input id="inp" maxlength="280" placeholder="Votre réponse…" aria-label="Votre réponse" autocomplete="off"><button id="send" disabled>Envoyer ➤</button></form>${rvw?wallHTML(m.id):`<div class="empty"><b style="font-size:1.6em;color:var(--ink)">${nw}</b><br>réponse${nw>1?'s':''} reçue${nw>1?'s':''}. ${ANIM?'Elles restent masquées sur tous les écrans.':'Les réponses seront affichées par l\'animatrice.'}</div>`}${ANIM?`<div class="ctl"><button class="${rvw?'':'main'}" id="bRevW">${rvw?'Masquer les réponses':'Révéler les réponses'}</button><span class="note2">Touche R</span></div>`:''}`}
+  if(s.after&&ANIM&&!ansOn(s))h+=`<div class="ctl"><button class="main" id="bAns">Révéler la réponse</button><span class="note2">Touche →</span></div>`;
   if(s.epreuve)h+=`<p class="tag">Points du labo</p>`+ptsHTML();
-  if(!s.vote)h+=nextHTML(s);
+  if(!s.vote&&ansOn(s))h+=nextHTML(s);
   return h+`<p class="msg" id="msg"></p></section>`}
 function memoryHTML(s){const md=get('memdone')||{},ppl=livePeople(),pk=get('pick');const nd=Object.keys(md).length;
   if(!ANIM)return `<section class="mod" style="padding:8px"><iframe class="memf" src="${esc(MEMORY_URL)}?embed=1" title="Le memory du labo"></iframe></section>`;
@@ -2977,11 +2986,14 @@ function memoryHTML(s){const md=get('memdone')||{},ppl=livePeople(),pk=get('pick
   <p class="msg"><a href="${esc(MEMORY_URL)}" target="_blank" rel="noopener">Ouvrir le memory en grand pour les deux joueurs ↗</a></p>${nextHTML(s)}</section>`}
 function allLinks(){const L=[];S.forEach(s=>(s.links||[]).forEach(l=>{if(!L.some(x=>x[1]===l[1]))L.push(l)}));[["Live Quiz","https://live-quiz.forge.apps.education.fr"],["Grégoire Borst, CLEMI (vidéo)","https://www.youtube.com/watch?v=SOlQsuCYPGc"]].forEach(l=>{if(!L.some(x=>x[1]===l[1]))L.push(l)});return L}
 const absURL=u=>{try{return new URL(u,location.href).href}catch(e){return u}};
+const jAns=()=>{try{return localStorage.getItem('w3-jury')||''}catch(e){return ''}};
 function recapText(){const st=game();const rcs=S.filter(s=>s.rc&&st.path.includes(s.id)).map(s=>s.rc);
   const fin=S.find(s=>s.fin&&st.path.includes(s.id));
-  return ["Webinaire 3 · Le labo de l'attention","Moins d'écrans garantit-il plus d'attention, de motivation, d'engagement et de bien-être ?","",
-  "LA RÉPONSE","Moins d'écrans ne garantit rien. Cela aide quand on supprime des interruptions non choisies, quand on protège le sommeil et quand on libère du temps pour la relation. Cela n'aide pas quand l'écran sert une activité exigeante (simulation, vérification d'une image, évaluation avec retour immédiat), ou quand l'interdiction ne propose aucune alternative.",
+  return ["Webinaire 3 · Le labo de l'attention","Moins d'écrans garantissent-ils plus d'attention, de motivation, d'engagement et de bien-être ?","",
+  "LA RÉPONSE","Moins d'écrans ne garantissent rien. Cela aide quand on supprime des interruptions non choisies, quand on protège le sommeil et quand on libère du temps pour la relation. Cela n'aide pas quand l'écran sert une activité exigeante (simulation, vérification d'une image, évaluation avec retour immédiat), ou quand l'interdiction ne propose aucune alternative.",
   fin?"Notre fin : "+fin.t.replace(/^Fin : /,''):"","",
+  "CE QUE DIT LA RECHERCHE, CE QUE DIT LE CADRE\n"+S.filter(s=>s.apport&&st.path.includes(s.id)).map(s=>s.apport.map(x=>"- "+x).join("\n")).join("\n"),"",
+  myProf&&S[IDX.temoins]?"MA QUESTION DE JURY\n"+S[IDX.temoins].jury[myProf].replace(/^§\d+ · /,'')+(jAns()?"\nMa réponse : "+jAns():""):"","",
   rcs.length?"MES CARTES RESSOURCES\n"+rcs.map(r=>"- "+r).join("\n"):"",
   Object.keys(myInv).filter(k=>ITEMS[k]).length?"\nMES ATOUTS\n"+Object.keys(myInv).filter(k=>ITEMS[k]).map(k=>"- "+ITEMS[k]).join("\n"):"",
   Object.keys(notes).length?"\nMES NOTES\n"+S.filter(s=>s.notes&&notes[s.notes.id]).map(s=>(s.notes.id==='n32'?"« Être et avoir », la place de l'erreur : ":"")+notes[s.notes.id].trim()).join("\n"):"","","À FAIRE DANS LES JOURS QUI VIENNENT","Rejouer au memory du labo : "+absURL(MEMORY_URL),"",
@@ -2998,7 +3010,7 @@ function resHTML(){const st=game();const rcs=S.filter(s=>s.rc&&st.path.includes(
   <div class="path">Votre chemin : ${st.path.map(p=>`<span>${esc(S[IDX[p]]?S[IDX[p]].nav:p)}</span>`).join('')}</div></section>
   <section class="mod"><p class="tag">Ressources</p><h2>Les liens de la formation</h2><ul class="resl">${[...new Map(L.map(l=>[l[1],l])).values()].map(([n,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join('')}<li>Simons et Chabris (1999), « Gorillas in our midst », <i>Perception</i></li></ul>
   ${ANIM?`<div class="ctl"><button id="bNew" class="${armed==='new'?'warn':''}">${armed==='new'?'Confirmer : remettre le jeu à zéro':'Nouvelle partie'}</button></div>`:''}</section>`}
-function waitHTML(){return ANIM?`<section class="welc"><p class="kick">Webinaire 3 · Le labo de l'attention</p><h1>Bienvenue !</h1><p class="wlead">Moins d'écrans garantit-il plus d'attention, de motivation, d'engagement et de bien-être ? Une formation dont vous êtes le héros.</p>
+function waitHTML(){return ANIM?`<section class="welc"><p class="kick">Webinaire 3 · Le labo de l'attention</p><h1>Bienvenue !</h1><p class="wlead">Moins d'écrans garantissent-ils plus d'attention, de motivation, d'engagement et de bien-être ? Une formation dont vous êtes le héros.</p>
   <ol class="wsteps"><li><b>1</b><span><strong>Scannez le QR code</strong> avec votre téléphone.</span></li><li><b>2</b><span><strong>Choisissez votre profil</strong> : enseignant, professeur documentaliste, CPE ou personnel de direction.</span></li><li><b>3</b><span><strong>Votez à chaque embranchement</strong> : le groupe décide de la suite de l'histoire.</span></li></ol></section>
   <section class="welr"><div class="mod qrpage waitqr"><canvas id="qrbig" aria-label="QR code pour rejoindre l'appli"></canvas><strong class="qrt">Scannez-moi</strong></div></section>`
   :`<section class="solo"><div class="txtcard waitcard"><p class="kick">Webinaire 3 · Le labo de l'attention</p><div class="okc" aria-hidden="true">✓</div><h1>Bienvenue, vous êtes connecté·e !</h1><p>L'aventure commence bientôt : le premier paragraphe apparaîtra ici automatiquement. Gardez cette page ouverte.</p></div></section>`}
@@ -3025,7 +3037,7 @@ function render(){clearTimeout(rTimer);rTimer=null;const s=S[cur];checkAward();
   else if(s.res)h=resHTML();
   else{h=sceneHTML(s);
     if(!opened(s))h+=ANIM?`<section class="mod"><p class="tag">Défi en cours</p><h2>${esc(s.defi.an)}</h2><div class="ctl"><button class="main" id="bOpen">${esc(s.defi.btn)}</button><span class="note2">Touche →</span></div></section>`:`<section class="mod"><p class="tag">Défi</p><h2>${esc(s.defi.ph)}</h2></section>`;
-    else if(s.vote){if(s.mod){h+=wallRev(s.mod)?voteHTML(s)+modHTML(s):modHTML(s)}else h+=voteHTML(s)}else if(s.qcm){h+=qcmHTML(s);if(s.mod)h+=modHTML(s)}else if(s.dice)h+=diceHTML(s);else if(s.mod||s.jury)h+=modHTML(s);
+    else if(s.vote){if(s.mod){h+=wallRev(s.mod)?voteHTML(s)+modHTML(s):modHTML(s)}else h+=voteHTML(s)}else if(s.qcm){h+=qcmHTML(s);if(s.mod)h+=modHTML(s)}else if(s.dice)h+=diceHTML(s);else if(s.opt&&!optOn(s)){if(ANIM)h+=`<section class="mod"><p class="tag">Activité facultative</p><h2>${esc(s.opt.label)} · ≈ ${s.opt.min} min</h2><p>${esc(s.opt.txt)}</p><div class="ctl"><button id="bOpt">Lancer l'activité</button></div>${nextHTML(s)}<p class="msg" id="msg"></p></section>`}else if(s.mod||s.jury)h+=modHTML(s);
     else if(ANIM)h+=`<section class="mod">${s.comptes?'':`<p class="tag">${s.fin?'Fin de l\'histoire':s.reveal?'Révélation':'Conséquence'}</p>`}${s.comptes?nextHTML(s):`<h2>${s.fin?'Allez maintenant au paragraphe de votre profil (§34 à §37).':s.reveal?'Tous les chemins se rejoignent ici.':'Les jauges ont bougé.'}</h2>${nextHTML(s)}`}<p class="msg" id="msg"></p></section>`;
     else h+=s.comptes?`<section class="mod"><p class="tag">Les comptes</p><h2>Bien-être + Engagement = ${st.g.b+st.g.e}</h2><p>Attention ${st.g.a} · Motivation ${st.g.m}</p><p class="msg">L'animatrice révèle la fin…</p></section>`:''}
   /* éviter de recréer l'iframe du memory à chaque mise à jour */
@@ -3053,7 +3065,7 @@ function followNow(){const n=get('now');
   if(Number.isInteger(n)&&n!==cur&&n>=0&&n<S.length)go(n,false)}
 const fromHash=()=>{const i=S.findIndex(s=>'#'+s.id===location.hash);return i<0?0:i};
 /* Suivant : selon le paragraphe, appliquer le vote, lancer le dé ou continuer */
-function next(){const s=S[cur];if(s.wait)return go(IDX.p1);if(!opened(s))return openDefi();if(s.vote&&s.mod&&!wallRev(s.mod))return revWall();if(s.vote){const{bi,best}=majority();if(bi>=0&&best>0)return choose(bi);return msg('Aucun vote pour l\'instant : utilisez les boutons « Aller au § ».')}
+function next(){const s=S[cur];if(s.wait)return go(IDX.p1);if(!opened(s))return openDefi();if(s.vote&&s.mod&&!wallRev(s.mod))return revWall();if(s.qcm&&!qrev(s))return toggleRev();if(s.after&&!ansOn(s))return setRev('ans:'+s.id,true);if(s.vote){const{bi,best}=majority();if(bi>=0&&best>0)return choose(bi);return msg('Aucun vote pour l\'instant : utilisez les boutons « Aller au § ».')}
   if(s.dice){const st=game();if(!(st.dice&&st.dice.s===s.id))return roll()}cont()}
 function prev(){const st=game();const p=st.path;const i=p.lastIndexOf(S[cur].id);if(i>0)return go(IDX[p[i-1]]);go(cur-1)}
 
@@ -3062,11 +3074,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(b.dataset.poll!==undefined){animCount(b.dataset.pid,+b.dataset.poll,+b.dataset.d);return}
   if(b.dataset.choose!==undefined){choose(+b.dataset.choose);return}
   if(b.dataset.pts){addPts(b.dataset.pts,+b.dataset.d);return}
-  if(b.dataset.prof){myProf=b.dataset.prof;try{localStorage.setItem('w3-prof',myProf)}catch(e){}req(`/people/${me}`,'PUT',{p:myProf,n:myName,at:{'.sv':'timestamp'}});render();return}
+  if(b.dataset.prof){meOpen=false;myProf=b.dataset.prof;try{localStorage.setItem('w3-prof',myProf)}catch(e){}req(`/people/${me}`,'PUT',{p:myProf,n:myName,at:{'.sv':'timestamp'}});render();return}
   if(b.dataset.vote){get('votes',b.dataset.vote,me)?req(`/votes/${b.dataset.vote}/${me}`,'DELETE'):req(`/votes/${b.dataset.vote}/${me}`,'PUT',true);return}
   if(b.dataset.del){const id=b.dataset.del;if(armed===id){armed=null;req(`/hidden/${id}`,'PUT',true)}else{armed=id;render()}return}
   const id=b.id;
-  if(id==='bOpen')openDefi();else if(id==='bAll')toggleAll();else if(id==='bCarte')window.open(location.pathname+'?anim&carte','_blank','noopener');else if(id==='bRevW')revWall();else if(id==='bCopy')copyRecap();else if(id==='bRev')toggleRev();else if(id==='bMaj')next();else if(id==='bPow')usePower();else if(id==='bRoll')roll();else if(id==='bCont')cont();else if(id==='bUndo')undo();
+  if(id==='bOpen')openDefi();else if(id==='bOpt')setRev('opt:'+S[cur].id,true);else if(id==='bAns')setRev('ans:'+S[cur].id,true);else if(id==='bDoOpt')cont(true);else if(id==='bMe'){meOpen=!meOpen;render()}else if(id==='bAll')toggleAll();else if(id==='bCarte')window.open(location.pathname+'?anim&carte','_blank','noopener');else if(id==='bRevW')revWall();else if(id==='bCopy')copyRecap();else if(id==='bRev')toggleRev();else if(id==='bMaj')next();else if(id==='bPow')usePower();else if(id==='bRoll')roll();else if(id==='bCont')cont();else if(id==='bUndo')undo();
   else if(id==='bNew'){if(armed==='new'){armed=null;newGame()}else{armed='new';render()}}
   else if(id==='rstall'){if(armed==='rstall'){armed=null;b.textContent='Réinitialiser';b.classList.remove('warn');newGame()}else{armed='rstall';b.textContent='Confirmer : tout remettre à zéro';b.classList.add('warn');setTimeout(()=>{if(armed==='rstall'){armed=null;b.textContent='Réinitialiser';b.classList.remove('warn')}},5000)}}
   else if(id==='bPick'){const ppl=livePeople();let n=Object.values(ppl).map(p=>p&&p.n&&String(p.n).trim()).filter(Boolean);n=n.concat(($('#xnames').value||'').split('\n').map(x=>x.trim()).filter(Boolean));n=[...new Set(n)];
@@ -3075,7 +3087,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 });
 document.addEventListener('submit',async e=>{e.preventDefault();
   if(e.target.id==='fname'){myName=$('#iname').value.trim().slice(0,30);try{localStorage.setItem('w3-name',myName)}catch(x){}req(`/people/${me}`,'PUT',{p:myProf||'',n:myName,at:{'.sv':'timestamp'}});$('#iname').blur();render();msg('Merci !');return}
-  if(e.target.id==='add'){const v=$('#inp').value.trim();const m=S[cur].mod;if(!v||!m)return;const ok=await addItem(m.id,v.slice(0,280));if(ok){$('#inp').value='';$('#send').disabled=true;msg('Merci, c\'est envoyé !')}}});
+  if(e.target.id==='add'){const v=$('#inp').value.trim();const m=S[cur].mod;if(!v||!m)return;if(m.id==='jury'){try{localStorage.setItem('w3-jury',v)}catch(x){}}const ok=await addItem(m.id,v.slice(0,280));if(ok){$('#inp').value='';$('#send').disabled=true;msg('Merci, c\'est envoyé !')}}});
 document.addEventListener('input',e=>{if(e.target.id==='inp')$('#send').disabled=!e.target.value.trim();if(e.target.id==='xnames'){try{localStorage.setItem('w3-names',e.target.value)}catch(x){}}if(e.target.id==='ntxt'){const k=e.target.dataset.nid,v=e.target.value;if(v.trim())notes[k]=v;else delete notes[k];try{localStorage.setItem('w3-notes',JSON.stringify(notes))}catch(x){}const m=$('#nmsg2');if(m)m.textContent='Enregistré sur ce téléphone.'}});
 /* le memory (dans l'iframe) signale la fin de la partie */
 window.addEventListener('message',e=>{const d=e.data;if(!d||d.type!=='labo-memory-done')return;req(`/memdone/${me}`,'PUT',{n:myName||'',tries:+d.tries||0,s:+d.s||0,at:{'.sv':'timestamp'}})});
