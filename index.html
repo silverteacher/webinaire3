@@ -253,6 +253,7 @@ body.part .anim-only{display:none!important}
 .sheet[hidden]{display:none}
 .foot .warn,.ctl .warn{background:var(--or);color:#fff}
 .g .gt,.g .gf{display:block}
+
 </style>
 </head>
 <body>
@@ -2573,12 +2574,13 @@ var qrcode = function() {
 {
 /* ===================== RÉGLAGES ===================== */
 const LIEN_COURT="";
-const ADRESSE_PUBLIQUE="https://silvertamelie.forge.apps.education.fr/webinaire3/";
+/* Laisser vide : le QR code reprend automatiquement l'adresse où la page est publiée (GitHub, Forge…) */
+const ADRESSE_PUBLIQUE="";
 const DATE_WEBINAIRE="";
 const BASE="https://le-mur-des-savoirs-default-rtdb.europe-west1.firebasedatabase.app/webinaire-3";
 /* Vidéo du gorille : collez ici l'identifiant YouTube de la version que vous diffusez (ex. vJG698U2Mvo) */
 const YT_GORILLE="";
-const MEMORY_URL="memory.html";
+const MEMORY_URL="memo3.html";
 
 /* ===================== LE LIVRE-JEU ===================== */
 const GAUGES=[["a","Attention"],["m","Motivation"],["e","Engagement"],["b","Bien-être"]];
@@ -2641,7 +2643,12 @@ const S=[
  txt:["Les écrans sont encore allumés. Un interne actualise Pronote en boucle en attendant une note.","Épreuve de la sketchnote : pendant la vidéo, prenez des notes dessinées sur papier. Trois volontaires partageront leur feuille à l'écran."],
  apport:["L'angoisse des notes : la chronique de France Inter et l'enquête de La Brèche.","Deux collèges parisiens limitent Pronote : trêve des notes en fin de mois pour l'un, accès des élèves coupé pour l'autre.","Le principal fait état d'une baisse du cyberharcèlement, mais ce n'est pas une évaluation."],
  links:[["La Brèche : des établissements résistent à Pronote","https://journal-labreche.fr/des-etablissements-resistent-a-pronote-lappli-de-lhyperconnexion-scolaire/"],["Chronique de France Inter (11 mai 2026)","https://www.radiofrance.fr/franceinter/podcasts/les-80/les-80-de-florence-paracuellos-du-lundi-11-mai-2026-4515546"]],
- mod:{type:"poll",id:"sketch",q:"Quelle sketchnote est la plus claire ?",o:["Feuille 1","Feuille 2","Feuille 3"]},pts:"La sketchnote élue rapporte 2 points à l'équipe de son auteur. Clin d'œil : l'écran sert ici à partager une production faite à la main.",go:"p19"},
+ mod:{type:"poll",id:"sketch",q:"Quelle sketchnote est la plus claire ?",o:["Feuille 1","Feuille 2","Feuille 3"]},pts:"La sketchnote élue rapporte 2 points à l'équipe de son auteur. Clin d'œil : l'écran sert ici à partager une production faite à la main.",go:"inter"},
+{id:"inter",nav:"§18 bis",lieu:L3,t:"Les activités intercalaires",short:"Transformer pour comprendre : un texte devient un schéma.",
+ txt:["Avec Frédéric Guilleray : entre deux apports, de courtes activités obligent chacun à transformer l'information, plutôt qu'à la relire.","Exemples : expliquer le lien entre a et b, trouver des exemples et des contre-exemples, compléter un tableau, transformer un texte en schéma ou en sketchnote."],
+ apport:["Objectif : permettre à tout le monde de quitter l'illusion de maîtrise et lutter contre le décrochage (Proust, 2021, Penser vite ou penser bien ?, Odile Jacob).","L'IA peut aider l'enseignant à générer des exercices intercalaires pertinents.","À distance, ces exercices servent à vérifier la compréhension."],
+ links:[["Conférence de Frédéric Guilleray (Podeduc)","https://podeduc.apps.education.fr/video/171336-conference-de-frederic-guilleray-les-sciences-cognitives-au-service-de-laccessibilite-des-apprentissages/"]],
+ mod:{type:"poll",id:"inter",q:"Quelle activité intercalaire testeriez-vous demain en classe ?",o:["Transformer un texte en schéma ou en sketchnote","Trouver des exemples et des contre-exemples","Expliquer le lien entre deux notions","Compléter un tableau"]},go:"p19"},
 {id:"p19",n:19,nav:"§19",lieu:L3,t:"Que fait le CPE ?",txt:["Il est 22 h 45 et l'internat ne dort pas."],
  vote:{q:"Que décidez-vous ?",o:[{t:"Ramasser les téléphones à 22 h",go:"p20"},{t:"Instaurer un temps calme co-construit avec les internes",go:"p21"},{t:"Ne rien changer, c'est leur temps libre",go:"p22"},{t:"Réunir le CVL",go:"p21",pw:"cpe"}]}},
 {id:"p20",n:20,nav:"§20",lieu:L3,t:"Le ramassage",txt:["Les téléphones sont rangés dans une boîte au bureau des surveillants."],fx:{b:1,m:-1},
@@ -2812,6 +2819,9 @@ function videoHTML(s){if(!ANIM)return `<p class="msg">▶ ${esc(s.vt)} : vidéo 
 function sceneHTML(s){const st=game();
   const num=s.n?`<span class="num">§${s.n}</span> · `:s.nav.startsWith('§')?`<span class="num">${esc(s.nav)}</span> · `:'';
   let h=`<section class="scene${s.fin?' end3':''}"><p class="kick">${esc(s.lieu)}</p><h1>${num}${esc(s.t)}</h1>`;
+  /* téléphones : une phrase seulement, le détail reste sur l'écran de l'animatrice */
+  if(!ANIM){const t=s.short||(s.txt&&s.txt[0]);if(t)h+=`<p>${esc(t)}</p>`;if(s.fx||s.inv)h+=fxHTML(s.fx,s.inv);if(s.rc)h+=`<div class="rcard"><small>Carte ressource gagnée</small>${esc(s.rc)}</div>`;
+    if(s.fin)h+=`<div class="rcard"><small>Réponse à l'énigme</small>Moins d'écrans ne garantit rien : tout dépend de ce que l'écran remplace et de l'objectif.</div>`;return h+`</section>`}
   (s.txt||[]).forEach(p=>h+=`<p>${esc(p)}</p>`);
   if(s.fx||s.inv)h+=fxHTML(s.fx,s.inv);
   if(s.apport)h+=`<div class="apport"><b>Ce que dit la recherche, ce que dit le cadre</b><ul>${s.apport.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
@@ -2827,7 +2837,7 @@ function voteHTML(s){const st=game(),id='v'+s.id,{a,c,tot}=counts(id,s.vote.o.le
   const lock=o=>(o.pw&&st.pw[o.pw])?'pouvoir déjà utilisé':(o.need&&!st.inv[o.need])?`il faut « ${ITEMS[o.need]} »`:'';
   let h=`<section class="mod" aria-live="polite"><p class="tag">Vote du groupe</p><h2>${esc(s.vote.q)}</h2>`;
   if(!ANIM)h+=`<div class="choice">${s.vote.o.map((o,i)=>{const lk=lock(o);return `<button data-ans="${i}" data-pid="${id}" aria-pressed="${my===i}" ${lk?'disabled':''}>${esc(o.t)}${o.pw?`<span class="badge">⚡ ${esc(PROFILS[o.pw])}</span>`:''}${o.need?`<span class="badge">🎒 ${esc(ITEMS[o.need])}</span>`:''}<span class="to">${lk?'🔒 '+esc(lk):'→ §'+S[IDX[o.go]].n}</span></button>`}).join('')}</div><p class="msg">${Number.isInteger(my)?'Vote enregistré. Vous pouvez le changer.':'Touchez votre choix.'}</p>`;
-  h+=`<div class="bars">${s.vote.o.map((o,i)=>{const n=c[i],p=tot?Math.round(100*n/tot):0,lk=lock(o);return `<div class="bar"><span class="lab">${esc(o.t)}${o.pw?` <span class="badge">⚡ ${esc(PROFILS[o.pw])}</span>`:''}${o.need?` <span class="badge">🎒 ${esc(ITEMS[o.need])}</span>`:''} <small class="msg">→ §${S[IDX[o.go]].n}${lk?' · 🔒 '+esc(lk):''}</small></span><span class="n">${n} · ${p} %</span>${ANIM?`<div class="pm ctl"><button data-poll="${i}" data-pid="${id}" data-d="1" aria-label="Ajouter un vote">+1</button><button data-poll="${i}" data-pid="${id}" data-d="-1" aria-label="Retirer un vote">−1</button><button class="go" data-choose="${i}" ${lk?'disabled':''}>Aller au §${S[IDX[o.go]].n}</button></div>`:''}<div class="track"><div class="fill" style="width:${p}%"></div></div></div>`}).join('')}</div><p class="msg">${tot} vote${tot>1?'s':''}</p>`;
+  if(ANIM)h+=`<div class="bars">${s.vote.o.map((o,i)=>{const n=c[i],p=tot?Math.round(100*n/tot):0,lk=lock(o);return `<div class="bar"><span class="lab">${esc(o.t)}${o.pw?` <span class="badge">⚡ ${esc(PROFILS[o.pw])}</span>`:''}${o.need?` <span class="badge">🎒 ${esc(ITEMS[o.need])}</span>`:''} <small class="msg">→ §${S[IDX[o.go]].n}${lk?' · 🔒 '+esc(lk):''}</small></span><span class="n">${n} · ${p} %</span>${ANIM?`<div class="pm ctl"><button data-poll="${i}" data-pid="${id}" data-d="1" aria-label="Ajouter un vote">+1</button><button data-poll="${i}" data-pid="${id}" data-d="-1" aria-label="Retirer un vote">−1</button><button class="go" data-choose="${i}" ${lk?'disabled':''}>Aller au §${S[IDX[o.go]].n}</button></div>`:''}<div class="track"><div class="fill" style="width:${p}%"></div></div></div>`}).join('')}</div><p class="msg">${tot} vote${tot>1?'s':''}</p>`;
   if(ANIM){const{bi,best}=majority();h+=`<div class="ctl"><button class="main" id="bMaj" ${bi<0||best<=0?'disabled':''}>Appliquer le choix majoritaire${bi>=0&&best>0?` → §${S[IDX[s.vote.o[bi].go]].n}`:''}</button><span class="note2">Touche V. Les +1 et −1 comptent les votes du chat.</span></div>`}
   return h+powerHTML(s)+`<p class="msg" id="msg"></p></section>`}
 function powerHTML(s){if(!s.pwAct)return '';const st=game(),u=st.pw[s.pwAct.k];
@@ -2854,8 +2864,8 @@ function modHTML(s){const m=s.mod;let h=`<section class="mod" aria-live="polite"
     :`<p class="tag">Votre question de jury</p><h2>${esc(myProf?s.jury[myProf]:'Choisissez votre profil au §1 pour voir votre question.')}</h2>`}
   if(m.type==='poll'){const{a}=counts(m.id,m.o.length),my=a[me];h+=`<p class="tag">${s.profil?'L\'énigme':'Sondage'}</p><h2>${esc(m.q)}</h2>`;
     if(!ANIM)h+=`<div class="choice">${m.o.map((o,i)=>`<button data-ans="${i}" data-pid="${m.id}" aria-pressed="${my===i}">${esc(o)}</button>`).join('')}</div>`;
-    h+=barsHTML(m.id,m.o,!s.cmp);
-    if(s.cmp){h=h.replace(/<div class="bars">/,'<div class="cmp"><div><h3>Maintenant</h3><div class="bars">');h+=`</div><div><h3>Au §1</h3>${barsHTML(s.cmp,m.o,false)}</div></div>`}}
+    if(ANIM||Number.isInteger(my))h+=barsHTML(m.id,m.o,!s.cmp);
+    if(s.cmp&&(ANIM||Number.isInteger(my))){h=h.replace(/<div class="bars">/,'<div class="cmp"><div><h3>Maintenant</h3><div class="bars">');h+=`</div><div><h3>Au §1</h3>${barsHTML(s.cmp,m.o,false)}</div></div>`}}
   if(m.type==='wall'){h+=`${s.jury?'':`<p class="tag">Mur des réponses</p><h2>${esc(m.q)}</h2>`}${wallHTML(m.id)}<form class="add" id="add"><input id="inp" maxlength="280" placeholder="Votre réponse…" aria-label="Votre réponse" autocomplete="off"><button id="send" disabled>Envoyer ➤</button></form>`}
   if(s.epreuve)h+=`<p class="tag">Points du labo</p>`+ptsHTML();
   h+=nextHTML(s);
