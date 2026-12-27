@@ -2628,7 +2628,11 @@ const S=[
  txt:["En salle 112, Mme Lefèvre commence par un défi : comptez les passes entre les joueurs en blanc."],
  apport:["La cécité attentionnelle (Simons et Chabris, 1999) : dans l'expérience originale, environ la moitié des observateurs ne voient pas le gorille.","L'attention sélectionne, donc elle exclut.","Extraits choisis de la conférence de Frédéric Guilleray."],
  links:[["Conférence de Frédéric Guilleray (Podeduc)","https://podeduc.apps.education.fr/video/171336-conference-de-frederic-guilleray-les-sciences-cognitives-au-service-de-laccessibilite-des-apprentissages/"]],
- mod:{type:"poll",id:"gorille",q:"Avez-vous vu le gorille ?",o:["Oui, je l'ai vu","Non, je ne l'ai pas vu","Je connaissais déjà la vidéo"]},go:"p7"},
+ mod:{type:"poll",id:"gorille",q:"Avez-vous vu le gorille ?",o:["Oui, je l'ai vu","Non, je ne l'ai pas vu","Je connaissais déjà la vidéo"]},go:"p6b"},
+{id:"p6b",nav:"§6 bis",lieu:L1,t:"L'épreuve des crêpes",
+ txt:["Autre idée de la conférence : le cerveau apprend aussi en se trompant, à condition que l'erreur soit repérée et reprise. Voyons-le en classe.","Dans « Être et avoir » (Nicolas Philibert, 2002), le maître fait préparer des crêpes, puis fait expliquer aux enfants ce qu'ils ont fait.","Pendant l'extrait, repérez la place des erreurs : où surviennent-elles, et qu'en fait le maître ?"],
+ links:[["« Être et avoir » : la scène des crêpes (à 22 min 12 s)","https://youtu.be/4U32HimPOMI?t=1332"]],
+ notes:{id:"n32",q:"Pendant l'extrait, notez où apparaissent les erreurs et ce qu'en fait le maître."},mod:{type:"wall",id:"crepes",q:"La place de l'erreur : qu'avez-vous repéré ?"},go:"p7"},
 {id:"p7",n:7,nav:"§7",lieu:L1,t:"Capter l'attention",
  txt:["Il est 16 h, la 4e de Mme Lefèvre décroche.","Question provocatrice : faut-il absolument du numérique pour capter l'attention des élèves ?"],
  links:[["Live Quiz (Forge des communs numériques)","https://live-quiz.forge.apps.education.fr"]],
@@ -2696,14 +2700,10 @@ const S=[
  apport:["Margarida Romero, AIdiots (2026) : l'IA agit comme un ascenseur cognitif. Utile de temps en temps, elle prive d'apprentissage quand elle remplace l'effort (« cycle de dette cognitive »).","La créativité alterne pensée divergente et pensée convergente, et l'élève doit garder la main sur ce processus."],
  links:[["Margarida Romero, AIdiots (2026), texte intégral sur HAL","https://hal.science/hal-05746048/document"],["Le blog de Margarida Romero","https://margaridaromero.wordpress.com"]],
  vote:{q:"Comment organisez-vous le projet ?",o:[{t:"Un atelier d'IA générative dès le départ",go:"p29"},{t:"Un projet entièrement fait main, sur plusieurs séances",go:"p30"},{t:"La main d'abord, puis l'IA pour améliorer et critiquer",go:"p31",bonus:{any:["loupe","lecture"],fx:{e:1}}}]}},
-{id:"p29",n:29,nav:"§29",lieu:L4,t:"L'IA d'abord",txt:["Les productions arrivent vite et sont correctes, mais elles se ressemblent toutes.","Dans une étude rapportée par Romero, l'IA consultée dès la première minute homogénéise les solutions des groupes."],fx:{m:1,e:-1},go:"p32"},
-{id:"p30",n:30,nav:"§30",lieu:L4,t:"Le fait main",txt:["Les idées sont les plus variées, mais la qualité varie fortement d'un groupe à l'autre (Romero)."],fx:{e:1,a:1,m:-1},go:"p32"},
-{id:"p31",n:31,nav:"§31",lieu:L4,t:"La main, puis l'IA",txt:["Les élèves réfléchissent d'abord seuls, puis confrontent leurs idées à l'IA.","C'est la condition « IA différée » rapportée par Romero : des idées plus diverses, et de meilleurs résultats ensuite, même sans IA."],fx:{e:2},go:"p32"},
-{id:"p32",n:32,nav:"§32",lieu:L4,t:"L'épreuve des crêpes",
- txt:["Dans « Être et avoir » (Nicolas Philibert, 2002), le maître fait préparer des crêpes, puis fait expliquer aux enfants ce qu'ils ont fait.","Pendant l'extrait, repérez la place des erreurs : où surviennent-elles, et qu'en fait le maître ?"],
- links:[["« Être et avoir » : la scène des crêpes (à 22 min 12 s)","https://youtu.be/4U32HimPOMI?t=1332"]],
- notes:{id:"n32",q:"Pendant l'extrait, notez où apparaissent les erreurs et ce qu'en fait le maître."},mod:{type:"wall",id:"crepes",q:"La place de l'erreur : qu'avez-vous repéré ?"},go:"p32b"},
-{id:"p32b",nav:"§32 bis",lieu:L4,t:"Ludifier, c'est mettre un écran ?",
+{id:"p29",n:29,nav:"§29",lieu:L4,t:"L'IA d'abord",txt:["Les productions arrivent vite et sont correctes, mais elles se ressemblent toutes.","Dans une étude rapportée par Romero, l'IA consultée dès la première minute homogénéise les solutions des groupes."],fx:{m:1,e:-1},go:"p32b"},
+{id:"p30",n:30,nav:"§30",lieu:L4,t:"Le fait main",txt:["Les idées sont les plus variées, mais la qualité varie fortement d'un groupe à l'autre (Romero)."],fx:{e:1,a:1,m:-1},go:"p32b"},
+{id:"p31",n:31,nav:"§31",lieu:L4,t:"La main, puis l'IA",txt:["Les élèves réfléchissent d'abord seuls, puis confrontent leurs idées à l'IA.","C'est la condition « IA différée » rapportée par Romero : des idées plus diverses, et de meilleurs résultats ensuite, même sans IA."],fx:{e:2},go:"p32b"},
+{id:"p32b",n:32,nav:"§32",lieu:L4,t:"Ludifier, c'est mettre un écran ?",
  txt:["Une question provocatrice, pour finir l'atelier."],
  apport:["La ludification, c'est utiliser des mécaniques de jeu (défis, récit, points, choix), pas un support.","Ce livre-jeu en est la preuve."],
  rc:"Le jeu est une mécanique, pas un écran.",qcm:{id:"q32",item:"q_jeu",q:"Ludifier une séance, c'est d'abord…",o:["utiliser des écrans","utiliser des mécaniques de jeu : défi, récit, choix","distribuer des récompenses","jouer en fin de cours"],ok:1,ex:"La ludification utilise des éléments de jeu hors du jeu. Ce livre-jeu en est l'exemple : il fonctionnerait aussi sur papier."},go:"p33"},
@@ -2713,7 +2713,7 @@ const S=[
 {id:"p39",n:39,nav:"§39",lieu:LE,t:"Fin : le collège silencieux",fin:true,gain:"Moins d'interruptions et des classes plus calmes.",perte:"L'usage se déplace hors de l'établissement, l'esprit critique numérique est peu travaillé et des outils utiles sont abandonnés.",go:"temoins"},
 {id:"p40",n:40,nav:"§40",lieu:LE,t:"Fin : le collège connecté",fin:true,gain:"De l'enthousiasme et des outils riches.",perte:"Un effet de nouveauté qui s'étiole, des interruptions et un engagement parfois de surface.",go:"temoins"},
 {id:"temoins",nav:"§34-37",lieu:LE,t:"Les témoignages",
- txt:["Chaque profil répond à sa question de jury en trois phrases : l'objectif, le mécanisme, une référence.","Des volontaires témoignent ensuite à l'oral."],
+ txt:["Chaque profil répond à sa question de jury en trois phrases : l'objectif, le mécanisme, une référence.","Tout le monde écrit sa réponse ; deux volontaires la lisent ensuite à l'oral."],dur:5,
  jury:{ens:"§34 · Faut-il du numérique pour capter l'attention de vos élèves ?",doc:"§35 · Vous voyez un élève endormi au CDI. Que faites-vous ?",cpe:"§36 · Un parent conteste le ramassage des téléphones à l'internat. Que lui répondez-vous ?",dir:"§37 · Comment appliquez-vous le portable en pause sans renoncer au numérique pédagogique ?"},
  mod:{type:"wall",id:"jury",q:"Votre réponse au jury, en trois phrases"},go:"enigme"},
 {id:"enigme",nav:"L'énigme",lieu:LE,t:"Retour à l'énigme",after:true,short:"Votez de nouveau : votre avis a-t-il changé depuis le §1 ?",
@@ -2915,7 +2915,7 @@ function qcmHTML(s){const q=s.qcm,st=game(),rv=!!(st.rev&&st.rev[q.id]),{a,c,tot
 
 /* ===== Carte des choix (écran animatrice, nouvel onglet) ===== */
 function stepKinds(s){const k=[];if(s.defi)k.push('défi');if(s.yt!==undefined||s.links&&s.links.some(l=>/youtu/.test(l[1])))k.push('vidéo');if(s.img||s.phImg)k.push('image');if(s.vote)k.push('vote');if(s.qcm)k.push('QCM');if(s.dice)k.push('dé');if(s.mod&&s.mod.type==='poll')k.push('sondage');if(s.mod&&s.mod.type==='wall')k.push('mur');if(s.notes)k.push('notes');if(s.jury)k.push('jury');if(s.fin)k.push('fin');if(s.reveal)k.push('révélation');if(!k.length)k.push('récit');return k}
-function stepDur(s){let m=1;if(s.vote)m+=2;if(s.qcm)m+=2;if(s.dice)m+=1;if(s.mod&&s.mod.type==='poll'&&!s.opt)m+=1;if(s.mod&&s.mod.type==='wall')m+=4;if(s.defi)m+=2;if(s.yt!==undefined)m+=2;if(s.notes)m+=4;if(s.apport)m+=2;if(s.jury)m+=4;if(s.res||s.wait)m=1;return m}
+function stepDur(s){if(s.dur)return s.dur;let m=1;if(s.vote)m+=2;if(s.qcm)m+=2;if(s.dice)m+=1;if(s.mod&&s.mod.type==='poll'&&!s.opt)m+=1;if(s.mod&&s.mod.type==='wall')m+=4;if(s.defi)m+=2;if(s.yt!==undefined)m+=2;if(s.notes)m+=4;if(s.apport)m+=2;if(s.jury)m+=4;if(s.res||s.wait)m=1;return m}
 function stepProf(s){const f=voteFor(s);if(f)return 'Vote : '+f.map(k=>PROFILS[k]).join(', ');if(s.jury)return 'Chaque profil';const p=[];if(s.vote)s.vote.o.forEach(o=>{if(o.pw&&!p.includes(PROFILS[o.pw]))p.push('Pouvoir '+PROFILS[o.pw])});return p.join(', ')||'Tous'}
 function drawCarte(){document.title='Carte des choix · Webinaire 3';
   const lab=id=>S[IDX[id]]?(S[IDX[id]].n?'§'+S[IDX[id]].n:S[IDX[id]].nav):id;
