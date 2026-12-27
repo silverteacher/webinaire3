@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory du labo de l'attention</title>
+<meta name="claude:search" content="Jeu de memory pédagogique de fin de webinaire sur les écrans, l'attention et les sciences cognitives. On retourne des cartes pour associer une notion à une situation de classe, une étude à son résultat, une idée reçue à ce que dit la recherche ou un texte officiel à ce qu'il prévoit. Chaque paire trouvée ouvre une carte d'explication avec sa source. Un mode animatrice permet de tirer au sort deux participants.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fa,#08192c);--panel:light-dark(#fff,#0f2742);--ink:light-dark(#0b2540,#e9f1f8);--soft:light-dark(#4d6176,#a9bccd);--band:#0b2540;--blue:#0ea0dc;--mag:#e8792b;--ko:#d64545;--tint:light-dark(#e6f5fc,#12324f);--line:light-dark(#d5dee7,#24405e);--ok:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+body::after{content:"";position:fixed;right:0;bottom:0;width:clamp(90px,15vw,220px);aspect-ratio:1;background:var(--blue);clip-path:polygon(100% 0,100% 100%,0 100%);opacity:.9;pointer-events:none;z-index:-1}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:800;line-height:1.1;margin:0}
+button,textarea{font:inherit}
+button{cursor:pointer;border-radius:10px;min-height:44px;padding:0 16px;border:0;background:var(--tint);color:var(--ink);font-weight:600}
+button.main{background:var(--mag);color:#fff;font-weight:800;box-shadow:0 6px 16px -6px #e8792bcc}
+button:focus-visible,.card:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+header{background:var(--band);color:#fff;padding:18px 16px 16px}
+.wrap{max-width:1100px;margin:0 auto}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(26px,5vw,40px)}
+header p{margin:4px 0 0;color:#c4d3e2;font-size:15px}
+.stats{display:flex;gap:18px;font-size:14px;color:#c4d3e2}
+.stats b{display:block;font:800 24px Outfit,sans-serif;color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:14px 16px 0}
+.bar p{margin:0;color:var(--soft);font-size:15px;flex:1 1 260px}
+main{padding:14px 16px 40px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}}
+.card{position:relative;min-height:150px;perspective:900px;border:0;padding:0;background:none;border-radius:12px;text-align:start;font-weight:400}
+.in{position:absolute;inset:0;transition:transform .45s;transform-style:preserve-3d}
+.card.up .in{transform:rotateY(180deg)}
+.f,.b{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;display:flex;flex-direction:column;padding:10px}
+.b{background:var(--band);color:#fff;align-items:center;justify-content:center;background-image:linear-gradient(135deg,transparent 62%,var(--blue) 62%)}
+.b span{font:800 32px Outfit,sans-serif;color:#fff}
+.f{background:var(--panel);border:1px solid var(--line);box-shadow:0 12px 28px -22px #0b254099;transform:rotateY(180deg);gap:6px}
+.f small{font-size:13px;font-weight:700;color:var(--blue)}
+.f span{font-size:14px;line-height:1.3;font-weight:500;hyphens:auto}
+@media(max-width:420px){.f span{font-size:13px}.f,.b{padding:8px}}
+.card.done .f{border:2px solid var(--ok);background:light-dark(#e9f8ef,#10301f)}
+.card.done{pointer-events:none}
+.card.bad .f{border:2px solid var(--ko)}
+.anim{display:none;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 16px;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+body.anim-on .anim{display:grid}
+@media(max-width:700px){.anim{grid-template-columns:minmax(0,1fr)}}
+.anim h2{font-size:20px;margin-bottom:6px}
+.anim textarea{width:100%;min-height:120px;border:2px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink);font-size:16px}
+.pick{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.pick div{flex:1 1 140px;background:var(--blue);color:#fff;border-radius:12px;padding:14px;font:800 clamp(22px,3vw,32px) Outfit,sans-serif;text-align:center}
+.note{font-size:14px;color:var(--soft);margin:6px 0 0}
+body.anim-on .f span{font-size:16px}
+body.anim-on .card{min-height:150px}
+dialog{border:0;border-radius:16px;padding:0;max-width:560px;width:calc(100% - 24px);background:var(--panel);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#08192cb3}
+.dh{background:var(--band);color:#fff;padding:16px 18px}
+.dh small{color:#7fd0f2;font-size:14px;font-weight:700}
+.dh h2{font-size:22px;margin-top:4px}
+.db{padding:16px 18px 18px;display:grid;gap:12px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;font-weight:600;font-size:15px}
+.pair div{border:2px solid var(--line);border-radius:10px;padding:8px}
+.pair i{font-style:normal;color:var(--blue);font-weight:800}
+.q{font-weight:600}
+.opts{display:grid;gap:8px}
+.opts button{text-align:start;font-weight:500;padding:10px 16px;height:auto;line-height:1.3}
+.opts button.no{background:var(--ko);color:#fff}
+.fb{color:var(--ko);font-weight:600;margin:0}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;border:2px solid currentColor}
+.t-etabli{color:var(--ok)}.t-debattu{color:var(--mag)}.t-recent{color:var(--blue)}
+.src{font-size:14px;color:var(--soft);margin:0}
+.end{display:none;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:18px}
+.end.show{display:block}
+.end h2{font-size:clamp(24px,4vw,32px)}
+.end ol{padding-left:22px;margin:12px 0 0;display:grid;gap:10px}
+.end li b{display:block}
+.end li span{color:var(--soft);font-size:15px}
+@media(prefers-reduced-motion:reduce){.in{transition:none}}
+body.embed::after{display:none}body.embed header{padding:12px 14px}body.embed header h1{font-size:24px}body.embed header p{display:none}body.embed .bar p{display:none}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div><h1>Le memory du labo</h1><p>Retrouvez les 10 paires de la formation : chaque paire est reliée par une idée.</p></div>
+<div class="stats"><div><b id="sPairs">0/10</b>paires</div><div><b id="sTries">0</b>essais</div><div><b id="sTime">0:00</b>temps</div></div>
+</div></header>
+<div class="wrap bar">
+<p>Une notion et une situation, une étude et son résultat, une idée reçue et ce que dit la recherche, un texte officiel et ce qu'il prévoit.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button id="bAnim" type="button">Mode animatrice</button><button id="bNew" type="button">Nouvelle partie</button></div>
+</div>
+<main class="wrap">
+<section class="anim" aria-label="Mode animatrice">
+<div><h2>Tirage au sort</h2><label for="names" class="note">Collez les prénoms des participants, un par ligne.</label><textarea id="names" placeholder="Prénom 1&#10;Prénom 2&#10;Prénom 3"></textarea></div>
+<div><h2>Qui joue à l'écran ?</h2><button id="bPick" type="button" class="main">Tirer deux participants</button><div class="pick" id="pick" aria-live="polite"></div><p class="note">Les prénoms restent dans ce navigateur uniquement.</p></div>
+</section>
+<div class="grid" id="grid"></div>
+<section class="end" id="end" aria-live="polite"></section>
+</main>
+<dialog id="dlg"><div class="dh"><small id="dKind"></small><h2 id="dTitle">Paire trouvée</h2></div><div class="db" id="dBody"></div></dialog>
+<script>
+{
+const PAIRS=[
+{id:1,kind:"Notion et situation",a:"Cécité attentionnelle",b:"L'élève ne voit pas la consigne ajoutée",link:"L'attention sélectionne une information et en exclut d'autres. Absorbé par son exercice, l'élève ne « voit » pas ce qui change au tableau, comme la moitié des observateurs qui ratent le gorille.",src:"Simons et Chabris (1999), « Gorillas in our midst », Perception.",tag:"etabli",q:"Pourquoi l'élève rate-t-il la consigne ?",ok:"Son attention, concentrée sur l'exercice, filtre le reste.",no:"Il manque de motivation pour la tâche.",why:"La motivation n'y est pour rien : même des adultes attentifs ratent le gorille. C'est le filtre de l'attention sélective."},
+{id:2,kind:"Notion et situation",a:"Coût de bascule",b:"Après une notification, dur de s'y remettre",link:"Passer d'une tâche à l'autre a un coût en temps et en erreurs. Le problème n'est pas l'écran en soi, mais l'interruption non choisie.",src:"Monsell (2003), « Task switching », Trends in Cognitive Sciences.",tag:"etabli"},
+{id:3,kind:"Étude et résultat",a:"Rapport du CNESCO (2020)",b:"Le numérique motive ? La recherche en doute",link:"Plus de 90 % des enseignants interrogés pensent que le numérique motive les élèves, alors que les résultats de recherche sur la motivation sont décevants. En revanche, les apports sont solides pour l'évaluation et la simulation.",src:"Tricot et Chesné, Numérique et apprentissages scolaires, rapport de synthèse, Cnesco-Cnam, octobre 2020.",tag:"etabli",q:"Que retenir de ce rapport ?",ok:"Plaire aux élèves ne veut pas dire qu'ils s'engagent davantage.",no:"Le numérique ne sert à rien pour apprendre.",why:"Trop fort : le rapport relève des apports solides pour l'évaluation et la simulation. C'est l'effet sur la motivation qui est faible."},
+{id:4,kind:"Étude et résultat",a:"Étude SMART Schools (2025)",b:"Moins de téléphone, pas plus de bien-être",link:"Dans 30 écoles anglaises, les élèves des établissements restrictifs utilisent leur téléphone environ 30 minutes de moins pendant la journée, mais compensent après. Aucun effet n'est observé sur le bien-être. L'étude est transversale : elle ne prouve pas de lien de cause.",src:"Goodyear et al. (2025), The Lancet Regional Health – Europe.",tag:"debattu"},
+{id:5,kind:"Étude et résultat",a:"L'IA différée (Romero)",b:"Réfléchir seul d'abord : des idées plus variées",link:"Les groupes qui consultent l'IA dès la première minute proposent des solutions semblables. Ceux qui réfléchissent d'abord seuls produisent des idées plus diverses, et réussissent mieux ensuite sans IA.",src:"Margarida Romero, AIdiots. L'intelligence artificielle va-t-elle nous rendre idiots ?, 2026 (études de Romero, 2025, et de Wong et Qiu, 2026).",tag:"recent"},
+{id:6,kind:"Idée reçue et recherche",a:"« Il faut des écrans pour capter leur attention »",b:"C'est la récupération en mémoire qui compte",link:"Un quiz sur tablette, des cartes Live Quiz ou des ardoises reposent sur le même mécanisme : chercher la réponse dans sa mémoire. C'est l'activité qui fait apprendre, pas le support.",src:"Roediger et Karpicke (2006), effet de test ; Tricot et Chesné (2020).",tag:"etabli",q:"Qu'est-ce qui fait apprendre dans un quiz ?",ok:"L'effort de récupérer la réponse en mémoire, puis le retour sur l'erreur.",no:"Les couleurs, la musique et le classement.",why:"Ces éléments peuvent plaire, mais c'est l'effort de récupération qui consolide la mémoire. Le classement peut même décourager les plus fragiles."},
+{id:7,kind:"Idée reçue et recherche",a:"« Ludifier, c'est mettre un écran »",b:"Le jeu, ce sont des mécaniques : défi, récit, choix",link:"La ludification consiste à utiliser des éléments de jeu hors du jeu. Un livre-jeu sur papier, des cartes ou une course aux indices sont ludiques sans aucun écran.",src:"Deterding et al. (2011), définition de la ludification (gamification).",tag:"etabli"},
+{id:8,kind:"Idée reçue et recherche",a:"« Moins d'écrans = plus de bien-être »",b:"Lien faible et débattu ; le sommeil compte plus",link:"Le lien moyen entre temps d'écran et bien-être des adolescents est faible, et son interprétation fait débat. Le levier le mieux établi est le sommeil : les écrans le soir le réduisent.",src:"Orben et Przybylski (2019), Nature Human Behaviour ; commission Enfants et écrans (2024).",tag:"debattu",q:"Quelle conclusion tirer ?",ok:"Protéger le sommeil est plus sûr que viser un chiffre de temps d'écran.",no:"Supprimer les écrans garantit le bien-être des élèves.",why:"Rien ne le garantit : les études sont surtout corrélationnelles et contrastées. Le sommeil, lui, est un levier bien établi."},
+{id:9,kind:"Texte officiel et ce qu'il prévoit",a:"Numérique raisonné (juillet 2025)",b:"Portable en pause et ENT muet de 20 h à 7 h",link:"Le « portable en pause » est généralisé dans les collèges publics à partir de la rentrée 2025, avec des modalités décidées localement. Les notifications de l'ENT sont suspendues par défaut de 20 h à 7 h et le week-end.",src:"Ministère de l'Éducation nationale, « Pour un numérique raisonné à l'école, au collège et au lycée », juillet 2025.",tag:"etabli"},
+{id:10,kind:"Texte officiel et ce qu'il prévoit",a:"Stratégie du numérique 2023-2027",b:"Former l'esprit critique numérique",link:"La stratégie de la DNE vise des citoyens éclairés : compétences numériques, esprit critique, capacité à vérifier une information ou une image. Déconnecter n'est donc pas toujours la réponse.",src:"Ministère de l'Éducation nationale, Stratégie du numérique pour l'éducation 2023-2027 ; Charte pour l'éducation à la culture et à la citoyenneté numériques.",tag:"etabli"}
+];
+const LAB={"Notion et situation":["Notion","Situation"],"Étude et résultat":["Étude","Résultat"],"Idée reçue et recherche":["Idée reçue","Recherche"],"Texte officiel et ce qu'il prévoit":["Texte officiel","Ce qu'il prévoit"]};
+const TAGS={etabli:"Établi",debattu:"Débattu",recent:"Résultat récent"};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let S;
+const fresh=()=>{const d=[];PAIRS.forEach(p=>{d.push({p:p.id,s:"a"});d.push({p:p.id,s:"b"})});for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}return{deck:d,found:[],tries:0,t0:0,t1:0}};
+let open=[],lock=false,tick;
+const P=id=>PAIRS.find(p=>p.id===id);
+function render(){
+$("grid").innerHTML=S.deck.map((c,i)=>{const p=P(c.p),done=S.found.includes(c.p);return `<button class="card${done?" up done":""}" data-i="${i}" type="button" aria-label="${done?esc(p[c.s]):"Carte "+(i+1)+", face cachée"}"><span class="in"><span class="b"><span>?</span></span><span class="f"><small>${esc(LAB[p.kind][c.s==="a"?0:1])}</small><span>${esc(p[c.s])}</span></span></span></button>`}).join("");
+stats();ending();
+}
+function stats(){$("sPairs").textContent=S.found.length+"/10";$("sTries").textContent=S.tries;const e=S.t0?Math.floor(((S.t1||Date.now())-S.t0)/1000):0;$("sTime").textContent=Math.floor(e/60)+":"+String(e%60).padStart(2,"0")}
+function save(){try{localStorage.setItem("labo-memory",JSON.stringify(S))}catch(e){}}
+function flip(btn){
+if(lock||btn.classList.contains("up"))return;
+if(!S.t0){S.t0=Date.now();tick=setInterval(stats,1000)}
+btn.classList.add("up");btn.setAttribute("aria-label",esc(btn.querySelector(".f span").textContent));open.push(btn);
+if(open.length<2)return;
+S.tries++;stats();
+const [x,y]=open.map(b=>S.deck[+b.dataset.i]);
+if(x.p===y.p){const ps=open;open=[];S.found.push(x.p);ps.forEach(b=>b.classList.add("done"));if(S.found.length===10){S.t1=Date.now();clearInterval(tick);try{parent!==window&&parent.postMessage({type:"labo-memory-done",tries:S.tries,s:Math.floor((S.t1-S.t0)/1000)},"*")}catch(e){}}save();stats();show(P(x.p));}
+else{lock=true;open.forEach(b=>b.classList.add("bad"));setTimeout(()=>{open.forEach(b=>{b.classList.remove("up","bad");b.setAttribute("aria-label","Carte face cachée")});open=[];lock=false;save()},1300)}
+}
+function show(p){
+$("dKind").textContent=p.kind;$("dTitle").textContent="Paire trouvée !";
+const pair=`<div class="pair"><div>${esc(p.a)}</div><i>↔</i><div>${esc(p.b)}</div></div>`;
+const expl=()=>{$("dBody").innerHTML=pair+`<p style="margin:0">${esc(p.link)}</p><div><span class="tag t-${p.tag}">${TAGS[p.tag]}</span></div><p class="src">Source : ${esc(p.src)}</p><button class="main" id="dOk" type="button">${S.found.length===10?"Voir le bilan":"Continuer"}</button>`;$("dOk").onclick=()=>{$("dlg").close();ending()};$("dOk").focus()};
+if(p.q){const o=Math.random()<.5?[["ok",p.ok],["no",p.no]]:[["no",p.no],["ok",p.ok]];
+$("dTitle").textContent="Paire trouvée : justifiez-la";
+$("dBody").innerHTML=pair+`<p class="q" style="margin:0">${esc(p.q)}</p><div class="opts">${o.map(([k,t])=>`<button type="button" data-k="${k}">${esc(t)}</button>`).join("")}</div><p class="fb" id="dFb" aria-live="polite"></p>`;
+$("dBody").querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{if(b.dataset.k==="ok")expl();else{b.classList.add("no");b.disabled=true;$("dFb").textContent=p.why}});
+}else expl();
+$("dlg").showModal();
+}
+function ending(){
+const e=$("end");if(S.found.length<10||$("dlg").open){e.classList.remove("show");e.innerHTML="";return}
+const s=Math.floor((S.t1-S.t0)/1000);
+e.innerHTML=`<h2>Les 10 paires sont trouvées</h2><p>${S.tries} essais en ${Math.floor(s/60)} min ${String(s%60).padStart(2,"0")} s. Quelle paire vous a le plus surpris ? Dites-le dans le chat.</p><ol>${PAIRS.map(p=>`<li><b>${esc(p.a)} ↔ ${esc(p.b)}</b><span>${esc(p.link)} <span class="tag t-${p.tag}">${TAGS[p.tag]}</span></span></li>`).join("")}</ol><p style="margin-top:16px"><button class="main" type="button" id="bAgain">Rejouer</button></p>`;
+e.classList.add("show");$("bAgain").onclick=newGame;
+}
+function newGame(){clearInterval(tick);S=fresh();open=[];lock=false;save();render()}
+$("grid").addEventListener("click",ev=>{const b=ev.target.closest(".card");if(b)flip(b)});
+$("bNew").onclick=newGame;
+$("dlg").addEventListener("cancel",ev=>ev.preventDefault());
+const setAnim=on=>{document.body.classList.toggle("anim-on",on);$("bAnim").textContent=on?"Mode joueur":"Mode animatrice";if(on)location.hash="animatrice";else if(location.hash)history.replaceState(null,"",location.pathname+location.search)};
+$("bAnim").onclick=()=>setAnim(!document.body.classList.contains("anim-on"));
+try{$("names").value=localStorage.getItem("labo-names")||""}catch(e){}
+$("names").addEventListener("input",()=>{try{localStorage.setItem("labo-names",$("names").value)}catch(e){}});
+$("bPick").onclick=()=>{const n=[...new Set($("names").value.split("\n").map(s=>s.trim()).filter(Boolean))];if(n.length<2){$("pick").innerHTML='<p class="note">Ajoutez au moins deux prénoms.</p>';return}for(let i=n.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n[i],n[j]]=[n[j],n[i]]}$("pick").innerHTML=n.slice(0,2).map(x=>`<div>${esc(x)}</div>`).join("")};
+let saved=null;try{saved=JSON.parse(localStorage.getItem("labo-memory"))}catch(e){}
+S=saved&&saved.deck&&saved.deck.length===20?saved:fresh();
+if(S.t0&&!S.t1)tick=setInterval(stats,1000);
+setAnim(location.hash==="#animatrice");
+if(new URLSearchParams(location.search).has("embed")){document.body.classList.add("embed");$("bAnim").hidden=true}
+render();
+}
+</script>
+</body>
+</html>
