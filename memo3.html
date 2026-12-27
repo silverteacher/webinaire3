@@ -4,171 +4,205 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Memory du labo de l'attention</title>
-<meta name="claude:search" content="Jeu de memory pédagogique de fin de webinaire sur les écrans, l'attention et les sciences cognitives. On retourne des cartes pour associer une notion à une situation de classe, une étude à son résultat, une idée reçue à ce que dit la recherche ou un texte officiel à ce qu'il prévoit. Chaque paire trouvée ouvre une carte d'explication avec sa source. Un mode animatrice permet de tirer au sort deux participants.">
+<meta name="claude:search" content="Jeu de memory pédagogique de fin de webinaire sur les écrans, l'attention et les sciences cognitives, en trois niveaux de plus en plus grands. On retourne des cartes pour associer une notion à une situation, une étude à son résultat, une idée reçue à ce que dit la recherche ou un texte officiel à ce qu'il prévoit. Sons, indices et carte d'explication avec source à chaque paire.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f7fa,#08192c);--panel:light-dark(#fff,#0f2742);--ink:light-dark(#0b2540,#e9f1f8);--soft:light-dark(#4d6176,#a9bccd);--band:#0b2540;--blue:#0ea0dc;--mag:#e8792b;--ko:#d64545;--tint:light-dark(#e6f5fc,#12324f);--line:light-dark(#d5dee7,#24405e);--ok:#1f9d55}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
-body::after{content:"";position:fixed;right:0;bottom:0;width:clamp(90px,15vw,220px);aspect-ratio:1;background:var(--blue);clip-path:polygon(100% 0,100% 100%,0 100%);opacity:.9;pointer-events:none;z-index:-1}
-h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:800;line-height:1.1;margin:0}
-button,textarea{font:inherit}
-button{cursor:pointer;border-radius:10px;min-height:44px;padding:0 16px;border:0;background:var(--tint);color:var(--ink);font-weight:600}
-button.main{background:var(--mag);color:#fff;font-weight:800;box-shadow:0 6px 16px -6px #e8792bcc}
-button:focus-visible,.card:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-header{background:var(--band);color:#fff;padding:18px 16px 16px}
-.wrap{max-width:1100px;margin:0 auto}
-header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
-header h1{font-size:clamp(26px,5vw,40px)}
-header p{margin:4px 0 0;color:#c4d3e2;font-size:15px}
-.stats{display:flex;gap:18px;font-size:14px;color:#c4d3e2}
-.stats b{display:block;font:800 24px Outfit,sans-serif;color:#fff}
-.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:14px 16px 0}
-.bar p{margin:0;color:var(--soft);font-size:15px;flex:1 1 260px}
-main{padding:14px 16px 40px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-@media(min-width:620px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(min-width:900px){.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}}
-.card{position:relative;min-height:150px;perspective:900px;border:0;padding:0;background:none;border-radius:12px;text-align:start;font-weight:400}
-.in{position:absolute;inset:0;transition:transform .45s;transform-style:preserve-3d}
+:root{--ink:#0b2540;--mut:#5a6b80;--bg:#eef3f9;--line:#d6e0eb;--blue:#1e88e5;--orange:#f08a24;--rose:#e0465f;--violet:#7b4fd6;--green:#22a06b}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:Outfit,system-ui,sans-serif;color:var(--ink);background:radial-gradient(1200px 600px at 10% -10%,#dbe9fb 0,transparent 60%),radial-gradient(900px 500px at 110% 10%,#fde7d3 0,transparent 55%),var(--bg);min-height:100vh}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(135deg,#0b2540,#163f6b);color:#fff;padding:18px 0 16px;box-shadow:0 8px 30px #0b254033}
+header .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(26px,4vw,40px);font-weight:800;letter-spacing:-.02em}
+header p{margin:2px 0 0;opacity:.85}
+.stats{display:flex;gap:10px}.stats div{background:#ffffff14;border:1px solid #ffffff26;border-radius:14px;padding:6px 12px;text-align:center;min-width:70px;font-size:12px;opacity:.95}
+.stats b{display:block;font-size:22px;line-height:1.1}
+.bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:16px auto 10px}
+.levels{display:flex;gap:8px;flex-wrap:wrap}
+.levels button,.tools button{font:600 15px Outfit,sans-serif;border:0;border-radius:12px;padding:10px 14px;background:#fff;color:var(--ink);box-shadow:0 2px 0 var(--line),0 4px 14px #0b25400f;cursor:pointer}
+.levels button[aria-pressed=true]{background:var(--ink);color:#fff}
+.levels button:disabled{opacity:.45;cursor:not-allowed}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools .hint{background:linear-gradient(135deg,#ffd166,#f9a825);color:#3b2a00}
+.tools .hint:disabled{opacity:.5}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:4px 10px;box-shadow:0 1px 0 var(--line)}
+.legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.coach{min-height:28px;margin:0 0 10px;font-weight:600;color:var(--mut)}
+.coach.on{color:var(--ink)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));perspective:1200px}
+.card{position:relative;border:0;padding:0;background:none;cursor:pointer;aspect-ratio:4/3;font:inherit;color:inherit;transition:transform .2s}
+.card:hover:not(.up){transform:translateY(-4px)}
+.card .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.8,.2,1.15)}
 .card.up .in{transform:rotateY(180deg)}
-.f,.b{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;display:flex;flex-direction:column;padding:10px}
-.b{background:var(--band);color:#fff;align-items:center;justify-content:center;background-image:linear-gradient(135deg,transparent 62%,var(--blue) 62%)}
-.b span{font:800 32px Outfit,sans-serif;color:#fff}
-.f{background:var(--panel);border:1px solid var(--line);box-shadow:0 12px 28px -22px #0b254099;transform:rotateY(180deg);gap:6px}
-.f small{font-size:13px;font-weight:700;color:var(--blue)}
-.f span{font-size:14px;line-height:1.3;font-weight:500;hyphens:auto}
-@media(max-width:420px){.f span{font-size:13px}.f,.b{padding:8px}}
-.card.done .f{border:2px solid var(--ok);background:light-dark(#e9f8ef,#10301f)}
-.card.done{pointer-events:none}
-.card.bad .f{border:2px solid var(--ko)}
-.anim{display:none;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 16px;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-body.anim-on .anim{display:grid}
-@media(max-width:700px){.anim{grid-template-columns:minmax(0,1fr)}}
-.anim h2{font-size:20px;margin-bottom:6px}
-.anim textarea{width:100%;min-height:120px;border:2px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink);font-size:16px}
-.pick{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
-.pick div{flex:1 1 140px;background:var(--blue);color:#fff;border-radius:12px;padding:14px;font:800 clamp(22px,3vw,32px) Outfit,sans-serif;text-align:center}
-.note{font-size:14px;color:var(--soft);margin:6px 0 0}
-body.anim-on .f span{font-size:16px}
-body.anim-on .card{min-height:150px}
-dialog{border:0;border-radius:16px;padding:0;max-width:560px;width:calc(100% - 24px);background:var(--panel);color:var(--ink);box-shadow:0 20px 60px #0006}
-dialog::backdrop{background:#08192cb3}
-.dh{background:var(--band);color:#fff;padding:16px 18px}
-.dh small{color:#7fd0f2;font-size:14px;font-weight:700}
-.dh h2{font-size:22px;margin-top:4px}
-.db{padding:16px 18px 18px;display:grid;gap:12px}
-.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;font-weight:600;font-size:15px}
-.pair div{border:2px solid var(--line);border-radius:10px;padding:8px}
-.pair i{font-style:normal;color:var(--blue);font-weight:800}
-.q{font-weight:600}
-.opts{display:grid;gap:8px}
-.opts button{text-align:start;font-weight:500;padding:10px 16px;height:auto;line-height:1.3}
-.opts button.no{background:var(--ko);color:#fff}
-.fb{color:var(--ko);font-weight:600;margin:0}
-.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;border:2px solid currentColor}
-.t-etabli{color:var(--ok)}.t-debattu{color:var(--mag)}.t-recent{color:var(--blue)}
-.src{font-size:14px;color:var(--soft);margin:0}
-.end{display:none;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:18px}
-.end.show{display:block}
-.end h2{font-size:clamp(24px,4vw,32px)}
-.end ol{padding-left:22px;margin:12px 0 0;display:grid;gap:10px}
-.end li b{display:block}
-.end li span{color:var(--soft);font-size:15px}
-@media(prefers-reduced-motion:reduce){.in{transition:none}}
-body.embed::after{display:none}body.embed header{padding:12px 14px}body.embed header h1{font-size:24px}body.embed header p{display:none}body.embed .bar p{display:none}
+.card .b,.card .f{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;overflow:hidden}
+.card .b{background:linear-gradient(145deg,var(--c),color-mix(in srgb,var(--c) 55%,#0b2540));box-shadow:0 6px 0 color-mix(in srgb,var(--c) 50%,#0b2540),0 14px 26px #0b254033;align-items:center;justify-content:center;color:#fff}
+.card .b:before{content:"";position:absolute;inset:8px;border:2px dashed #ffffff55;border-radius:12px}
+.card .b:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,#ffffff10 0 10px,transparent 10px 20px)}
+.card .b em{font-style:normal;font-size:clamp(26px,4vw,40px);filter:drop-shadow(0 3px 4px #0005);position:relative;z-index:1}
+.card .b small{position:relative;z-index:1;font-weight:700;font-size:clamp(11px,1.3vw,14px);opacity:.95;margin-top:4px;text-transform:uppercase;letter-spacing:.06em}
+.card .f{transform:rotateY(180deg);background:#fff;border:3px solid var(--c);box-shadow:0 6px 0 color-mix(in srgb,var(--c) 40%,#fff),0 14px 26px #0b254026;padding:10px 12px;text-align:left;gap:4px}
+.card .f small{font-weight:800;color:var(--c);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.card .f strong{font-size:clamp(13px,1.5vw,17px);line-height:1.2}
+.card .f span{font-size:clamp(11px,1.15vw,13px);color:var(--mut);margin-top:auto}
+.card.done .f{background:color-mix(in srgb,var(--c) 12%,#fff)}
+.card.done .f:after{content:"✓";position:absolute;right:10px;top:6px;font-weight:800;color:var(--green);font-size:20px}
+.card.bad .in{animation:shake .45s}
+.card.glow .b{box-shadow:0 0 0 4px #ffd166,0 0 30px 8px #ffd166aa,0 6px 0 #b8860b}
+.card.pop .in{animation:pop .5s}
+@keyframes shake{0%,100%{transform:rotateY(180deg) translateX(0)}25%{transform:rotateY(180deg) translateX(-8px)}75%{transform:rotateY(180deg) translateX(8px)}}
+@keyframes pop{0%{transform:rotateY(180deg) scale(1)}50%{transform:rotateY(180deg) scale(1.08)}100%{transform:rotateY(180deg) scale(1)}}
+.conf{position:fixed;width:10px;height:14px;border-radius:2px;pointer-events:none;z-index:50;animation:fall 1.4s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+dialog{border:0;border-radius:22px;padding:0;max-width:560px;width:calc(100% - 28px);box-shadow:0 30px 80px #0b254066;color:var(--ink)}
+dialog::backdrop{background:#0b2540a6;backdrop-filter:blur(3px)}
+.dh{background:linear-gradient(135deg,var(--c,#1e88e5),color-mix(in srgb,var(--c,#1e88e5) 60%,#0b2540));color:#fff;padding:16px 20px}
+.dh small{font-weight:700;opacity:.9;text-transform:uppercase;letter-spacing:.05em}.dh h2{margin:2px 0 0;font-size:24px}
+.db{padding:16px 20px 20px;display:flex;flex-direction:column;gap:12px;font-size:16px;line-height:1.45}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}.pair div{background:var(--bg);border-radius:12px;padding:10px;font-weight:700;text-align:center}.pair i{font-style:normal;font-size:22px}
+.opts{display:grid;gap:8px}.opts button{font:600 15px Outfit,sans-serif;text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer}
+.opts button.no{border-color:var(--rose);background:#fde8ec;color:#8a1f33}
+.fb{color:#8a1f33;margin:0;min-height:1em}
+.tag{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}.t-etabli{background:#dff5ea;color:#11704a}.t-debattu{background:#fdecd8;color:#8a4b0b}.t-recent{background:#e5ecfb;color:#1b4aa8}
+.src{color:var(--mut);font-size:14px;margin:0}
+button.main{font:700 16px Outfit,sans-serif;background:linear-gradient(135deg,#f08a24,#e2621b);color:#fff;border:0;border-radius:12px;padding:12px 18px;cursor:pointer;box-shadow:0 4px 0 #b4470f}
+.end{display:none;background:#fff;border-radius:22px;padding:22px;margin:18px 0 30px;box-shadow:0 10px 30px #0b25401a}.end.show{display:block}
+.end h2{margin:0 0 6px;font-size:28px}.end ol{padding-left:20px}.end li{margin:0 0 10px}.end li span{display:block;color:var(--mut);font-size:15px}
+.anim{display:none;gap:16px;grid-template-columns:1fr 1fr;background:#fff;border-radius:18px;padding:16px;margin:0 0 14px}
+body.anim-on .anim{display:grid}.anim h2{margin:0 0 6px;font-size:18px}.anim textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:12px;padding:8px;font:inherit}
+.pick{display:flex;gap:10px;margin:10px 0}.pick div{background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;font-weight:800;font-size:20px}.note{color:var(--mut);font-size:14px}
+body.embed header{padding:10px 0}body.embed h1{font-size:24px}body.embed header p{display:none}
+@media(max-width:700px){.grid{gap:9px;grid-template-columns:repeat(var(--mcols,3),minmax(0,1fr))}.card{aspect-ratio:3/4}.card .f{padding:8px}.card .f span{display:none}.card .f strong{font-size:13px}.stats div{min-width:56px;padding:4px 8px}.stats b{font-size:18px}.anim{grid-template-columns:1fr}.legend{display:none}#bAnim{display:none}.levels button,.tools button{padding:8px 11px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.card .in{transition:none}.conf{display:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<div><h1>Le memory du labo</h1><p>Retrouvez les 10 paires de la formation : chaque paire est reliée par une idée.</p></div>
-<div class="stats"><div><b id="sPairs">0/10</b>paires</div><div><b id="sTries">0</b>essais</div><div><b id="sTime">0:00</b>temps</div></div>
+<div><h1>Le memory du labo</h1><p>Trois niveaux, de plus en plus de cartes. Chaque paire est reliée par une idée de la formation.</p></div>
+<div class="stats"><div><b id="sLvl">1</b>niveau</div><div><b id="sPairs">0/4</b>paires</div><div><b id="sTries">0</b>essais</div><div><b id="sTime">0:00</b>temps</div></div>
 </div></header>
-<div class="wrap bar">
-<p>Une notion et une situation, une étude et son résultat, une idée reçue et ce que dit la recherche, un texte officiel et ce qu'il prévoit.</p>
-<div style="display:flex;gap:8px;flex-wrap:wrap"><button id="bAnim" type="button">Mode animatrice</button><button id="bNew" type="button">Nouvelle partie</button></div>
-</div>
-<main class="wrap">
+<div class="wrap">
+<div class="bar"><div class="levels" id="levels"></div>
+<div class="tools"><button class="hint" id="bHint" type="button">💡 Indice</button><button id="bSnd" type="button" aria-pressed="true">🔊 Son</button><button id="bNew" type="button">↻ Recommencer</button><button id="bAnim" type="button">Mode animatrice</button></div></div>
+<div class="legend" id="legend"></div>
+<p class="coach" id="coach" aria-live="polite"></p>
 <section class="anim" aria-label="Mode animatrice">
 <div><h2>Tirage au sort</h2><label for="names" class="note">Collez les prénoms des participants, un par ligne.</label><textarea id="names" placeholder="Prénom 1&#10;Prénom 2&#10;Prénom 3"></textarea></div>
 <div><h2>Qui joue à l'écran ?</h2><button id="bPick" type="button" class="main">Tirer deux participants</button><div class="pick" id="pick" aria-live="polite"></div><p class="note">Les prénoms restent dans ce navigateur uniquement.</p></div>
 </section>
 <div class="grid" id="grid"></div>
 <section class="end" id="end" aria-live="polite"></section>
-</main>
-<dialog id="dlg"><div class="dh"><small id="dKind"></small><h2 id="dTitle">Paire trouvée</h2></div><div class="db" id="dBody"></div></dialog>
+</div>
+<dialog id="dlg"><div class="dh" id="dh"><small id="dKind"></small><h2 id="dTitle">Paire trouvée</h2></div><div class="db" id="dBody"></div></dialog>
 <script>
 {
 const PAIRS=[
-{id:1,kind:"Notion et situation",a:"Cécité attentionnelle",b:"Le gorille passe inaperçu",link:"L'attention sélectionne une information et en exclut d'autres. Occupés à compter les passes, environ la moitié des observateurs ne voient pas le gorille. En classe, l'élève absorbé par son exercice peut ainsi rater une consigne ajoutée au tableau.",src:"Simons et Chabris (1999), « Gorillas in our midst », Perception.",tag:"etabli",q:"Pourquoi ne voit-on pas le gorille ?",ok:"L'attention, concentrée sur les passes, filtre le reste.",no:"On manque de motivation pour la tâche.",why:"La motivation n'y est pour rien : ce sont souvent les plus appliqués qui le ratent. C'est le filtre de l'attention sélective."},
-{id:2,kind:"Notion et situation",a:"Activité intercalaire",b:"Transformer un texte en schéma",link:"Entre deux apports, une courte activité oblige chacun à transformer l'information plutôt qu'à la relire : schéma, sketchnote, exemples et contre-exemples. Elle permet de quitter l'illusion de maîtrise et de lutter contre le décrochage.",src:"Frédéric Guilleray, « Les sciences cognitives au service de l'accessibilité des apprentissages » ; Proust (2021), Penser vite ou penser bien ?, Odile Jacob.",tag:"etabli"},
-{id:3,kind:"Notion et situation",a:"Le sommeil",b:"Il consolide ce qu'on a appris",link:"Le sommeil participe à la consolidation des apprentissages, et l'usage tardif des écrans le réduit. C'est la raison de la suspension des notifications de l'ENT le soir.",src:"Commission Enfants et écrans, « À la recherche du temps perdu », 2024 ; Grégoire Borst, CLEMI.",tag:"etabli"},
-{id:4,kind:"Étude et résultat",a:"Rapport du CNESCO (2020)",b:"Le numérique motive ? Résultats décevants",link:"Plus de 90 % des enseignants interrogés pensent que le numérique motive les élèves, alors que les résultats de recherche sur la motivation sont décevants. En revanche, les apports sont solides pour l'évaluation et la simulation.",src:"Tricot et Chesné, Numérique et apprentissages scolaires, rapport de synthèse, Cnesco-Cnam, octobre 2020.",tag:"etabli",q:"Que retenir de ce rapport ?",ok:"Plaire aux élèves ne veut pas dire qu'ils s'engagent davantage.",no:"Le numérique ne sert à rien pour apprendre.",why:"Trop fort : le rapport relève des apports solides pour l'évaluation et la simulation. C'est l'effet sur la motivation qui est faible."},
-{id:5,kind:"Étude et résultat",a:"L'IA différée (Romero)",b:"Réfléchir seul d'abord : des idées plus variées",link:"Les groupes qui consultent l'IA dès la première minute proposent des solutions semblables. Ceux qui réfléchissent d'abord seuls produisent des idées plus diverses, et réussissent mieux ensuite sans IA.",src:"Margarida Romero, AIdiots. L'intelligence artificielle va-t-elle nous rendre idiots ?, 2026 (études de Romero, 2025, et de Wong et Qiu, 2026).",tag:"recent"},
-{id:6,kind:"Étude et résultat",a:"La lecture latérale",b:"Démasquer la fausse photo de JFK en 1973",link:"Plutôt que d'examiner l'image elle-même, on quitte la page pour vérifier qui la publie et ce qu'en disent d'autres sources, comme le font les vérificateurs professionnels. Ici, l'écran est indispensable : on vérifie en ligne ce qui circule en ligne.",src:"Wineburg et McGrew (2019), « Lateral reading and the nature of expertise », Teachers College Record.",tag:"etabli",q:"Pourquoi cette méthode est-elle efficace ?",ok:"Elle vérifie la source ailleurs, au lieu de juger l'image sur son apparence.",no:"Elle demande à une IA de dire si l'image est vraie.",why:"Une IA peut se tromper avec assurance et ne donne pas toujours de source. La lecture latérale s'appuie sur des sources que l'on peut citer."},
-{id:7,kind:"Idée reçue et recherche",a:"« Il faut des écrans pour capter leur attention »",b:"Cartes, ardoises ou quiz : même mécanisme",link:"Un Kahoot, des cartes Live Quiz ou des ardoises reposent sur le même mécanisme : chercher la réponse dans sa mémoire. C'est l'activité qui fait apprendre, pas le support.",src:"Tricot et Chesné (2020), rapport du CNESCO.",tag:"etabli"},
-{id:8,kind:"Idée reçue et recherche",a:"« Moins d'écrans = plus de bien-être »",b:"Pas garanti : l'usage se reporte après les cours",link:"Dans 30 écoles anglaises, les élèves des établissements restrictifs utilisent moins leur téléphone pendant la journée, mais compensent après. Aucun effet n'est observé sur le bien-être. L'étude est transversale : elle ne prouve pas de lien de cause.",src:"Goodyear et al. (2025), étude SMART Schools, The Lancet Regional Health – Europe.",tag:"debattu",q:"Quelle conclusion tirer ?",ok:"Interdire ne suffit pas : il faut proposer des alternatives et protéger le sommeil.",no:"Supprimer les écrans garantit le bien-être des élèves.",why:"Rien ne le garantit : l'étude ne trouve pas d'effet sur le bien-être. C'est tout l'enjeu de l'énigme du webinaire."},
-{id:9,kind:"Texte officiel et ce qu'il prévoit",a:"Portable interdit jusqu'au lycée (rentrée 2026)",b:"Portable en pause et ENT muet de 20 h à 7 h",link:"Le téléphone portable est interdit à l'école, au collège et, depuis la rentrée 2026, au lycée (article L. 511-5 du code de l'éducation), avec des dérogations prévues par le règlement intérieur. Le « portable en pause » est généralisé dans les collèges et lycées. Les mises à jour de l'ENT sont suspendues de 20 h à 7 h et du vendredi 20 h au lundi 7 h.",src:"Éduscol, « Interdiction du téléphone portable et numérique raisonné ».",tag:"etabli"},
-{id:10,kind:"Texte officiel et ce qu'il prévoit",a:"Charte et stratégie du numérique",b:"Décrypter une image, déjouer les arnaques",link:"La Charte pour l'éducation à la culture et à la citoyenneté numériques et la stratégie du numérique pour l'éducation 2023-2027 font de l'esprit critique une mission de l'École : vérifier une information ou une image, trouver les bonnes sources, se protéger des arnaques. Déconnecter n'est donc pas toujours la réponse.",src:"Ministère de l'Éducation nationale, Stratégie du numérique pour l'éducation 2023-2027 ; Charte pour l'éducation à la culture et à la citoyenneté numériques.",tag:"etabli"}
-];
-const LAB={"Notion et situation":["Notion","Situation"],"Étude et résultat":["Étude","Résultat"],"Idée reçue et recherche":["Idée reçue","Recherche"],"Texte officiel et ce qu'il prévoit":["Texte officiel","Ce qu'il prévoit"]};
+{id:1,ah:"Une notion d\'attention",bh:"Dans une célèbre vidéo",kind:"Notion et situation",a:"Cécité attentionnelle",b:"Le gorille passe inaperçu",link:"L'attention sélectionne une information et en exclut d'autres. Occupés à compter les passes, environ la moitié des observateurs ne voient pas le gorille. En classe, l'élève absorbé par son exercice peut ainsi rater une consigne ajoutée au tableau.",src:"Simons et Chabris (1999), « Gorillas in our midst », Perception.",tag:"etabli",q:"Pourquoi ne voit-on pas le gorille ?",ok:"L'attention, concentrée sur les passes, filtre le reste.",no:"On manque de motivation pour la tâche.",why:"La motivation n'y est pour rien : ce sont souvent les plus appliqués qui le ratent. C'est le filtre de l'attention sélective."},
+{id:2,ah:"Entre deux apports",bh:"Avec le professeur de SVT",kind:"Notion et situation",a:"Activité intercalaire",b:"Transformer un texte en schéma",link:"Entre deux apports, une courte activité oblige chacun à transformer l'information plutôt qu'à la relire : schéma, sketchnote, exemples et contre-exemples. Elle permet de quitter l'illusion de maîtrise et de lutter contre le décrochage.",src:"Frédéric Guilleray, « Les sciences cognitives au service de l'accessibilité des apprentissages » ; Proust (2021), Penser vite ou penser bien ?, Odile Jacob.",tag:"etabli"},
+{id:3,ah:"La nuit compte",bh:"Ce qu\'il fait pour la mémoire",kind:"Notion et situation",a:"Le sommeil",b:"Il consolide ce qu'on a appris",link:"Le sommeil participe à la consolidation des apprentissages, et l'usage tardif des écrans le réduit. C'est une des raisons de la suspension des mises à jour de l'ENT le soir (de 20 h à 7 h).",src:"Commission Enfants et écrans, « À la recherche du temps perdu », 2024 ; Grégoire Borst, CLEMI.",tag:"etabli"},
+{id:4,ah:"Tricot et Chesné",bh:"Ce qu\'il dit de la motivation",kind:"Étude et résultat",a:"Rapport du CNESCO (2020)",b:"Le numérique motive ? Résultats décevants",link:"Plus de 90 % des enseignants interrogés pensent que le numérique motive les élèves, alors que les résultats de recherche sur la motivation sont décevants. En revanche, les apports sont solides pour l'évaluation et la simulation.",src:"Tricot et Chesné, Numérique et apprentissages scolaires, rapport de synthèse, Cnesco-Cnam, octobre 2020.",tag:"etabli",q:"Que retenir de ce rapport ?",ok:"Plaire aux élèves ne veut pas dire qu'ils s'engagent davantage.",no:"Le numérique ne sert à rien pour apprendre.",why:"Trop fort : le rapport relève des apports solides pour l'évaluation et la simulation. C'est l'effet sur la motivation qui est faible."},
+{id:5,ah:"Margarida Romero, 2026",bh:"Créativité et IA",kind:"Étude et résultat",a:"L'IA différée (Romero)",b:"Réfléchir seul d'abord : des idées plus variées",link:"Les groupes qui consultent l'IA dès la première minute proposent des solutions semblables. Ceux qui réfléchissent d'abord seuls produisent des idées plus diverses, et réussissent mieux ensuite sans IA.",src:"Margarida Romero, AIdiots. L'intelligence artificielle va-t-elle nous rendre idiots ?, 2026 (études de Romero, 2025, et de Wong et Qiu, 2026).",tag:"recent"},
+{id:6,ah:"Méthode des vérificateurs",bh:"Au CDI, lieu 2",kind:"Étude et résultat",a:"La lecture latérale",b:"Démasquer la fausse photo de JFK en 1973",link:"Plutôt que d'examiner l'image elle-même, on quitte la page pour vérifier qui la publie et ce qu'en disent d'autres sources, comme le font les vérificateurs professionnels. Ici, l'écran est indispensable : on vérifie en ligne ce qui circule en ligne.",src:"Wineburg et McGrew (2019), « Lateral reading and the nature of expertise », Teachers College Record.",tag:"etabli",q:"Pourquoi cette méthode est-elle efficace ?",ok:"Elle vérifie la source ailleurs, au lieu de juger l'image sur son apparence.",no:"Elle demande à une IA de dire si l'image est vraie.",why:"Une IA peut se tromper avec assurance et ne donne pas toujours de source. La lecture latérale s'appuie sur des sources que l'on peut citer."},
+{id:7,ah:"Une idée qu\'on entend souvent",bh:"Ce qui fait apprendre",kind:"Idée reçue et recherche",a:"« Il faut des écrans pour capter leur attention »",b:"Cartes, ardoises ou quiz : même mécanisme",link:"Un Kahoot, des cartes Live Quiz ou des ardoises reposent sur le même mécanisme : chercher la réponse dans sa mémoire. C'est l'activité qui fait apprendre, pas le support.",src:"Tricot et Chesné (2020), rapport du CNESCO.",tag:"etabli"},
+{id:8,ah:"Une idée qu\'on entend souvent",bh:"Étude SMART Schools",kind:"Idée reçue et recherche",a:"« Moins d'écrans = plus de bien-être »",b:"Pas garanti : l'usage se reporte après les cours",link:"Dans 30 écoles anglaises, les élèves des établissements restrictifs utilisent moins leur téléphone pendant la journée, mais compensent après. Aucun effet n'est observé sur le bien-être. L'étude est transversale : elle ne prouve pas de lien de cause.",src:"Goodyear et al. (2025), étude SMART Schools, The Lancet Regional Health – Europe.",tag:"debattu",q:"Quelle conclusion tirer ?",ok:"Interdire ne suffit pas : il faut proposer des alternatives et protéger le sommeil.",no:"Supprimer les écrans garantit le bien-être des élèves.",why:"Rien ne le garantit : l'étude ne trouve pas d'effet sur le bien-être. C'est tout l'enjeu de l'énigme du webinaire."},
+{id:9,ah:"La loi",bh:"Ce que dit l\'article",kind:"Texte officiel et ce qu'il prévoit",a:"Article L. 511-5 du code de l'éducation",b:"Portable interdit jusqu'au lycée depuis 2026",link:"Le téléphone portable est interdit à l'école, au collège et, depuis la rentrée 2026, au lycée (article L. 511-5 du code de l'éducation), avec des dérogations prévues par le règlement intérieur. Le « portable en pause » est généralisé dans les collèges et lycées. Les mises à jour de l'ENT sont suspendues de 20 h à 7 h et du vendredi 20 h au lundi 7 h.",src:"Éduscol, « Interdiction du téléphone portable et numérique raisonné ».",tag:"etabli"},
+{id:10,ah:"Deux textes de cadrage",bh:"L\'esprit critique, mission de l\'École",kind:"Texte officiel et ce qu'il prévoit",a:"Charte et stratégie du numérique",b:"Décrypter une image, déjouer les arnaques",link:"La Charte pour l'éducation à la culture et à la citoyenneté numériques et la stratégie du numérique pour l'éducation 2023-2027 font de l'esprit critique une mission de l'École : vérifier une information ou une image, trouver les bonnes sources, se protéger des arnaques. Déconnecter n'est donc pas toujours la réponse.",src:"Ministère de l'Éducation nationale, Stratégie du numérique pour l'éducation 2023-2027 ; Charte pour l'éducation à la culture et à la citoyenneté numériques.",tag:"etabli"}
+];const FAM={"Notion et situation":{c:"#1e88e5",i:"🧠",n:"Notions",l:["Notion","Situation"]},"Étude et résultat":{c:"#f08a24",i:"🔬",n:"Études",l:["Étude","Résultat"]},"Idée reçue et recherche":{c:"#e0465f",i:"💬",n:"Idées reçues",l:["Idée reçue","Ce que dit la recherche"]},"Texte officiel et ce qu'il prévoit":{c:"#7b4fd6",i:"📜",n:"Textes officiels",l:["Texte officiel","Ce qu'il prévoit"]}};
+const LEVELS=[{n:1,ids:[1,4,7,9],cols:4,mcols:2,name:"Échauffement"},{n:2,ids:[2,3,5,6,8,10],cols:4,mcols:3,name:"Entraînement"},{n:3,ids:[1,2,3,4,5,6,7,8,9,10],cols:5,mcols:4,name:"Le grand labo"}];
 const TAGS={etabli:"Établi",debattu:"Débattu",recent:"Résultat récent"};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let S;
-const fresh=()=>{const d=[];PAIRS.forEach(p=>{d.push({p:p.id,s:"a"});d.push({p:p.id,s:"b"})});for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}return{deck:d,found:[],tries:0,t0:0,t1:0}};
-let open=[],lock=false,tick;
 const P=id=>PAIRS.find(p=>p.id===id);
+const KEY="labo-memory-v2";
+let G,open=[],lock=false,tick,miss=0;
+/* ---------- sons (synthétisés, aucun fichier) ---------- */
+let AC=null,snd=true;try{snd=localStorage.getItem("labo-snd")!=="0"}catch(e){}
+function tone(f,t0,d,type="sine",v=.18){if(!snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;const t=AC.currentTime+t0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+const SFX={flip:()=>tone(520,0,.08,"triangle",.12),match:()=>{tone(660,0,.15);tone(880,.11,.25)},miss:()=>{tone(220,0,.18,"sawtooth",.07);tone(180,.12,.2,"sawtooth",.06)},hint:()=>{tone(990,0,.1,"triangle",.1);tone(1320,.08,.15,"triangle",.08)},win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.12,.35,"triangle",.16))};
+/* ---------- état ---------- */
+function deckFor(l){const d=[];LEVELS[l].ids.forEach(id=>{d.push({p:id,s:"a"});d.push({p:id,s:"b"})});for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}return d}
+function fresh(){return{lvl:0,unlocked:0,deck:deckFor(0),found:[],tries:0,t0:0,t1:0,hints:3,best:{}}}
+function startLevel(l){clearInterval(tick);G.lvl=l;G.deck=deckFor(l);G.found=[];G.tries=0;G.t0=0;G.t1=0;G.hints=l===0?2:l===1?3:4;open=[];lock=false;miss=0;save();render();coach(LEVELS[l].name+" : "+LEVELS[l].ids.length+" paires. Astuce : une paire a toujours la même couleur.")}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}}
+const L=()=>LEVELS[G.lvl];
+function coach(t){const c=$("coach");c.textContent=t||"";c.classList.toggle("on",!!t)}
+/* ---------- affichage ---------- */
 function render(){
-$("grid").innerHTML=S.deck.map((c,i)=>{const p=P(c.p),done=S.found.includes(c.p);return `<button class="card${done?" up done":""}" data-i="${i}" type="button" aria-label="${done?esc(p[c.s]):"Carte "+(i+1)+", face cachée"}"><span class="in"><span class="b"><span>?</span></span><span class="f"><small>${esc(LAB[p.kind][c.s==="a"?0:1])}</small><span>${esc(p[c.s])}</span></span></span></button>`}).join("");
-stats();ending();
+  const lv=L();$("grid").style.setProperty("--cols",lv.cols);$("grid").style.setProperty("--mcols",lv.mcols);
+  $("levels").innerHTML=LEVELS.map((x,i)=>`<button type="button" data-l="${i}" aria-pressed="${i===G.lvl}" ${i>G.unlocked?"disabled":""}>${i>G.unlocked?"🔒 ":""}Niveau ${x.n} · ${x.ids.length} paires</button>`).join("");
+  const fams=[...new Set(lv.ids.map(id=>P(id).kind))];
+  $("legend").innerHTML=fams.map(k=>`<span><i style="background:${FAM[k].c}"></i>${FAM[k].i} ${esc(FAM[k].l[0])} ↔ ${esc(FAM[k].l[1])}</span>`).join("");
+  $("grid").innerHTML=G.deck.map((c,i)=>{const p=P(c.p),f=FAM[p.kind],done=G.found.includes(c.p),role=f.l[c.s==="a"?0:1];
+    return `<button class="card${done?" up done":""}" style="--c:${f.c}" data-i="${i}" type="button" aria-label="${done?esc(p[c.s]):"Carte "+(i+1)+", famille "+esc(f.n)+", face cachée"}"><span class="in"><span class="b"><em>${f.i}</em><small>${esc(f.n)}</small></span><span class="f"><small>${esc(role)}</small><strong>${esc(p[c.s])}</strong><span>${esc(c.s==="a"?p.ah:p.bh)}</span></span></span></button>`}).join("");
+  $("bHint").textContent="💡 Indice ("+G.hints+")";$("bHint").disabled=G.hints<=0||G.found.length===lv.ids.length;
+  $("bSnd").textContent=snd?"🔊 Son":"🔇 Son coupé";$("bSnd").setAttribute("aria-pressed",snd);
+  stats();ending();
 }
-function stats(){$("sPairs").textContent=S.found.length+"/10";$("sTries").textContent=S.tries;const e=S.t0?Math.floor(((S.t1||Date.now())-S.t0)/1000):0;$("sTime").textContent=Math.floor(e/60)+":"+String(e%60).padStart(2,"0")}
-function save(){try{localStorage.setItem("labo-memory",JSON.stringify(S))}catch(e){}}
+function stats(){const lv=L();$("sLvl").textContent=lv.n;$("sPairs").textContent=G.found.length+"/"+lv.ids.length;$("sTries").textContent=G.tries;const e=G.t0?Math.floor(((G.t1||Date.now())-G.t0)/1000):0;$("sTime").textContent=Math.floor(e/60)+":"+String(e%60).padStart(2,"0")}
+function confetti(x,y,n=24){const cols=["#1e88e5","#f08a24","#e0465f","#7b4fd6","#ffd166","#22a06b"];for(let i=0;i<n;i++){const d=document.createElement("i");d.className="conf";d.style.left=x+"px";d.style.top=y+"px";d.style.background=cols[i%cols.length];d.style.setProperty("--dx",(Math.random()*2-1)*180+"px");d.style.setProperty("--dy",(Math.random()*-1*140+120)+"px");d.style.setProperty("--r",Math.random()*720+"deg");document.body.appendChild(d);setTimeout(()=>d.remove(),1500)}}
+/* ---------- jeu ---------- */
 function flip(btn){
-if(lock||btn.classList.contains("up"))return;
-if(!S.t0){S.t0=Date.now();tick=setInterval(stats,1000)}
-btn.classList.add("up");btn.setAttribute("aria-label",esc(btn.querySelector(".f span").textContent));open.push(btn);
-if(open.length<2)return;
-S.tries++;stats();
-const [x,y]=open.map(b=>S.deck[+b.dataset.i]);
-if(x.p===y.p){const ps=open;open=[];S.found.push(x.p);ps.forEach(b=>b.classList.add("done"));if(S.found.length===10){S.t1=Date.now();clearInterval(tick);try{parent!==window&&parent.postMessage({type:"labo-memory-done",tries:S.tries,s:Math.floor((S.t1-S.t0)/1000)},"*")}catch(e){}}save();stats();show(P(x.p));}
-else{lock=true;open.forEach(b=>b.classList.add("bad"));setTimeout(()=>{open.forEach(b=>{b.classList.remove("up","bad");b.setAttribute("aria-label","Carte face cachée")});open=[];lock=false;save()},1300)}
+  if(lock||btn.classList.contains("up"))return;
+  if(!G.t0){G.t0=Date.now();tick=setInterval(stats,1000)}
+  SFX.flip();document.querySelectorAll(".card.glow").forEach(c=>c.classList.remove("glow"));
+  btn.classList.add("up");btn.setAttribute("aria-label",btn.querySelector(".f strong").textContent);open.push(btn);
+  if(open.length<2)return;
+  G.tries++;stats();
+  const [x,y]=open.map(b=>G.deck[+b.dataset.i]);
+  if(x.p===y.p){const ps=open;open=[];miss=0;G.found.push(x.p);
+    ps.forEach(b=>{b.classList.add("done","pop")});SFX.match();const r=ps[1].getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2);
+    const all=G.found.length===L().ids.length;
+    if(all){G.t1=Date.now();clearInterval(tick);if(G.lvl>=G.unlocked&&G.lvl<LEVELS.length-1)G.unlocked=G.lvl+1;const k="l"+G.lvl;if(!G.best[k]||G.tries<G.best[k])G.best[k]=G.tries;
+      if(G.lvl===LEVELS.length-1){try{parent!==window&&parent.postMessage({type:"labo-memory-done",tries:G.tries,s:Math.floor((G.t1-G.t0)/1000)},"*")}catch(e){}}}
+    save();stats();coach(all?"":"Bravo ! Encore "+(L().ids.length-G.found.length)+" paire"+(L().ids.length-G.found.length>1?"s":"")+".");setTimeout(()=>show(P(x.p)),450)}
+  else{lock=true;miss++;SFX.miss();open.forEach(b=>b.classList.add("bad"));
+    const sameFam=P(x.p).kind===P(y.p).kind;
+    coach(sameFam?"Bonne famille, mais pas la bonne idée. Relisez les deux cartes.":"Couleurs différentes : une paire a toujours la même couleur.");
+    if(miss>=3&&G.hints>0)coach("Besoin d'un coup de pouce ? Touchez 💡 Indice.");
+    setTimeout(()=>{open.forEach(b=>{b.classList.remove("up","bad");b.setAttribute("aria-label","Carte face cachée")});open=[];lock=false;save()},1200)}
 }
-function show(p){
-$("dKind").textContent=p.kind;$("dTitle").textContent="Paire trouvée !";
-const pair=`<div class="pair"><div>${esc(p.a)}</div><i>↔</i><div>${esc(p.b)}</div></div>`;
-const expl=()=>{$("dBody").innerHTML=pair+`<p style="margin:0">${esc(p.link)}</p><div><span class="tag t-${p.tag}">${TAGS[p.tag]}</span></div><p class="src">Source : ${esc(p.src)}</p><button class="main" id="dOk" type="button">${S.found.length===10?"Voir le bilan":"Continuer"}</button>`;$("dOk").onclick=()=>{$("dlg").close();ending()};$("dOk").focus()};
-if(p.q){const o=Math.random()<.5?[["ok",p.ok],["no",p.no]]:[["no",p.no],["ok",p.ok]];
-$("dTitle").textContent="Paire trouvée : justifiez-la";
-$("dBody").innerHTML=pair+`<p class="q" style="margin:0">${esc(p.q)}</p><div class="opts">${o.map(([k,t])=>`<button type="button" data-k="${k}">${esc(t)}</button>`).join("")}</div><p class="fb" id="dFb" aria-live="polite"></p>`;
-$("dBody").querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{if(b.dataset.k==="ok")expl();else{b.classList.add("no");b.disabled=true;$("dFb").textContent=p.why}});
-}else expl();
-$("dlg").showModal();
-}
-function ending(){
-const e=$("end");if(S.found.length<10||$("dlg").open){e.classList.remove("show");e.innerHTML="";return}
-const s=Math.floor((S.t1-S.t0)/1000);
-e.innerHTML=`<h2>Les 10 paires sont trouvées</h2><p>${S.tries} essais en ${Math.floor(s/60)} min ${String(s%60).padStart(2,"0")} s. Quelle paire vous a le plus surpris ? Dites-le dans le chat.</p><ol>${PAIRS.map(p=>`<li><b>${esc(p.a)} ↔ ${esc(p.b)}</b><span>${esc(p.link)} <span class="tag t-${p.tag}">${TAGS[p.tag]}</span></span></li>`).join("")}</ol><p style="margin-top:16px"><button class="main" type="button" id="bAgain">Rejouer</button></p>`;
-e.classList.add("show");$("bAgain").onclick=newGame;
-}
-function newGame(){clearInterval(tick);S=fresh();open=[];lock=false;save();render()}
+function hint(){if(G.hints<=0||lock)return;const cards=[...document.querySelectorAll(".card")];let target=null;
+  if(open.length===1){const c=G.deck[+open[0].dataset.i];target=cards.find(b=>b!==open[0]&&G.deck[+b.dataset.i].p===c.p)}
+  else{const left=L().ids.filter(id=>!G.found.includes(id));const id=left[Math.floor(Math.random()*left.length)];const two=cards.filter(b=>G.deck[+b.dataset.i].p===id);two.forEach(b=>b.classList.add("glow"));setTimeout(()=>two.forEach(b=>b.classList.remove("glow")),1600);target=null;G.hints--;SFX.hint();save();render();const again=[...document.querySelectorAll(".card")].filter(b=>G.deck[+b.dataset.i].p===id);again.forEach(b=>b.classList.add("glow"));setTimeout(()=>again.forEach(b=>b.classList.remove("glow")),1800);coach("Ces deux cartes brillantes vont ensemble. Retenez leur place !");return}
+  if(target){G.hints--;SFX.hint();save();$("bHint").textContent="💡 Indice ("+G.hints+")";$("bHint").disabled=G.hints<=0;target.classList.add("glow");coach("La carte qui brille va avec celle que vous avez retournée.")}}
+function show(p){const f=FAM[p.kind];$("dh").style.setProperty("--c",f.c);
+  $("dKind").textContent=f.i+" "+p.kind;$("dTitle").textContent="Paire trouvée !";
+  const pair=`<div class="pair"><div>${esc(p.a)}</div><i>↔</i><div>${esc(p.b)}</div></div>`;
+  const all=G.found.length===L().ids.length;
+  const expl=()=>{$("dBody").innerHTML=pair+`<p style="margin:0"><b>Le lien :</b> ${esc(p.link)}</p><div><span class="tag t-${p.tag}">${TAGS[p.tag]}</span></div><p class="src">Source : ${esc(p.src)}</p><button class="main" id="dOk" type="button">${all?"Voir le bilan du niveau":"Continuer"}</button>`;$("dOk").onclick=()=>{$("dlg").close();if(all){SFX.win();confetti(innerWidth/2,innerHeight/3,70)}ending()};$("dOk").focus()};
+  if(p.q){const o=Math.random()<.5?[["ok",p.ok],["no",p.no]]:[["no",p.no],["ok",p.ok]];
+    $("dTitle").textContent="Paire trouvée : justifiez-la";
+    $("dBody").innerHTML=pair+`<p style="margin:0;font-weight:700">${esc(p.q)}</p><div class="opts">${o.map(([k,t])=>`<button type="button" data-k="${k}">${esc(t)}</button>`).join("")}</div><p class="fb" id="dFb" aria-live="polite"></p>`;
+    $("dBody").querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{if(b.dataset.k==="ok"){SFX.match();expl()}else{SFX.miss();b.classList.add("no");b.disabled=true;$("dFb").textContent=p.why}})}
+  else expl();
+  $("dlg").showModal()}
+function ending(){const e=$("end"),lv=L();if(G.found.length<lv.ids.length||$("dlg").open){e.classList.remove("show");e.innerHTML="";return}
+  const s=Math.floor((G.t1-G.t0)/1000),last=G.lvl===LEVELS.length-1;
+  e.innerHTML=`<h2>${last?"🏆 Le grand labo est terminé !":"🎉 Niveau "+lv.n+" réussi !"}</h2><p>${G.tries} essais en ${Math.floor(s/60)} min ${String(s%60).padStart(2,"0")} s${G.best["l"+G.lvl]?" · record : "+G.best["l"+G.lvl]+" essais":""}.</p>
+  ${last?`<p>Quelle paire vous a le plus surpris ? Revenez rejouer dans quelques jours : se tester à distance renforce la mémoire.</p>`:`<p><button class="main" type="button" id="bNext">Passer au niveau ${lv.n+1} · ${LEVELS[G.lvl+1].ids.length} paires →</button></p>`}
+  <ol>${lv.ids.map(P).map(p=>`<li><b>${FAM[p.kind].i} ${esc(p.a)} ↔ ${esc(p.b)}</b><span>${esc(p.link)} <span class="tag t-${p.tag}">${TAGS[p.tag]}</span></span></li>`).join("")}</ol>
+  <p style="margin-top:16px"><button type="button" id="bAgain" class="main" style="background:#0b2540;box-shadow:0 4px 0 #000">Rejouer ce niveau</button></p>`;
+  e.classList.add("show");$("bAgain").onclick=()=>startLevel(G.lvl);if($("bNext"))$("bNext").onclick=()=>{startLevel(G.lvl+1);scrollTo({top:0,behavior:"smooth"})};
+  if(!$("dlg").open)setTimeout(()=>e.scrollIntoView({behavior:"smooth",block:"start"}),200)}
+/* ---------- événements ---------- */
 $("grid").addEventListener("click",ev=>{const b=ev.target.closest(".card");if(b)flip(b)});
-$("bNew").onclick=newGame;
+$("levels").addEventListener("click",ev=>{const b=ev.target.closest("button[data-l]");if(b&&!b.disabled)startLevel(+b.dataset.l)});
+$("bHint").onclick=hint;
+$("bSnd").onclick=()=>{snd=!snd;try{localStorage.setItem("labo-snd",snd?"1":"0")}catch(e){}if(snd)SFX.flip();render()};
+$("bNew").onclick=()=>startLevel(G.lvl);
 $("dlg").addEventListener("cancel",ev=>ev.preventDefault());
 const setAnim=on=>{document.body.classList.toggle("anim-on",on);$("bAnim").textContent=on?"Mode joueur":"Mode animatrice";if(on)location.hash="animatrice";else if(location.hash)history.replaceState(null,"",location.pathname+location.search)};
 $("bAnim").onclick=()=>setAnim(!document.body.classList.contains("anim-on"));
 try{$("names").value=localStorage.getItem("labo-names")||""}catch(e){}
 $("names").addEventListener("input",()=>{try{localStorage.setItem("labo-names",$("names").value)}catch(e){}});
 $("bPick").onclick=()=>{const n=[...new Set($("names").value.split("\n").map(s=>s.trim()).filter(Boolean))];if(n.length<2){$("pick").innerHTML='<p class="note">Ajoutez au moins deux prénoms.</p>';return}for(let i=n.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n[i],n[j]]=[n[j],n[i]]}$("pick").innerHTML=n.slice(0,2).map(x=>`<div>${esc(x)}</div>`).join("")};
-let saved=null;try{saved=JSON.parse(localStorage.getItem("labo-memory"))}catch(e){}
-S=saved&&saved.deck&&saved.deck.length===20?saved:fresh();
-if(S.t0&&!S.t1)tick=setInterval(stats,1000);
+let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+G=saved&&saved.deck&&LEVELS[saved.lvl]&&saved.deck.length===LEVELS[saved.lvl].ids.length*2?saved:fresh();
+if(G.t0&&!G.t1)tick=setInterval(stats,1000);
 setAnim(location.hash==="#animatrice");
 if(new URLSearchParams(location.search).has("embed")){document.body.classList.add("embed");$("bAnim").hidden=true}
-render();
+render();if(!G.t0)coach(L().name+" : "+L().ids.length+" paires. Astuce : une paire a toujours la même couleur.");
 }
 </script>
 </body>
