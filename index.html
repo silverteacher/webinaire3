@@ -280,6 +280,7 @@ body.part .anim-only{display:none!important}
   <span class="keys" id="keys" hidden title="Touche H pour l'aide"><kbd>→</kbd> <kbd>V</kbd> <kbd>R</kbd> <kbd>D</kbd> <kbd>U</kbd> <kbd>M</kbd> · <kbd>H</kbd> aide</span>
   <span class="sp"></span>
   <button id="dlqr" hidden>QR en image</button>
+  <button id="bCarte" hidden title="S'ouvre dans un nouvel onglet">Carte des choix ↗</button>
   <button id="rstall" hidden>Réinitialiser</button>
   <button id="share" hidden title="Touche M">Mode partage</button>
   <button id="fs">Plein écran</button>
@@ -2600,6 +2601,9 @@ const IMG_DE="d20.png";
 /* ===================== LE LIVRE-JEU ===================== */
 const GAUGES=[["a","Attention"],["m","Motivation"],["e","Engagement"],["b","Bien-être"]];
 const ITEMS={q_cnesco:"Atout CNESCO",q_oeil:"Atout œil de lynx",q_smart:"Atout SMART Schools",q_jeu:"Atout ludification",sommeil:"Argument sommeil",cartes:"Cartes Live Quiz",loupe:"Loupe",lecture:"Lecture latérale",charte:"Charte co-construite",treve:"Trêve"};
+/* Votes réservés : une question marquée for:[…] n'est votée que par ces profils (les autres suivent le résultat).
+   VOTE_CROISE = true : CPE et personnels de direction votent sur les questions les uns des autres. */
+const VOTE_CROISE=true;
 const PROFILS={ens:"Enseignant",doc:"Professeur documentaliste",cpe:"CPE",dir:"Personnel de direction"};
 const POWERS={ens:"Changer de séance (§7)",doc:"Ouvrir le CDI (§15)",cpe:"Réunir le CVL (§19)",dir:"Modifier le règlement (§2 ou §41)"};
 const L0="Prologue · 7 h 50, la grille",L1="Lieu 1 · La classe : l'attention",L2="Lieu 2 · Le CDI : s'informer",L3="Lieu 3 · L'internat : déconnecter",LCA="18 h 30 · Le conseil d'administration",L4="Lieu 4 · L'atelier : le temps long",LE="Épilogue · Le jury";
@@ -2667,7 +2671,7 @@ const S=[
  links:[["Conférence de Frédéric Guilleray (Podeduc)","https://podeduc.apps.education.fr/video/171336-conference-de-frederic-guilleray-les-sciences-cognitives-au-service-de-laccessibilite-des-apprentissages/"]],
  mod:{type:"poll",id:"inter",q:"Quelle activité intercalaire testeriez-vous demain en classe ?",o:["Transformer un texte en schéma ou en sketchnote","Trouver des exemples et des contre-exemples","Expliquer le lien entre deux notions","Compléter un tableau"]},go:"p19"},
 {id:"p19",n:19,nav:"§19",lieu:L3,t:"Que fait le CPE ?",txt:["Il est 22 h 45 et l'internat ne dort pas."],
- vote:{q:"Que décidez-vous ?",o:[{t:"Ramasser les téléphones à 22 h",go:"p20"},{t:"Instaurer un temps calme co-construit avec les internes",go:"p21"},{t:"Ne rien changer, c'est leur temps libre",go:"p22"},{t:"Lancer un défi sommeil avec les internes et l'infirmière",go:"p21",need:"sommeil",fx:{b:1}},{t:"Réunir le CVL",go:"p21",pw:"cpe"}]}},
+ vote:{for:["cpe"],q:"Que décidez-vous ?",o:[{t:"Ramasser les téléphones à 22 h",go:"p20"},{t:"Instaurer un temps calme co-construit avec les internes",go:"p21"},{t:"Ne rien changer, c'est leur temps libre",go:"p22"},{t:"Lancer un défi sommeil avec les internes et l'infirmière",go:"p21",need:"sommeil",fx:{b:1}},{t:"Réunir le CVL",go:"p21",pw:"cpe"}]}},
 {id:"p20",n:20,nav:"§20",lieu:L3,t:"Le ramassage",txt:["À l'internat, le règlement intérieur autorisait le téléphone le soir. Désormais, les téléphones sont rangés dans une boîte au bureau des surveillants à 22 h."],fx:{b:1,m:-1},
  dice:{role:"Une interdiction peut être contournée : son effet n'est jamais garanti.",txt:"De 1 à 7, un interne cachait un second téléphone et la confiance se dégrade.",r:[[1,7,{b:-1},"Un interne cachait un second téléphone : la confiance se dégrade."],[8,20,{},"La soirée se passe sans incident."]]},go:"p27"},
 {id:"p21",n:21,nav:"§21",lieu:L3,t:"Le temps calme co-construit",txt:["Les internes proposent eux-mêmes des activités : lecture, jeux de société, musique."],fx:{b:2,e:1},inv:"charte",go:"p27"},
@@ -2680,7 +2684,7 @@ const S=[
 
 {id:"p41",n:41,nav:"§41",lieu:LCA,t:"La motion des parents",
  txt:["Au conseil d'administration, des parents demandent qu'on limite Pronote : leurs enfants surveillent leur moyenne en permanence. D'autres veulent au contraire tout savoir en temps réel.","La décision revient au chef d'établissement, qui la prépare avec les instances."],
- vote:{q:"Que proposez-vous au conseil ?",o:[{t:"Bloquer Pronote pour les élèves et revenir au papier : cahier de textes, carnet de notes, affichage des professeurs absents",go:"p42"},{t:"Instaurer une trêve : pas de notes publiées en fin de mois, moyenne générale masquée",go:"p43"},{t:"Garder Pronote tel quel et former les familles à son usage",go:"p44"}]},
+ vote:{for:["dir"],q:"Que proposez-vous au conseil ?",o:[{t:"Bloquer Pronote pour les élèves et revenir au papier : cahier de textes, carnet de notes, affichage des professeurs absents",go:"p42"},{t:"Instaurer une trêve : pas de notes publiées en fin de mois, moyenne générale masquée",go:"p43"},{t:"Garder Pronote tel quel et former les familles à son usage",go:"p44"}]},
  apport:["Le cadre national suspend déjà les mises à jour de l'ENT de 20 h à 7 h et du vendredi soir au lundi matin : un établissement peut aller plus loin (enquête de La Brèche).","Aucune de ces mesures n'a encore été évaluée : une décision locale doit prévoir son évaluation."],
  pwAct:{k:"dir",label:"Faire voter la mesure en CA après consultation du CVC ou du CVL",fx:{b:1}}},
 {id:"p42",n:42,nav:"§42",lieu:LCA,t:"Le retour au papier",txt:["Les élèves respirent, mais des familles se plaignent d'être moins informées.","L'affichage des absences dans le hall demande une nouvelle organisation à la vie scolaire."],fx:{b:2,m:-1},
@@ -2876,10 +2880,18 @@ function sceneHTML(s){const st=game();
   return h+`</section>`}
 function barsHTML(id,o,showCtl){const{c,tot}=counts(id,o.length);
   return `<div class="bars">${o.map((t,i)=>{const n=c[i],p=tot?Math.round(100*n/tot):0;return `<div class="bar"><span class="lab">${esc(typeof t==='string'?t:t.t)}</span><span class="n">${n} · ${p} %</span>${ANIM&&showCtl?`<div class="pm ctl"><button data-poll="${i}" data-pid="${esc(id)}" data-d="1" aria-label="Ajouter une réponse">+1</button><button data-poll="${i}" data-pid="${esc(id)}" data-d="-1" aria-label="Retirer une réponse">−1</button></div>`:''}<div class="track"><div class="fill" style="width:${p}%"></div></div></div>`}).join('')}</div><p class="msg">${tot} réponse${tot>1?'s':''}</p>`}
+const voteFor=s=>{const f=s.vote&&s.vote.for;if(!f)return null;return VOTE_CROISE&&f.some(k=>k==='cpe'||k==='dir')?[...new Set([...f,'cpe','dir'])]:f};
+const voteOpenAll=s=>!!(game().rev&&game().rev['all:'+s.id]);
+const canVote=s=>{const f=voteFor(s);return !f||voteOpenAll(s)||f.includes(myProf)};
+const forTxt=f=>f.map(k=>({cpe:'aux CPE',dir:'aux personnels de direction',ens:'aux enseignants',doc:'aux professeurs documentalistes'})[k]).join(' et ');
+function toggleAll(){const s=S[cur];if(!ANIM||!voteFor(s))return;const st=game();st.rev=Object.assign({},st.rev||{});if(st.rev['all:'+s.id])delete st.rev['all:'+s.id];else st.rev['all:'+s.id]=true;saveGame(st)}
 function voteHTML(s){const st=game(),id='v'+s.id,{a,c,tot}=counts(id,s.vote.o.length),my=a[me];
   const lock=o=>(o.pw&&st.pw[o.pw])?'pouvoir déjà utilisé':(o.need&&!st.inv[o.need])?`il faut « ${ITEMS[o.need]} »`:'';
   let h=`<section class="mod" aria-live="polite"><p class="tag">Vote du groupe</p><h2>${esc(s.vote.q)}</h2>`;
-  if(!ANIM)h+=`<div class="choice">${s.vote.o.map((o,i)=>{const lk=lock(o);return `<button data-ans="${i}" data-pid="${id}" aria-pressed="${my===i}" ${lk?'disabled':''}>${esc(o.t)}${o.pw?`<span class="badge">⚡ ${esc(PROFILS[o.pw])}</span>`:''}${o.need?`<span class="badge">🎒 ${esc(ITEMS[o.need])}</span>`:''}<span class="to">${lk?'🔒 '+esc(lk):'→ §'+S[IDX[o.go]].n}</span></button>`}).join('')}</div><p class="msg">${Number.isInteger(my)?'Vote enregistré. Vous pouvez le changer.':'Touchez votre choix.'}</p>`;
+  const vf=voteFor(s);
+  if(vf&&ANIM)h+=`<div class="ctl"><span class="badge">🔒 ${voteOpenAll(s)?'Vote ouvert à tous':'Vote réservé '+esc(forTxt(vf))}</span><button id="bAll">${voteOpenAll(s)?'Réserver de nouveau':'Ouvrir le vote à tous'}</button></div>`;
+  if(!ANIM&&vf&&!canVote(s))h+=myProf?`<p class="msg" style="font-size:1.05em">Cette question s'adresse ${esc(forTxt(vf))}. Écoutez leurs arguments : leur choix fera avancer l'histoire pour tout le groupe.</p>`:`<p class="msg">Cette question s'adresse ${esc(forTxt(vf))}. Choisissez d'abord votre profil :</p><div class="prof">${Object.keys(PROFILS).map(k=>`<button data-prof="${k}">${esc(PROFILS[k])}</button>`).join('')}</div>`;
+  else if(!ANIM)h+=`<div class="choice">${s.vote.o.map((o,i)=>{const lk=lock(o);return `<button data-ans="${i}" data-pid="${id}" aria-pressed="${my===i}" ${lk?'disabled':''}>${esc(o.t)}${o.pw?`<span class="badge">⚡ ${esc(PROFILS[o.pw])}</span>`:''}${o.need?`<span class="badge">🎒 ${esc(ITEMS[o.need])}</span>`:''}<span class="to">${lk?'🔒 '+esc(lk):'→ §'+S[IDX[o.go]].n}</span></button>`}).join('')}</div><p class="msg">${Number.isInteger(my)?'Vote enregistré. Vous pouvez le changer.':'Touchez votre choix.'}</p>`;
   if(ANIM)h+=`<div class="bars">${s.vote.o.map((o,i)=>{const n=c[i],p=tot?Math.round(100*n/tot):0,lk=lock(o);return `<div class="bar"><span class="lab">${esc(o.t)}${o.pw?` <span class="badge">⚡ ${esc(PROFILS[o.pw])}</span>`:''}${o.need?` <span class="badge">🎒 ${esc(ITEMS[o.need])}</span>`:''} <small class="msg">→ §${S[IDX[o.go]].n}${lk?' · 🔒 '+esc(lk):''}</small></span><span class="n">${n} · ${p} %</span>${ANIM?`<div class="pm ctl"><button data-poll="${i}" data-pid="${id}" data-d="1" aria-label="Ajouter un vote">+1</button><button data-poll="${i}" data-pid="${id}" data-d="-1" aria-label="Retirer un vote">−1</button><button class="go" data-choose="${i}" ${lk?'disabled':''}>Aller au §${S[IDX[o.go]].n}</button></div>`:''}<div class="track"><div class="fill" style="width:${p}%"></div></div></div>`}).join('')}</div><p class="msg">${tot} vote${tot>1?'s':''}</p>`;
   if(ANIM){const{bi,best}=majority();h+=`<div class="ctl"><button class="main" id="bMaj" ${bi<0||best<=0?'disabled':''}>Appliquer le choix majoritaire${bi>=0&&best>0?` → §${S[IDX[s.vote.o[bi].go]].n}`:''}</button><span class="note2">Touche V. Les +1 et −1 comptent les votes du chat.</span></div>`}
   return h+powerHTML(s)+`<p class="msg" id="msg"></p></section>`}
@@ -2892,6 +2904,37 @@ function qcmHTML(s){const q=s.qcm,st=game(),rv=!!(st.rev&&st.rev[q.id]),{a,c,tot
   else h+=`<div class="bars">${q.o.map((o,i)=>{const n=c[i],p=tot?Math.round(100*n/tot):0;return `<div class="bar${rv&&isOk(q,i)?' good':''}"><span class="lab">${esc(o)}</span><span class="n">${rv?`${n} · ${p} %`:''}</span><div class="track"><div class="fill" style="width:${rv?p:0}%"></div></div></div>`}).join('')}</div><p class="msg">${tot} réponse${tot>1?'s':''}</p><div class="ctl"><button class="main" id="bRev">${rv?'Cacher la réponse':'Afficher la réponse'}</button><span class="note2">Touche R. Les bonnes réponses reçoivent l'atout ${ico(q.item,'sm')}</span></div>`;
   if(rv)h+=`<div class="expl"><b>${[].concat(q.ok).length>1?'Bonnes réponses':'Bonne réponse'} : ${[].concat(q.ok).map(k=>esc(q.o[k])).join(' ; ')}</b><br>${esc(q.ex)}</div>`;
   return h+(s.mod?'':nextHTML(s))+`<p class="msg" id="msg"></p></section>`}
+
+/* ===== Carte des choix (écran animatrice, nouvel onglet) ===== */
+function stepKinds(s){const k=[];if(s.defi)k.push('défi');if(s.yt!==undefined||s.links&&s.links.some(l=>/youtu/.test(l[1])))k.push('vidéo');if(s.img||s.phImg)k.push('image');if(s.vote)k.push('vote');if(s.qcm)k.push('QCM');if(s.dice)k.push('dé');if(s.mod&&s.mod.type==='poll')k.push('sondage');if(s.mod&&s.mod.type==='wall')k.push('mur');if(s.notes)k.push('notes');if(s.jury)k.push('jury');if(s.fin)k.push('fin');if(s.reveal)k.push('révélation');if(!k.length)k.push('récit');return k}
+function stepDur(s){let m=1;if(s.vote)m+=2;if(s.qcm)m+=2;if(s.dice)m+=1;if(s.mod&&s.mod.type==='poll')m+=1;if(s.mod&&s.mod.type==='wall')m+=4;if(s.defi)m+=2;if(s.yt!==undefined)m+=2;if(s.notes)m+=4;if(s.apport)m+=2;if(s.jury)m+=4;if(s.res||s.wait)m=1;return m}
+function stepProf(s){const f=voteFor(s);if(f)return 'Vote : '+f.map(k=>PROFILS[k]).join(', ');if(s.jury)return 'Chaque profil';const p=[];if(s.vote)s.vote.o.forEach(o=>{if(o.pw&&!p.includes(PROFILS[o.pw]))p.push('Pouvoir '+PROFILS[o.pw])});return p.join(', ')||'Tous'}
+function drawCarte(){document.title='Carte des choix · Webinaire 3';
+  const lab=id=>S[IDX[id]]?(S[IDX[id]].n?'§'+S[IDX[id]].n:S[IDX[id]].nav):id;
+  let lieu='',rows='';
+  S.forEach(s=>{if(s.lieu&&s.lieu!==lieu){lieu=s.lieu;rows+=`<tr class="lieu"><th colspan="5">${esc(lieu)}</th></tr>`}
+    let suites='';
+    if(s.vote)suites=s.vote.o.map(o=>`<li>${esc(o.t)}${o.need?` <i>(atout « ${esc(ITEMS[o.need])} »)</i>`:''}${o.pw?` <i>(pouvoir ${esc(PROFILS[o.pw])})</i>`:''} → <b>${esc(lab(o.go))}</b></li>`).join('');
+    else if(s.dice)suites=s.dice.r.map(r=>`<li>Dé ${r[0]}-${r[1]} : ${esc(r[3])}${r[4]?` → <b>${esc(lab(r[4]))}</b>`:''}</li>`).join('')+(s.go?`<li>Sinon → <b>${esc(lab(s.go))}</b></li>`:'');
+    else if(s.comptes)suites='<li>Selon les jauges → §38, §39 ou §40</li>';
+    else if(s.go)suites=`<li>→ <b>${esc(lab(s.go))}</b></li>`;
+    if(s.pwAct&&s.pwAct.go)suites+=`<li>Pouvoir ${esc(PROFILS[s.pwAct.k])} → <b>${esc(lab(s.pwAct.go))}</b></li>`;
+    const extra=[s.qcm?`QCM : ${esc(s.qcm.q)}`:'',s.mod&&s.mod.q?`${s.mod.type==='wall'?'Mur':'Sondage'} : ${esc(s.mod.q)}`:'',s.vote?`Vote : ${esc(s.vote.q)}`:'',s.inv?`Atout : ${esc(ITEMS[s.inv]||s.inv)}`:''].filter(Boolean).join('<br>');
+    rows+=`<tr><td class="n">${esc(s.n?'§'+s.n:s.nav)}</td><td><b>${esc(s.t||'')}</b>${extra?`<div class="x">${extra}</div>`:''}</td><td>${stepKinds(s).join(', ')}<br><small>${esc(stepProf(s))}</small></td><td class="d">${stepDur(s)} min</td><td><ul>${suites}</ul></td></tr>`});
+  [...document.body.children].forEach(el=>{if(el.tagName!=='SCRIPT')el.style.display='none'});document.body.className='carte';
+  const cv=document.createElement('div');document.body.appendChild(cv);cv.innerHTML=`<style>
+  body.carte{background:#fff;color:#0b2540;font:14px/1.4 system-ui,sans-serif;padding:24px;max-width:1200px;margin:auto}
+  .carte h1{font-size:24px;margin:0 0 4px}.carte p.i{color:#556;margin:0 0 14px}
+  .carte table{border-collapse:collapse;width:100%}.carte td,.carte th{border-bottom:1px solid #dde4ec;padding:7px 8px;vertical-align:top;text-align:left}
+  .carte tr.lieu th{background:#0b2540;color:#fff;font-size:15px;padding:8px}.carte td.n{font-weight:800;color:#0e8fd6;white-space:nowrap}
+  .carte td.d{white-space:nowrap}.carte .x{color:#445;font-size:12.5px;margin-top:3px}.carte ul{margin:0;padding-left:16px}.carte small{color:#667}
+  .carte .bar{display:flex;gap:10px;margin:0 0 14px}.carte button{font:inherit;padding:7px 14px;border-radius:8px;border:1px solid #c9d4e0;background:#eef4fa;cursor:pointer}
+  @media print{.carte .bar{display:none}body.carte{padding:0}.carte tr{break-inside:avoid}}</style>
+  <h1>Carte des choix · Le labo de l'attention</h1>
+  <p class="i">Document de préparation pour l'animatrice : il dévoile les réponses, ne le partagez pas à l'écran. Les durées sont des estimations. Un chemin traverse environ la moitié des paragraphes.</p>
+  <div class="bar"><button onclick="print()">Imprimer ou enregistrer en PDF</button></div>
+  <table><thead><tr><th>§</th><th>Contenu</th><th>Type et public</th><th>Durée</th><th>Suites possibles</th></tr></thead><tbody>${rows}</tbody></table>`}
+
 const isOk=(q,i)=>Number.isInteger(i)&&[].concat(q.ok).includes(i);
 const wallRev=m=>!!(m&&game().rev&&game().rev['wall:'+m.id]);
 function revWall(){const s=S[cur];if(!ANIM||!s.mod||s.mod.type!=='wall')return;const st=game();st.rev=Object.assign({},st.rev||{});if(st.rev['wall:'+s.mod.id])delete st.rev['wall:'+s.mod.id];else st.rev['wall:'+s.mod.id]=true;saveGame(st)}
@@ -3015,7 +3058,7 @@ function next(){const s=S[cur];if(s.wait)return go(IDX.p1);if(!opened(s))return 
 function prev(){const st=game();const p=st.path;const i=p.lastIndexOf(S[cur].id);if(i>0)return go(IDX[p[i-1]]);go(cur-1)}
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.ans!==undefined){answer(b.dataset.pid,+b.dataset.ans);setIn(['answers',b.dataset.pid,me],{v:+b.dataset.ans,at:Date.now()});render();return}
+  if(b.dataset.ans!==undefined){if(S[cur].vote&&b.dataset.pid==='v'+S[cur].id&&!canVote(S[cur]))return;answer(b.dataset.pid,+b.dataset.ans);setIn(['answers',b.dataset.pid,me],{v:+b.dataset.ans,at:Date.now()});render();return}
   if(b.dataset.poll!==undefined){animCount(b.dataset.pid,+b.dataset.poll,+b.dataset.d);return}
   if(b.dataset.choose!==undefined){choose(+b.dataset.choose);return}
   if(b.dataset.pts){addPts(b.dataset.pts,+b.dataset.d);return}
@@ -3023,7 +3066,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(b.dataset.vote){get('votes',b.dataset.vote,me)?req(`/votes/${b.dataset.vote}/${me}`,'DELETE'):req(`/votes/${b.dataset.vote}/${me}`,'PUT',true);return}
   if(b.dataset.del){const id=b.dataset.del;if(armed===id){armed=null;req(`/hidden/${id}`,'PUT',true)}else{armed=id;render()}return}
   const id=b.id;
-  if(id==='bOpen')openDefi();else if(id==='bRevW')revWall();else if(id==='bCopy')copyRecap();else if(id==='bRev')toggleRev();else if(id==='bMaj')next();else if(id==='bPow')usePower();else if(id==='bRoll')roll();else if(id==='bCont')cont();else if(id==='bUndo')undo();
+  if(id==='bOpen')openDefi();else if(id==='bAll')toggleAll();else if(id==='bCarte')window.open(location.pathname+'?anim&carte','_blank','noopener');else if(id==='bRevW')revWall();else if(id==='bCopy')copyRecap();else if(id==='bRev')toggleRev();else if(id==='bMaj')next();else if(id==='bPow')usePower();else if(id==='bRoll')roll();else if(id==='bCont')cont();else if(id==='bUndo')undo();
   else if(id==='bNew'){if(armed==='new'){armed=null;newGame()}else{armed='new';render()}}
   else if(id==='rstall'){if(armed==='rstall'){armed=null;b.textContent='Réinitialiser';b.classList.remove('warn');newGame()}else{armed='rstall';b.textContent='Confirmer : tout remettre à zéro';b.classList.add('warn');setTimeout(()=>{if(armed==='rstall'){armed=null;b.textContent='Réinitialiser';b.classList.remove('warn')}},5000)}}
   else if(id==='bPick'){const ppl=livePeople();let n=Object.values(ppl).map(p=>p&&p.n&&String(p.n).trim()).filter(Boolean);n=n.concat(($('#xnames').value||'').split('\n').map(x=>x.trim()).filter(Boolean));n=[...new Set(n)];
@@ -3049,10 +3092,10 @@ document.addEventListener('keydown',e=>{if(!ANIM||e.target.matches('input,textar
   else if(k==='h'||k==='?'){const x=$('#keyhelp');x.hidden=!x.hidden}else if(k==='escape')$('#keyhelp').hidden=true});
 window.addEventListener('hashchange',()=>{if(ANIM)go(fromHash())});
 $('#hdate').textContent=DATE_WEBINAIRE;
-if(ANIM){$('#keys').hidden=false;$('#keyhelp').onclick=()=>{$('#keyhelp').hidden=true};$('#share').hidden=false;$('#share').onclick=()=>setShare(true);$('#dlqr').hidden=false;$('#rstall').hidden=false;if(shareOn)document.body.classList.add('share')}
+if(ANIM){$('#keys').hidden=false;$('#keyhelp').onclick=()=>{$('#keyhelp').hidden=true};$('#share').hidden=false;$('#share').onclick=()=>setShare(true);$('#dlqr').hidden=false;$('#rstall').hidden=false;$('#bCarte').hidden=false;if(shareOn)document.body.classList.add('share')}
 else document.body.classList.add('part');
 $('#qrminia').href=partURL();$('#qrx').onclick=()=>{qrOff=true;try{localStorage.setItem('w3-qroff','1')}catch(e){}render()};$('#qrshow').onclick=()=>{qrOff=false;try{localStorage.removeItem('w3-qroff')}catch(e){}render()};drawQR($('#qrminic'),110);
-cur=ANIM?fromHash():0;render();setMode(false,'Connexion…');connect();
+if(ANIM&&new URLSearchParams(location.search).has('carte'))drawCarte();else{cur=ANIM?fromHash():0;render();setMode(false,'Connexion…');connect();}
 setInterval(()=>{if(document.hidden)return;status();if(es&&es.readyState===1&&live)return;if(Date.now()-lastUp<3500)return;lightPoll()},4000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!poll&&(!es||es.readyState===2))connect()});
 
