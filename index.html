@@ -264,6 +264,8 @@ body.part .anim-only{display:none!important}
 .ctl2{display:grid;gap:6px}.ctl2 button{min-height:56px;font-size:18px}
 .mynotes{display:grid;gap:6px}.mynotes textarea{width:100%;border:2px solid var(--or);border-radius:12px;padding:10px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
 
+.zoomin .pic img{animation:zoomin .7s ease-out}@keyframes zoomin{from{transform:scale(.55);opacity:.3}to{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){.zoomin .pic img{animation:none}}
+
 </style>
 </head>
 <body>
@@ -2649,8 +2651,8 @@ const S=[
  links:[["Rapport de synthèse du CNESCO (2020)","https://www.cnesco.fr/wp-content/uploads/2024/07/Cnesco_Numerique_Tricot__Chesne_Rapport_synthese.pdf"]],
  rc:"Le support ne fait pas l'attention, l'activité si.",go:"p12"},
 
-{id:"p12",n:12,nav:"§12",lieu:L2,t:"Une une qui circule",ph:PH("jeanne-une.jpg","Jeanne, au CDI, montre une une imprimée du New York Times"),img:IMG_JFK_DEFI,imgAlt:"Une du New York Times datée du lundi 27 janvier 1973, avec une photo de signature des accords de paix de Paris",
- defi:{t:"Une une qui circule",txt:["Mardi, au CDI. Jeanne arrive avec une une du New York Times qu'elle a vue sur les réseaux sociaux, partagée à ses amis, puis imprimée pour son exposé.","Regardez cette image et réagissez à l'oral."],an:"Laissez réagir à l'oral, puis ouvrez la suite.",ph:"Regardez cette image et réagissez à l'oral.",btn:"Ouvrir la suite"},
+{id:"p12",n:12,nav:"§12",lieu:L2,t:"Une une qui circule",img:IMG_JFK_DEFI,imgAlt:"Une du New York Times datée du lundi 27 janvier 1973, avec une photo de signature des accords de paix de Paris",
+ defi:{t:"Une une qui circule",zoom:{img:"jeanne-une.jpg",alt:"Jeanne, au CDI, montre une une imprimée du New York Times",txt:"Mardi, au CDI. Jeanne arrive avec une une du New York Times qu'elle a vue sur les réseaux sociaux, partagée à ses amis, puis imprimée pour son exposé.",an:"Présentez la scène, puis faites le gros plan sur la une.",btn:"Gros plan sur la une"},txt:["Gros plan sur la une de Jeanne.","Regardez cette image et réagissez à l'oral."],an:"Laissez réagir à l'oral, puis ouvrez la suite.",ph:"Regardez cette image et réagissez à l'oral.",btn:"Ouvrir la suite"},
  txt:["Mardi, au CDI. Jeanne arrive avec une une du New York Times qu'elle a vue sur les réseaux sociaux, partagée à ses amis, puis imprimée pour son exposé.","Comment vérifier ce document avec elle ?"],
  mod:{type:"wall",id:"indices12",q:"Qu'avez-vous remarqué dans cette image ?"},
  vote:{q:"Quelle méthode de vérification choisissez-vous ?",o:[{t:"La recherche d'image inversée",go:"p13"},{t:"Chercher qui publie l'image et ce qu'en disent d'autres sources (lecture latérale)",go:"p14"},{t:"Demander à une IA",go:"p15"}]}},
@@ -2661,7 +2663,7 @@ const S=[
  pwAct:{k:"doc",label:"Ouvrir le CDI : l'IA est confrontée aux sources du CDI, pas de dé",go:"p16"}},
 {id:"p17",n:17,nav:"§17",lieu:L2,t:"Impasse : l'intox circule",impasse:true,txt:["Jeanne a partagé l'image comme vraie, ses amis aussi, et un parent écrit au lycée.","Retournez au §12 et choisissez une autre méthode."],fx:{e:-1,b:-1},go:"p12"},
 {id:"p16",n:16,nav:"§16",lieu:L2,t:"L'enquête",reveal:true,dur:5,defi:{t:"L'enquête",img:IMG_JFK_DEFI,showMod:true,txt:["Reprenons vos indices avec Jeanne. Lesquels prouvent, à eux seuls, que cette une est fausse ?"],an:"Menez l'enquête avec le mur d'indices, puis révélez les preuves.",ph:"Lesquels de vos indices prouvent que cette une est fausse ? Répondez à l'oral.",btn:"Révéler les preuves"},mod:{type:"wall",id:"indices12",q:"Vos indices du §12"},img:IMG_JFK,fake:true,imgAlt:"La fausse une du New York Times",clues:["Kennedy est mort en 1963, dix ans avant cette date.","La légende parle du « President Kennedy », alors que l'article cite le président Richard Nixon, qui était bien en fonction en 1973.","Le 27 janvier 1973 était un samedi, pas un lundi.","L'article présente Henry Kissinger comme secrétaire d'État. En janvier 1973, il est conseiller à la sécurité nationale ; il ne devient secrétaire d'État que le 22 septembre 1973."],
- txt:["Jeanne retire sa publication et prévient ses amis.","Ici, l'écran est indispensable : on vérifie en ligne ce qui circule en ligne."],
+ txt:["Jeanne retire sa publication et prévient ses amis.","Au passage : l'image de Jeanne au CDI, comme toutes les scènes de Jeanne, a été générée par IA. Beaucoup d'images qui circulent le sont aussi.","Ici, l'écran est indispensable : on vérifie en ligne ce qui circule en ligne."],
  apport:["La Charte pour l'éducation à la culture et à la citoyenneté numériques et la stratégie du numérique pour l'éducation 2023-2027 font de l'esprit critique et des compétences numériques une mission de l'École.","Savoir décrypter une image, trouver les bonnes sources, se protéger des arnaques.","Piste hybride : construire les critères sur des documents papier, puis vérifier en ligne."],
  links:[["Charte (Éduscol)","https://eduscol.education.gouv.fr/6765/charte-pour-l-education-la-culture-et-la-citoyennete-numeriques"],["Stratégie du numérique 2023-2027","https://www.education.gouv.fr/strategie-du-numerique-pour-l-education-2023-2027-344263"]],
  rc:"Déconnecter n'est pas toujours la réponse.",go:"p18"},
@@ -2864,13 +2866,15 @@ const revd=k=>!!(game().rev||{})[k];
 const optOn=s=>!s.opt||revd('opt:'+s.id);
 const ansOn=s=>!s.after||revd('ans:'+s.id);
 function setRev(k,v){const st=game();st.rev=Object.assign({},st.rev||{});if(v)st.rev[k]=true;else delete st.rev[k];saveGame(st)}
+const zoomed=s=>!(s.defi&&s.defi.zoom)||revd('zoom:'+s.id);
 const opened=s=>!s.defi||!!(game().rev||{})['open:'+s.id];
 const qrev=s=>!s.qcm||!!(game().rev||{})[s.qcm.id];
 function openDefi(){const s=S[cur];if(!ANIM||!s.defi)return;const st=game();st.rev=Object.assign({},st.rev||{});st.rev['open:'+s.id]=true;saveGame(st)}
 function imgHTML(s){if(!s.img)return '';return `<figure class="pic${s.fake?' fake':''}"><img src="${esc(s.img)}" alt="${esc(s.imgAlt||'')}" loading="lazy">${s.fake?'<span class="stamp">FAUX</span>':''}</figure>${s.clues&&qrev(s)?`<div class="apport"><b>Les indices du faux</b><ul>${s.clues.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>`:''}`}
 const phHTML=s=>s.ph?`<figure class="pic"><img src="${esc(s.ph[0])}" alt="${esc(s.ph[1])}" loading="lazy"><figcaption class="msg">${s.phCap?esc(s.phCap)+' · ':''}Image générée par IA</figcaption></figure>`:'';
 function sceneHTML(s){const st=game();
-  if(!opened(s)){let h=`<section class="scene"><p class="kick">${esc(s.lieu)}</p><h1><span class="num">§${s.n}</span> · ${esc(s.defi.t)}</h1>${(ANIM?s.defi.txt:[s.defi.txt[0]]).map(p=>`<p>${esc(p)}</p>`).join('')}`;h+=s.defi.img?`<figure class="pic"><img src="${esc(s.defi.img)}" alt="${esc(s.imgAlt||'')}"></figure>`:phHTML(s)+imgHTML(s);if(ANIM&&s.yt!==undefined)h+=videoHTML(s);return h+`</section>`}
+  if(!opened(s)&&!zoomed(s)){const z=s.defi.zoom;return `<section class="scene"><p class="kick">${esc(s.lieu)}</p><h1><span class="num">§${s.n}</span> · ${esc(s.defi.t)}</h1><p>${esc(z.txt)}</p><figure class="pic"><img src="${esc(z.img)}" alt="${esc(z.alt)}"></figure></section>`}
+  if(!opened(s)){let h=`<section class="scene${s.defi.zoom?' zoomin':''}"><p class="kick">${esc(s.lieu)}</p><h1><span class="num">§${s.n}</span> · ${esc(s.defi.t)}</h1>${(ANIM?s.defi.txt:[s.defi.txt[0]]).map(p=>`<p>${esc(p)}</p>`).join('')}`;h+=s.defi.img?`<figure class="pic"><img src="${esc(s.defi.img)}" alt="${esc(s.imgAlt||'')}"></figure>`:phHTML(s)+imgHTML(s);if(ANIM&&s.yt!==undefined)h+=videoHTML(s);return h+`</section>`}
   const num=s.n?`<span class="num">§${s.n}</span> · `:s.nav.startsWith('§')?`<span class="num">${esc(s.nav)}</span> · `:'';
   let h=`<section class="scene${s.fin?' end3':''}"><p class="kick">${esc(s.lieu)}</p><h1>${num}${esc(s.t)}</h1>`;
   /* téléphones : une phrase seulement, le détail reste sur l'écran de l'animatrice */
@@ -3013,10 +3017,10 @@ function resHTML(){const st=game();const rcs=S.filter(s=>s.rc&&st.path.includes(
   <div class="path">Votre chemin : ${st.path.map(p=>`<span>${esc(S[IDX[p]]?S[IDX[p]].nav:p)}</span>`).join('')}</div></section>
   <section class="mod"><p class="tag">Ressources</p><h2>Les liens de la formation</h2><ul class="resl">${[...new Map(L.map(l=>[l[1],l])).values()].map(([n,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join('')}<li>Simons et Chabris (1999), « Gorillas in our midst », <i>Perception</i></li></ul>
   ${ANIM?`<div class="ctl"><button id="bNew" class="${armed==='new'?'warn':''}">${armed==='new'?'Confirmer : remettre le jeu à zéro':'Nouvelle partie'}</button></div>`:''}</section>`}
-function waitHTML(){return ANIM?`<section class="welc"><p class="kick">Webinaire 3 · Le labo de l'attention</p><h1>Bienvenue !</h1><figure class="pic" style="max-width:560px;margin:10px auto"><img src="${esc(IMG_BUS)}" alt="Jeanne, élève de seconde, sur son téléphone dans le bus"><figcaption class="msg">Voici Jeanne. Vous allez vivre sa journée · Image générée par IA</figcaption></figure><p class="wlead">Moins d'écrans garantissent-ils plus d'attention, de motivation, d'engagement et de bien-être ? Une formation dont vous êtes le héros.</p>
+function waitHTML(){return ANIM?`<section class="welc"><p class="kick">Webinaire 3 · Le labo de l'attention</p><h1>Bienvenue !</h1><figure class="pic" style="max-width:560px;margin:10px auto"><img src="${esc(IMG_BUS)}" alt="Jeanne, élève de seconde, sur son téléphone dans le bus"><figcaption class="msg">Voici Jeanne. Vous allez vivre sa journée. Les scènes de Jeanne sont illustrées par des images générées par IA.</figcaption></figure><p class="wlead">Moins d'écrans garantissent-ils plus d'attention, de motivation, d'engagement et de bien-être ? Une formation dont vous êtes le héros.</p>
   <ol class="wsteps"><li><b>1</b><span><strong>Scannez le QR code</strong> avec votre téléphone.</span></li><li><b>2</b><span><strong>Choisissez votre profil</strong> : enseignant, professeur documentaliste, CPE ou personnel de direction.</span></li><li><b>3</b><span><strong>Votez à chaque embranchement</strong> : le groupe décide de la suite de l'histoire.</span></li></ol></section>
   <section class="welr"><div class="mod qrpage waitqr"><canvas id="qrbig" aria-label="QR code pour rejoindre l'appli"></canvas><strong class="qrt">Scannez-moi</strong></div></section>`
-  :`<section class="solo"><div class="txtcard waitcard"><p class="kick">Webinaire 3 · Le labo de l'attention</p><div class="okc" aria-hidden="true">✓</div><h1>Bienvenue, vous êtes connecté·e !</h1><p>L'aventure commence bientôt : le premier paragraphe apparaîtra ici automatiquement. Gardez cette page ouverte.</p></div></section>`}
+  :`<section class="solo"><div class="txtcard waitcard"><p class="kick">Webinaire 3 · Le labo de l'attention</p><div class="okc" aria-hidden="true">✓</div><h1>Bienvenue, vous êtes connecté·e !</h1><p>L'aventure commence bientôt : le premier paragraphe apparaîtra ici automatiquement. Gardez cette page ouverte. Les scènes de Jeanne sont illustrées par des images générées par IA.</p></div></section>`}
 
 let lastKey='';
 let lastH='',rTimer=null,touching=0;
@@ -3039,7 +3043,8 @@ function render(){clearTimeout(rTimer);rTimer=null;const s=S[cur];checkAward();
   else if(s.memory)h=sceneHTML(s)+memoryHTML(s);
   else if(s.res)h=resHTML();
   else{h=sceneHTML(s);
-    if(!opened(s))h+=(s.defi.showMod&&s.mod?modHTML(s):'')+(ANIM?`<section class="mod"><p class="tag">${s.defi.showMod?'Enquête':'Défi en cours'}</p><h2>${esc(s.defi.an)}</h2><div class="ctl"><button class="main" id="bOpen">${esc(s.defi.btn)}</button><span class="note2">Touche →</span></div></section>`:`<section class="mod"><p class="tag">À vous</p><h2>${esc(s.defi.ph)}</h2></section>`);
+    if(!zoomed(s))h+=ANIM?`<section class="mod"><p class="tag">La scène</p><h2>${esc(s.defi.zoom.an)}</h2><div class="ctl"><button class="main" id="bZoom">${esc(s.defi.zoom.btn)}</button><span class="note2">Touche →</span></div></section>`:`<section class="mod"><p class="tag">La scène</p><h2>Regardez l'écran partagé.</h2></section>`;
+    else if(!opened(s))h+=(s.defi.showMod&&s.mod?modHTML(s):'')+(ANIM?`<section class="mod"><p class="tag">${s.defi.showMod?'Enquête':'Défi en cours'}</p><h2>${esc(s.defi.an)}</h2><div class="ctl"><button class="main" id="bOpen">${esc(s.defi.btn)}</button><span class="note2">Touche →</span></div></section>`:`<section class="mod"><p class="tag">À vous</p><h2>${esc(s.defi.ph)}</h2></section>`);
     else if(s.vote){if(s.mod){h+=wallRev(s.mod)?voteHTML(s)+modHTML(s):modHTML(s)}else h+=voteHTML(s)}else if(s.qcm){h+=qcmHTML(s);if(s.mod)h+=modHTML(s)}else if(s.dice)h+=diceHTML(s);else if(s.opt&&!optOn(s)){if(ANIM)h+=`<section class="mod"><p class="tag">Activité facultative</p><h2>${esc(s.opt.label)} · ≈ ${s.opt.min} min</h2><p>${esc(s.opt.txt)}</p><div class="ctl"><button id="bOpt">Lancer l'activité</button></div>${nextHTML(s)}<p class="msg" id="msg"></p></section>`}else if(s.mod||s.jury)h+=modHTML(s);
     else if(ANIM)h+=`<section class="mod">${s.comptes?'':`<p class="tag">${s.fin?'Fin de l\'histoire':s.reveal?'Révélation':'Conséquence'}</p>`}${s.comptes?nextHTML(s):`<h2>${s.fin?'Allez maintenant au paragraphe de votre profil (§34 à §37).':s.reveal?'Tous les chemins se rejoignent ici.':'Les jauges ont bougé.'}</h2>${nextHTML(s)}`}<p class="msg" id="msg"></p></section>`;
     else h+=s.comptes?`<section class="mod"><p class="tag">Les comptes</p><h2>Bien-être + Engagement = ${st.g.b+st.g.e}</h2><p>Attention ${st.g.a} · Motivation ${st.g.m}</p><p class="msg">L'animatrice révèle la fin…</p></section>`:''}
@@ -3068,7 +3073,7 @@ function followNow(){const n=get('now');
   if(Number.isInteger(n)&&n!==cur&&n>=0&&n<S.length)go(n,false)}
 const fromHash=()=>{const i=S.findIndex(s=>'#'+s.id===location.hash);return i<0?0:i};
 /* Suivant : selon le paragraphe, appliquer le vote, lancer le dé ou continuer */
-function next(){const s=S[cur];if(s.wait)return go(IDX.p1);if(!opened(s))return openDefi();if(s.vote&&s.mod&&!wallRev(s.mod))return revWall();if(s.qcm&&!qrev(s))return toggleRev();if(s.after&&!ansOn(s))return setRev('ans:'+s.id,true);if(s.vote){const{bi,best}=majority();if(bi>=0&&best>0)return choose(bi);return msg('Aucun vote pour l\'instant : utilisez les boutons « Aller au § ».')}
+function next(){const s=S[cur];if(s.wait)return go(IDX.p1);if(!zoomed(s))return setRev('zoom:'+s.id,true);if(!opened(s))return openDefi();if(s.vote&&s.mod&&!wallRev(s.mod))return revWall();if(s.qcm&&!qrev(s))return toggleRev();if(s.after&&!ansOn(s))return setRev('ans:'+s.id,true);if(s.vote){const{bi,best}=majority();if(bi>=0&&best>0)return choose(bi);return msg('Aucun vote pour l\'instant : utilisez les boutons « Aller au § ».')}
   if(s.dice){const st=game();if(!(st.dice&&st.dice.s===s.id))return roll()}cont()}
 function prev(){const st=game();const p=st.path;const i=p.lastIndexOf(S[cur].id);if(i>0)return go(IDX[p[i-1]]);go(cur-1)}
 
@@ -3081,7 +3086,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(b.dataset.vote){get('votes',b.dataset.vote,me)?req(`/votes/${b.dataset.vote}/${me}`,'DELETE'):req(`/votes/${b.dataset.vote}/${me}`,'PUT',true);return}
   if(b.dataset.del){const id=b.dataset.del;if(armed===id){armed=null;req(`/hidden/${id}`,'PUT',true)}else{armed=id;render()}return}
   const id=b.id;
-  if(id==='bOpen')openDefi();else if(id==='bOpt')setRev('opt:'+S[cur].id,true);else if(id==='bAns')setRev('ans:'+S[cur].id,true);else if(id==='bDoOpt')cont(true);else if(id==='bMe'){meOpen=!meOpen;render()}else if(id==='bAll')toggleAll();else if(id==='bCarte')window.open(location.pathname+'?anim&carte','_blank','noopener');else if(id==='bRevW')revWall();else if(id==='bCopy')copyRecap();else if(id==='bRev')toggleRev();else if(id==='bMaj')next();else if(id==='bPow')usePower();else if(id==='bRoll')roll();else if(id==='bCont')cont();else if(id==='bUndo')undo();
+  if(id==='bOpen')openDefi();else if(id==='bZoom')setRev('zoom:'+S[cur].id,true);else if(id==='bOpt')setRev('opt:'+S[cur].id,true);else if(id==='bAns')setRev('ans:'+S[cur].id,true);else if(id==='bDoOpt')cont(true);else if(id==='bMe'){meOpen=!meOpen;render()}else if(id==='bAll')toggleAll();else if(id==='bCarte')window.open(location.pathname+'?anim&carte','_blank','noopener');else if(id==='bRevW')revWall();else if(id==='bCopy')copyRecap();else if(id==='bRev')toggleRev();else if(id==='bMaj')next();else if(id==='bPow')usePower();else if(id==='bRoll')roll();else if(id==='bCont')cont();else if(id==='bUndo')undo();
   else if(id==='bNew'){if(armed==='new'){armed=null;newGame()}else{armed='new';render()}}
   else if(id==='rstall'){if(armed==='rstall'){armed=null;b.textContent='Réinitialiser';b.classList.remove('warn');newGame()}else{armed='rstall';b.textContent='Confirmer : tout remettre à zéro';b.classList.add('warn');setTimeout(()=>{if(armed==='rstall'){armed=null;b.textContent='Réinitialiser';b.classList.remove('warn')}},5000)}}
   else if(id==='bPick'){const ppl=livePeople();let n=Object.values(ppl).map(p=>p&&p.n&&String(p.n).trim()).filter(Boolean);n=n.concat(($('#xnames').value||'').split('\n').map(x=>x.trim()).filter(Boolean));n=[...new Set(n)];
