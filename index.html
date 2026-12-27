@@ -253,6 +253,14 @@ body.part .anim-only{display:none!important}
 .sheet[hidden]{display:none}
 .foot .warn,.ctl .warn{background:var(--or);color:#fff}
 .g .gt,.g .gf{display:block}
+.ico{display:inline-grid;vertical-align:middle}.ico svg{display:block;width:100%;height:100%}
+.ico.sm{width:22px;height:22px}.ico.md{width:38px;height:38px}.ico.lg{width:min(46vw,180px);height:min(46vw,180px)}
+.won{display:grid;place-items:center;padding:6px 0}.won .ico{filter:drop-shadow(0 10px 18px #0b254055);animation:roll .6s ease-out}
+.pic{margin:0;position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.pic img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain}
+.pic.fake img{filter:grayscale(.3) brightness(.9)}
+.stamp{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%) rotate(-14deg);border:6px solid var(--ko);color:var(--ko);background:#fffd;font:800 clamp(36px,8vw,72px) Outfit,sans-serif;padding:0 18px;border-radius:10px;letter-spacing:.06em}
+.membtn{display:inline-block;background:var(--or);color:#fff;font-weight:800;border-radius:10px;padding:10px 18px;text-decoration:none}
 
 </style>
 </head>
@@ -2581,6 +2589,7 @@ const BASE="https://le-mur-des-savoirs-default-rtdb.europe-west1.firebasedatabas
 /* Vidéo du gorille : collez ici l'identifiant YouTube de la version que vous diffusez (ex. vJG698U2Mvo) */
 const YT_GORILLE="";
 const MEMORY_URL="memo3.html";
+const IMG_JFK="jfk-1973.jpg";
 
 /* ===================== LE LIVRE-JEU ===================== */
 const GAUGES=[["a","Attention"],["m","Motivation"],["e","Engagement"],["b","Bien-être"]];
@@ -2624,7 +2633,7 @@ const S=[
  links:[["Rapport de synthèse du CNESCO (2020)","https://www.cnesco.fr/wp-content/uploads/2024/07/Cnesco_Numerique_Tricot__Chesne_Rapport_synthese.pdf"]],
  rc:"Le support ne fait pas l'attention, l'activité si.",go:"p12"},
 
-{id:"p12",n:12,nav:"§12",lieu:L2,t:"L'image de JFK",
+{id:"p12",n:12,nav:"§12",lieu:L2,t:"L'image de JFK",img:IMG_JFK,imgAlt:"Une du New York Times datée du lundi 27 janvier 1973 : John F. Kennedy signe les accords de paix de Paris",
  txt:["Au CDI, une seconde montre une photo virale : John F. Kennedy en 1973. Or il a été assassiné en 1963.","Comment les élèves peuvent-ils prouver que c'est un faux ?"],
  vote:{q:"Quelle méthode choisissez-vous ?",o:[{t:"La recherche d'image inversée",go:"p13"},{t:"Chercher qui publie l'image et ce qu'en disent d'autres sources (lecture latérale)",go:"p14"},{t:"Demander à une IA",go:"p15"}]}},
 {id:"p13",n:13,nav:"§13",lieu:L2,t:"L'image inversée",txt:["On retrouve des images sources et le montage apparaît."],fx:{e:1},inv:"loupe",go:"p16"},
@@ -2633,7 +2642,7 @@ const S=[
  dice:{txt:"De 1 à 3, l'IA confirme l'image avec assurance. De 4 à 6, l'IA signale un probable montage, mais sans source.",r:[[1,3,{},"L'IA confirme l'image avec assurance.","p17"],[4,6,{},"L'IA signale un probable montage, mais sans source.","p16"]]},
  pwAct:{k:"doc",label:"Ouvrir le CDI : l'IA est confrontée aux sources du CDI, pas de dé",go:"p16"}},
 {id:"p17",n:17,nav:"§17",lieu:L2,t:"Impasse : l'intox circule",impasse:true,txt:["La classe a partagé l'image comme vraie et un parent écrit au collège.","Retournez au §12 et choisissez une autre méthode."],fx:{e:-1,b:-1},go:"p12"},
-{id:"p16",n:16,nav:"§16",lieu:L2,t:"La Charte et la feuille de route",reveal:true,
+{id:"p16",n:16,nav:"§16",lieu:L2,t:"La Charte et la feuille de route",reveal:true,img:IMG_JFK,fake:true,imgAlt:"La fausse une du New York Times",clues:["Kennedy est mort en 1963, dix ans avant cette date.","La légende parle du « President Kennedy », alors que l'article cite le président Richard Nixon, qui était bien en fonction en 1973.","Le 27 janvier 1973 était un samedi, pas un lundi.","Henry Kissinger n'est devenu secrétaire d'État qu'en septembre 1973."],
  txt:["Ici, l'écran est indispensable : on vérifie en ligne ce qui circule en ligne."],
  apport:["La Charte pour l'éducation à la culture et à la citoyenneté numériques et la stratégie du numérique pour l'éducation 2023-2027 font de l'esprit critique et des compétences numériques une mission de l'École.","Savoir décrypter une image, trouver les bonnes sources, se protéger des arnaques.","Piste hybride : construire les critères sur des documents papier, puis vérifier en ligne."],
  links:[["Charte (Éduscol)","https://eduscol.education.gouv.fr/6765/charte-pour-l-education-la-culture-et-la-citoyennete-numeriques"],["Stratégie du numérique 2023-2027","https://www.education.gouv.fr/strategie-du-numerique-pour-l-education-2023-2027-344263"]],
@@ -2650,16 +2659,11 @@ const S=[
  links:[["Conférence de Frédéric Guilleray (Podeduc)","https://podeduc.apps.education.fr/video/171336-conference-de-frederic-guilleray-les-sciences-cognitives-au-service-de-laccessibilite-des-apprentissages/"]],
  mod:{type:"poll",id:"inter",q:"Quelle activité intercalaire testeriez-vous demain en classe ?",o:["Transformer un texte en schéma ou en sketchnote","Trouver des exemples et des contre-exemples","Expliquer le lien entre deux notions","Compléter un tableau"]},go:"p19"},
 {id:"p19",n:19,nav:"§19",lieu:L3,t:"Que fait le CPE ?",txt:["Il est 22 h 45 et l'internat ne dort pas."],
- vote:{q:"Que décidez-vous ?",o:[{t:"Ramasser les téléphones à 22 h",go:"p20"},{t:"Instaurer un temps calme co-construit avec les internes",go:"p21"},{t:"Ne rien changer, c'est leur temps libre",go:"p22"},{t:"Réunir le CVL",go:"p21",pw:"cpe"}]}},
+ vote:{q:"Que décidez-vous ?",o:[{t:"Ramasser les téléphones à 22 h",go:"p20"},{t:"Instaurer un temps calme co-construit avec les internes",go:"p21"},{t:"Ne rien changer, c'est leur temps libre",go:"p22"},{t:"Lancer un défi sommeil avec les internes et l'infirmière",go:"p21",need:"sommeil",fx:{b:1}},{t:"Réunir le CVL",go:"p21",pw:"cpe"}]}},
 {id:"p20",n:20,nav:"§20",lieu:L3,t:"Le ramassage",txt:["Les téléphones sont rangés dans une boîte au bureau des surveillants."],fx:{b:1,m:-1},
- dice:{txt:"De 1 à 2, un interne cachait un second téléphone et la confiance se dégrade.",r:[[1,2,{b:-1},"Un interne cachait un second téléphone : la confiance se dégrade."],[3,6,{},"La soirée se passe sans incident."]]},go:"p23"},
-{id:"p21",n:21,nav:"§21",lieu:L3,t:"Le temps calme co-construit",txt:["Les internes proposent eux-mêmes des activités : lecture, jeux de société, musique."],fx:{b:2,e:1},inv:"charte",go:"p23"},
-{id:"p22",n:22,nav:"§22",lieu:L3,t:"Rien ne change",txt:["Les lumières s'éteignent vers une heure du matin."],fx:{b:-2,a:-1},go:"p23"},
-{id:"p23",n:23,nav:"§23",lieu:L3,t:"Le lendemain, un élève dort au CDI",txt:["Question de jury : vous voyez un élève endormi au CDI. Que faites-vous ?"],
- vote:{q:"Que faites-vous ?",o:[{t:"Vous le réveillez et le sanctionnez",go:"p24"},{t:"Vous le laissez se reposer, puis vous en parlez avec lui, le CPE et l'infirmière",go:"p25"},{t:"Vous construisez avec l'élève et sa famille un plan pour retrouver le sommeil",go:"p26",need:"sommeil"}]}},
-{id:"p24",n:24,nav:"§24",lieu:L3,t:"La sanction",txt:["L'élève se renferme."],fx:{b:-1,m:-1},go:"p27"},
-{id:"p25",n:25,nav:"§25",lieu:L3,t:"L'écoute",txt:["L'élève raconte ses nuits trop courtes."],fx:{b:1},go:"p27"},
-{id:"p26",n:26,nav:"§26",lieu:L3,t:"Le plan sommeil",txt:["Horaires, téléphone hors de la chambre, suivi avec l'infirmière : l'élève s'engage."],fx:{b:2,e:1},go:"p27"},
+ dice:{txt:"De 1 à 2, un interne cachait un second téléphone et la confiance se dégrade.",r:[[1,2,{b:-1},"Un interne cachait un second téléphone : la confiance se dégrade."],[3,6,{},"La soirée se passe sans incident."]]},go:"p27"},
+{id:"p21",n:21,nav:"§21",lieu:L3,t:"Le temps calme co-construit",txt:["Les internes proposent eux-mêmes des activités : lecture, jeux de société, musique."],fx:{b:2,e:1},inv:"charte",go:"p27"},
+{id:"p22",n:22,nav:"§22",lieu:L3,t:"Rien ne change",txt:["Les lumières s'éteignent vers une heure du matin."],fx:{b:-2,a:-1},go:"p27"},
 {id:"p27",n:27,nav:"§27",lieu:L3,t:"Dormir pour apprendre",reveal:true,
  txt:["Le sommeil participe à la consolidation des apprentissages, et l'usage tardif des écrans le réduit."],
  apport:["Rapport de la commission Enfants et écrans (2024).","D'où la suspension des notifications de l'ENT de 20 h à 7 h.","Mais interdire ne suffit pas : selon l'étude SMART Schools (2025), les élèves des écoles restrictives compensent après les cours."],
@@ -2669,16 +2673,12 @@ const S=[
 {id:"p41",n:41,nav:"§41",lieu:LCA,t:"La motion des parents",
  txt:["Au conseil d'administration, des parents demandent qu'on limite Pronote : leurs enfants surveillent leur moyenne en permanence. D'autres veulent au contraire tout savoir en temps réel.","La décision revient au chef d'établissement, qui la prépare avec les instances."],
  vote:{q:"Que proposez-vous au conseil ?",o:[{t:"Bloquer Pronote pour les élèves et revenir au papier : cahier de textes, carnet de notes, affichage des professeurs absents",go:"p42"},{t:"Instaurer une trêve : pas de notes publiées en fin de mois, moyenne générale masquée",go:"p43"},{t:"Garder Pronote tel quel et former les familles à son usage",go:"p44"}]},
+ apport:["Le cadre national suspend déjà les notifications de l'ENT de 20 h à 7 h et le week-end : un établissement peut aller plus loin (enquête de La Brèche).","Aucune de ces mesures n'a encore été évaluée : une décision locale doit prévoir son évaluation."],
  pwAct:{k:"dir",label:"Faire voter la mesure en CA après consultation du CVC ou du CVL",fx:{b:1}}},
 {id:"p42",n:42,nav:"§42",lieu:LCA,t:"Le retour au papier",txt:["Les élèves respirent, mais des familles se plaignent d'être moins informées.","L'affichage des absences dans le hall demande une nouvelle organisation à la vie scolaire."],fx:{b:2,m:-1},
- dice:{txt:"De 1 à 2, un groupe de parents saisit l'inspection académique.",r:[[1,2,{b:-1},"Un groupe de parents saisit l'inspection académique."],[3,6,{},"Les familles s'adaptent."]]},go:"p45"},
-{id:"p43",n:43,nav:"§43",lieu:LCA,t:"La trêve des notes",txt:["Les notes restent consultables, mais le rythme se calme."],fx:{b:1,a:1},inv:"treve",go:"p45"},
-{id:"p44",n:44,nav:"§44",lieu:LCA,t:"Pronote inchangé",txt:["Les familles sont rassurées, mais l'angoisse de la moyenne demeure."],fx:{m:1,b:-1},go:"p45"},
-{id:"p45",n:45,nav:"§45",lieu:LCA,t:"Le droit à la déconnexion",reveal:true,
- txt:["Le cadre national suspend déjà les notifications de l'ENT de 20 h à 7 h et le week-end. Un établissement peut aller plus loin."],
- apport:["L'enquête de La Brèche décrit les deux options à Paris. Le sociologue Laurent Tessier y analyse la « quantification » de la performance des élèves.","Aucune de ces mesures n'a encore été évaluée : une décision locale doit prévoir son évaluation."],
- rc:"Informer n'est pas surveiller.",go:"p28"},
-
+ dice:{txt:"De 1 à 2, un groupe de parents saisit l'inspection académique.",r:[[1,2,{b:-1},"Un groupe de parents saisit l'inspection académique."],[3,6,{},"Les familles s'adaptent."]]},rc:"Informer n'est pas surveiller.",go:"p28"},
+{id:"p43",n:43,nav:"§43",lieu:LCA,t:"La trêve des notes",txt:["Les notes restent consultables, mais le rythme se calme."],fx:{b:1,a:1},inv:"treve",rc:"Informer n'est pas surveiller.",go:"p28"},
+{id:"p44",n:44,nav:"§44",lieu:LCA,t:"Pronote inchangé",txt:["Les familles sont rassurées, mais l'angoisse de la moyenne demeure."],fx:{m:1,b:-1},rc:"Informer n'est pas surveiller.",go:"p28"},
 {id:"p28",n:28,nav:"§28",lieu:L4,t:"Le projet créatif",
  txt:["Une classe se lance dans un projet de création sur plusieurs semaines."],
  apport:["Margarida Romero, AIdiots (2026) : l'IA agit comme un ascenseur cognitif. Utile de temps en temps, elle prive d'apprentissage quand elle remplace l'effort (« cycle de dette cognitive »).","La créativité alterne pensée divergente et pensée convergente, et l'élève doit garder la main sur ce processus."],
@@ -2699,13 +2699,11 @@ const S=[
 {id:"p40",n:40,nav:"§40",lieu:LE,t:"Fin : le collège connecté",fin:true,gain:"De l'enthousiasme et des outils riches.",perte:"Un effet de nouveauté qui s'étiole, des interruptions et un engagement parfois de surface.",go:"temoins"},
 {id:"temoins",nav:"§34-37",lieu:LE,t:"Les témoignages",
  txt:["Chaque profil répond à sa question de jury en trois phrases : l'objectif, le mécanisme, une référence.","Des volontaires témoignent ensuite à l'oral."],
- jury:{ens:"§34 · Faut-il du numérique pour capter l'attention de vos élèves ?",doc:"§35 · Comment apprenez-vous aux élèves à vérifier une image ?",cpe:"§36 · Un parent conteste le ramassage des téléphones à l'internat. Que lui répondez-vous ?",dir:"§37 · Comment appliquez-vous le portable en pause sans renoncer au numérique pédagogique ?"},
+ jury:{ens:"§34 · Faut-il du numérique pour capter l'attention de vos élèves ?",doc:"§35 · Vous voyez un élève endormi au CDI. Que faites-vous ?",cpe:"§36 · Un parent conteste le ramassage des téléphones à l'internat. Que lui répondez-vous ?",dir:"§37 · Comment appliquez-vous le portable en pause sans renoncer au numérique pédagogique ?"},
  mod:{type:"wall",id:"jury",q:"Votre réponse au jury, en trois phrases"},go:"enigme"},
 {id:"enigme",nav:"L'énigme",lieu:LE,t:"Retour à l'énigme",
  txt:["Moins d'écrans ne garantit rien. Cela aide quand on supprime des interruptions non choisies, quand on protège le sommeil et quand on libère du temps pour la relation.","Cela n'aide pas quand l'écran sert une activité exigeante (simulation, vérification d'une image, évaluation avec retour immédiat), ou quand l'interdiction ne propose aucune alternative."],
- mod:{type:"poll",id:"enigme2",q:ENIGME.q,o:ENIGME.o},cmp:"enigme1",go:"memory"},
-{id:"memory",nav:"Memory",lieu:"Le memory du labo",t:"Le memory du labo",memory:true,
- txt:["Retrouvez les 10 paires de la formation sur votre téléphone : chaque paire est reliée par une idée.","Deux participants tirés au sort jouent ensuite à voix haute, devant tout le monde."],go:"ressources"},
+ mod:{type:"poll",id:"enigme2",q:ENIGME.q,o:ENIGME.o},cmp:"enigme1",go:"ressources"},
 {id:"ressources",nav:"Ressources",lieu:"Pour aller plus loin",t:"Ressources",res:true,end:true}
 ];
 
@@ -2805,24 +2803,36 @@ const items=m=>Object.entries(get('items')||{}).filter(([id,it])=>it&&it.m===m&&
 const nVotes=id=>Object.keys(get('votes',id)||{}).length;
 
 /* ===================== RENDU ===================== */
+/* atouts : une image par objet (affichée seule sur les téléphones) */
+const ICO={
+sommeil:'<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b2540"/><path d="M38 14a18 18 0 1 0 12 30A15 15 0 0 1 38 14z" fill="#f5d36b"/><text x="44" y="24" font-size="11" font-weight="800" fill="#7fd0f2" font-family="Outfit,sans-serif">z</text><text x="50" y="16" font-size="8" font-weight="800" fill="#7fd0f2" font-family="Outfit,sans-serif">z</text></svg>',
+cartes:'<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#e6f5fc"/><rect x="12" y="16" width="24" height="34" rx="4" fill="#fff" stroke="#0b2540" stroke-width="3" transform="rotate(-10 24 33)"/><rect x="28" y="14" width="24" height="34" rx="4" fill="#0ea0dc" stroke="#0b2540" stroke-width="3" transform="rotate(8 40 31)"/><path d="M34 26h12M34 32h12M40 22v14" stroke="#fff" stroke-width="3" transform="rotate(8 40 31)"/></svg>',
+loupe:'<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#fdeee3"/><circle cx="28" cy="28" r="13" fill="#fff" stroke="#0b2540" stroke-width="5"/><path d="M38 38l13 13" stroke="#e8792b" stroke-width="7" stroke-linecap="round"/></svg>',
+lecture:'<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#e6f5fc"/><rect x="8" y="16" width="20" height="28" rx="3" fill="#fff" stroke="#0b2540" stroke-width="3"/><rect x="36" y="16" width="20" height="28" rx="3" fill="#fff" stroke="#0b2540" stroke-width="3"/><path d="M12 24h12M12 30h12M40 24h12M40 30h12" stroke="#a9bccd" stroke-width="2.5"/><path d="M22 52h20m-5-5 5 5-5 5" stroke="#0ea0dc" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+charte:'<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#e9f8ef"/><rect x="16" y="10" width="32" height="42" rx="4" fill="#fff" stroke="#0b2540" stroke-width="3"/><path d="M22 20h20M22 27h20M22 34h12" stroke="#a9bccd" stroke-width="3"/><circle cx="44" cy="46" r="10" fill="#1f9d55"/><path d="M39 46l4 4 7-8" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+treve:'<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b2540"/><path d="M18 10v46" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M20 12c10-4 16 4 28 0v20c-12 4-18-4-28 0z" fill="#fff"/><rect x="28" y="16" width="5" height="12" rx="1.5" fill="#0ea0dc"/><rect x="36" y="16" width="5" height="12" rx="1.5" fill="#0ea0dc"/></svg>'};
+const ico=(k,cls)=>ICO[k]?`<span class="ico ${cls||''}" role="img" aria-label="${esc(ITEMS[k])}" title="${esc(ITEMS[k])}">${ICO[k]}</span>`:'';
+
 const FXN={a:'Attention',m:'Motivation',e:'Engagement',b:'Bien-être'};
-const fxHTML=(fx,inv)=>{const p=Object.entries(fx||{}).filter(([,v])=>v).map(([k,v])=>`<span class="${v>0?'p':'n'}">${FXN[k]} ${v>0?'+':'−'}${Math.abs(v)}</span>`);if(inv)p.push(`<span class="o">🎒 ${esc(ITEMS[inv])}</span>`);return p.length?`<div class="fx">${p.join('')}</div>`:''};
+const fxHTML=(fx,inv)=>{const p=Object.entries(fx||{}).filter(([,v])=>v).map(([k,v])=>`<span class="${v>0?'p':'n'}">${FXN[k]} ${v>0?'+':'−'}${Math.abs(v)}</span>`);if(inv&&ANIM)p.push(`<span class="o">${ico(inv,'sm')} ${esc(ITEMS[inv])}</span>`);return p.length?`<div class="fx">${p.join('')}</div>`:''};
 function sheetHTML(){const st=game(),l=st.last,ch=k=>l&&l.before&&S[IDX[l.to]]&&st.path[st.path.length-1]===l.to?Math.sign(st.g[k]-(l.before[k]??st.g[k])):0;
   const gg=GAUGES.map(([k,n])=>{const d=ch(k);return `<div class="g ${k}${d>0?' up':d<0?' down':''}" title="${n}"><i>${n}</i><span class="gt"><span class="gf" style="width:${st.g[k]*10}%"></span></span><b>${st.g[k]}${d>0?'▲':d<0?'▼':''}</b></div>`}).join('');
-  const inv=Object.keys(st.inv).filter(k=>st.inv[k]&&ITEMS[k]).map(k=>`<span class="chip">🎒 ${esc(ITEMS[k])}</span>`).join('')||'<span class="msg">vide</span>';
+  const inv=Object.keys(st.inv).filter(k=>st.inv[k]&&ITEMS[k]).map(k=>ANIM?`<span class="chip">${ico(k,'sm')} ${esc(ITEMS[k])}</span>`:ico(k,'md')).join('')||'<span class="msg">vide</span>';
   const pws=Object.keys(PROFILS).map(k=>`<span class="chip pw${st.pw[k]?' used':''}" title="${esc(POWERS[k])}">⚡ ${esc(PROFILS[k].split(' ')[0])}</span>`).join('');
-  return `<div class="gg">${gg}</div><span class="lbl">Inventaire</span><div class="inv">${inv}</div><span class="lbl hp">Pouvoirs</span><div class="inv pws">${pws}</div>${myProf&&!ANIM?`<span class="chip pw" style="margin-left:auto">${esc(PROFILS[myProf])}${myName?' · '+esc(myName):''}</span>`:''}`}
+  return `<div class="gg">${gg}</div><span class="lbl">${ANIM?'Inventaire':'Atouts'}</span><div class="inv">${inv}</div><span class="lbl hp">Pouvoirs</span><div class="inv pws">${pws}</div>${myProf&&!ANIM?`<span class="chip pw" style="margin-left:auto">${esc(PROFILS[myProf])}${myName?' · '+esc(myName):''}</span>`:''}`}
 function linksHTML(s){if(!s.links||!s.links.length)return '';return `<div class="lks">${s.links.map(([n,u])=>ANIM?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`:`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}</div>`}
 function videoHTML(s){if(!ANIM)return `<p class="msg">▶ ${esc(s.vt)} : vidéo diffusée sur l'écran partagé.</p>`;
   if(!s.yt)return `<p class="msg anim-only">▶ ${esc(s.vt)} : renseignez YT_GORILLE en haut du code, ou lancez la vidéo dans un autre onglet.</p>`;
   return `<figure class="vid" style="margin:0"><iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(s.yt)}?rel=0&modestbranding=1&playsinline=1" title="${esc(s.vt)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption class="msg">${esc(s.vt)}</figcaption></figure>`}
+function imgHTML(s){if(!s.img)return '';return `<figure class="pic${s.fake?' fake':''}"><img src="${esc(s.img)}" alt="${esc(s.imgAlt||'')}" loading="lazy">${s.fake?'<span class="stamp">FAUX</span>':''}</figure>${s.clues?`<div class="apport"><b>Les indices du faux</b><ul>${s.clues.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>`:''}`}
 function sceneHTML(s){const st=game();
   const num=s.n?`<span class="num">§${s.n}</span> · `:s.nav.startsWith('§')?`<span class="num">${esc(s.nav)}</span> · `:'';
   let h=`<section class="scene${s.fin?' end3':''}"><p class="kick">${esc(s.lieu)}</p><h1>${num}${esc(s.t)}</h1>`;
   /* téléphones : une phrase seulement, le détail reste sur l'écran de l'animatrice */
-  if(!ANIM){const t=s.short||(s.txt&&s.txt[0]);if(t)h+=`<p>${esc(t)}</p>`;if(s.fx||s.inv)h+=fxHTML(s.fx,s.inv);if(s.rc)h+=`<div class="rcard"><small>Carte ressource gagnée</small>${esc(s.rc)}</div>`;
+  if(!ANIM){const t=s.short||(s.txt&&s.txt[0]);if(t)h+=`<p>${esc(t)}</p>`;h+=imgHTML(s);if(s.fx||s.inv)h+=fxHTML(s.fx,s.inv);if(s.inv)h+=`<div class="won">${ico(s.inv,'lg')}</div>`;if(s.rc)h+=`<div class="rcard"><small>Carte ressource gagnée</small>${esc(s.rc)}</div>`;
     if(s.fin)h+=`<div class="rcard"><small>Réponse à l'énigme</small>Moins d'écrans ne garantit rien : tout dépend de ce que l'écran remplace et de l'objectif.</div>`;return h+`</section>`}
   (s.txt||[]).forEach(p=>h+=`<p>${esc(p)}</p>`);
+  h+=imgHTML(s);
   if(s.fx||s.inv)h+=fxHTML(s.fx,s.inv);
   if(s.apport)h+=`<div class="apport"><b>Ce que dit la recherche, ce que dit le cadre</b><ul>${s.apport.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
   if(s.yt!==undefined)h+=videoHTML(s);
@@ -2880,7 +2890,8 @@ function memoryHTML(s){const md=get('memdone')||{},ppl=get('people')||{},pk=get(
   <p class="msg"><a href="${esc(MEMORY_URL)}" target="_blank" rel="noopener">Ouvrir le memory en grand pour les deux joueurs ↗</a></p>${nextHTML(s)}</section>`}
 function resHTML(){const st=game();const rcs=S.filter(s=>s.rc&&st.path.includes(s.id)).map(s=>s.rc);const L=[];S.forEach(s=>(s.links||[]).forEach(l=>{if(!L.some(x=>x[1]===l[1]))L.push(l)}));
   L.push(["Live Quiz","https://live-quiz.forge.apps.education.fr"],["Grégoire Borst, CLEMI (vidéo)","https://www.youtube.com/watch?v=SOlQsuCYPGc"]);
-  return `<section class="scene"><p class="kick">Pour aller plus loin</p><h1>Vos cartes ressources</h1>${rcs.length?rcs.map(r=>`<div class="rcard">${esc(r)}</div>`).join(''):'<p class="msg">Aucune carte pour l\'instant.</p>'}
+  const mem=`<div class="rcard" style="border-style:solid"><small>Pour fixer ce que vous avez appris</small>Rejouez au memory du labo dans les jours qui suivent : se tester à distance de la formation renforce la mémoire.<div style="margin-top:10px"><a class="membtn" href="${esc(MEMORY_URL)}" target="_blank" rel="noopener">Jouer au memory</a></div></div>`;
+  return `<section class="scene"><p class="kick">Pour aller plus loin</p><h1>Vos cartes ressources</h1>${mem}${rcs.length?rcs.map(r=>`<div class="rcard">${esc(r)}</div>`).join(''):'<p class="msg">Aucune carte pour l\'instant.</p>'}
   <div class="path">Votre chemin : ${st.path.map(p=>`<span>${esc(S[IDX[p]]?S[IDX[p]].nav:p)}</span>`).join('')}</div></section>
   <section class="mod"><p class="tag">Ressources</p><h2>Les liens de la formation</h2><ul class="resl">${[...new Map(L.map(l=>[l[1],l])).values()].map(([n,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join('')}<li>Margarida Romero, <i>AIdiots</i> (2026), DOI 10.5281/zenodo.22128373</li><li>« Être et avoir », Nicolas Philibert (2002)</li><li>Simons et Chabris (1999), « Gorillas in our midst », <i>Perception</i></li></ul>
   ${ANIM?`<div class="ctl"><button id="bNew" class="${armed==='new'?'warn':''}">${armed==='new'?'Confirmer : remettre le jeu à zéro':'Nouvelle partie'}</button></div>`:''}</section>`}
