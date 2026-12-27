@@ -2802,6 +2802,15 @@ async function addItem(m,t){try{const r=await fetch(BASE+'/items.json',{method:'
 const items=m=>Object.entries(get('items')||{}).filter(([id,it])=>it&&it.m===m&&!get('hidden',id)&&typeof it.t==='string'&&(+it.at||0)>since(m));
 const nVotes=id=>Object.keys(get('votes',id)||{}).length;
 
+/* atouts personnels : chaque participant qui a voté pour une option « gagnante » reçoit l'atout, même si le groupe a choisi autre chose */
+let myInv={},myAw={};try{myInv=JSON.parse(localStorage.getItem('w3-myinv')||'{}');myAw=JSON.parse(localStorage.getItem('w3-myaw')||'{}')}catch(e){}
+let flash=null;
+const optItem=o=>o.pw==='cpe'?'charte':(S[IDX[o.go]]||{}).inv||null;
+function checkAward(){if(ANIM)return;const st=game(),l=st.last;if((st.path||[]).length<=1&&!l&&Object.keys(myInv).length){myInv={};myAw={};try{localStorage.removeItem('w3-myinv');localStorage.removeItem('w3-myaw')}catch(e){}}if(!l||!l.from)return;const vs=S[IDX[l.from]];if(!vs||!vs.vote)return;
+  const key=l.from+'>'+l.to+'@'+(st.path||[]).length;if(myAw[key]!==undefined){flash=myAw[key]&&S[cur].id===l.to?myAw[key]:null;return}
+  const v=liveAns('v'+vs.id)[me];const it=Number.isInteger(v)&&vs.vote.o[v]?optItem(vs.vote.o[v]):null;
+  myAw[key]=it||'';if(it)myInv[it]=true;try{localStorage.setItem('w3-myinv',JSON.stringify(myInv));localStorage.setItem('w3-myaw',JSON.stringify(myAw))}catch(e){}
+  flash=it&&S[cur].id===l.to?it:null}
 /* ===================== RENDU ===================== */
 /* atouts : une image par objet (affichée seule sur les téléphones) */
 const ICO={
@@ -2817,7 +2826,7 @@ const FXN={a:'Attention',m:'Motivation',e:'Engagement',b:'Bien-être'};
 const fxHTML=(fx,inv)=>{const p=Object.entries(fx||{}).filter(([,v])=>v).map(([k,v])=>`<span class="${v>0?'p':'n'}">${FXN[k]} ${v>0?'+':'−'}${Math.abs(v)}</span>`);if(inv&&ANIM)p.push(`<span class="o">${ico(inv,'sm')} ${esc(ITEMS[inv])}</span>`);return p.length?`<div class="fx">${p.join('')}</div>`:''};
 function sheetHTML(){const st=game(),l=st.last,ch=k=>l&&l.before&&S[IDX[l.to]]&&st.path[st.path.length-1]===l.to?Math.sign(st.g[k]-(l.before[k]??st.g[k])):0;
   const gg=GAUGES.map(([k,n])=>{const d=ch(k);return `<div class="g ${k}${d>0?' up':d<0?' down':''}" title="${n}"><i>${n}</i><span class="gt"><span class="gf" style="width:${st.g[k]*10}%"></span></span><b>${st.g[k]}${d>0?'▲':d<0?'▼':''}</b></div>`}).join('');
-  const inv=Object.keys(st.inv).filter(k=>st.inv[k]&&ITEMS[k]).map(k=>ANIM?`<span class="chip">${ico(k,'sm')} ${esc(ITEMS[k])}</span>`:ico(k,'md')).join('')||'<span class="msg">vide</span>';
+  const inv=Object.keys(ANIM?st.inv:myInv).filter(k=>(ANIM?st.inv:myInv)[k]&&ITEMS[k]).map(k=>ANIM?`<span class="chip">${ico(k,'sm')} ${esc(ITEMS[k])}</span>`:ico(k,'md')).join('')||'<span class="msg">vide</span>';
   const pws=Object.keys(PROFILS).map(k=>`<span class="chip pw${st.pw[k]?' used':''}" title="${esc(POWERS[k])}">⚡ ${esc(PROFILS[k].split(' ')[0])}</span>`).join('');
   return `<div class="gg">${gg}</div><span class="lbl">${ANIM?'Inventaire':'Atouts'}</span><div class="inv">${inv}</div><span class="lbl hp">Pouvoirs</span><div class="inv pws">${pws}</div>${myProf&&!ANIM?`<span class="chip pw" style="margin-left:auto">${esc(PROFILS[myProf])}${myName?' · '+esc(myName):''}</span>`:''}`}
 function linksHTML(s){if(!s.links||!s.links.length)return '';return `<div class="lks">${s.links.map(([n,u])=>ANIM?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`:`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}</div>`}
@@ -2829,7 +2838,7 @@ function sceneHTML(s){const st=game();
   const num=s.n?`<span class="num">§${s.n}</span> · `:s.nav.startsWith('§')?`<span class="num">${esc(s.nav)}</span> · `:'';
   let h=`<section class="scene${s.fin?' end3':''}"><p class="kick">${esc(s.lieu)}</p><h1>${num}${esc(s.t)}</h1>`;
   /* téléphones : une phrase seulement, le détail reste sur l'écran de l'animatrice */
-  if(!ANIM){const t=s.short||(s.txt&&s.txt[0]);if(t)h+=`<p>${esc(t)}</p>`;h+=imgHTML(s);if(s.fx||s.inv)h+=fxHTML(s.fx,s.inv);if(s.inv)h+=`<div class="won">${ico(s.inv,'lg')}</div>`;if(s.rc)h+=`<div class="rcard"><small>Carte ressource gagnée</small>${esc(s.rc)}</div>`;
+  if(!ANIM){const t=s.short||(s.txt&&s.txt[0]);if(t)h+=`<p>${esc(t)}</p>`;h+=imgHTML(s);if(s.fx||s.inv)h+=fxHTML(s.fx,s.inv);if(flash)h+=`<div class="won">${ico(flash,'lg')}</div>`;if(s.rc)h+=`<div class="rcard"><small>Carte ressource gagnée</small>${esc(s.rc)}</div>`;
     if(s.fin)h+=`<div class="rcard"><small>Réponse à l'énigme</small>Moins d'écrans ne garantit rien : tout dépend de ce que l'écran remplace et de l'objectif.</div>`;return h+`</section>`}
   (s.txt||[]).forEach(p=>h+=`<p>${esc(p)}</p>`);
   h+=imgHTML(s);
@@ -2901,7 +2910,7 @@ function waitHTML(){return ANIM?`<section class="welc"><p class="kick">Webinaire
   :`<section class="solo"><div class="txtcard waitcard"><p class="kick">Webinaire 3 · Le labo de l'attention</p><div class="okc" aria-hidden="true">✓</div><h1>Bienvenue, vous êtes connecté·e !</h1><p>L'aventure commence bientôt : le premier paragraphe apparaîtra ici automatiquement. Gardez cette page ouverte.</p></div></section>`}
 
 let lastKey='';
-function render(){const s=S[cur];
+function render(){const s=S[cur];checkAward();
   $('#sheet').innerHTML=s.wait?'':sheetHTML();$('#sheet').hidden=!!s.wait;
   $('#qrmini').hidden=!!s.wait||qrOff||!ANIM;$('#qrshow').hidden=!ANIM||!!s.wait||!qrOff;
   const st=game();
