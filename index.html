@@ -3116,14 +3116,15 @@ const RES=[
  ["Tricot et Chesné","2020, Numérique et apprentissages scolaires : rapport de synthèse, Cnesco","Rapport","https://www.cnesco.fr/wp-content/uploads/2024/07/Cnesco_Numerique_Tricot__Chesne_Rapport_synthese.pdf"],
  ["Brinet-Spiesser","2026, Des établissements résistent à Pronote, La Brèche, n° 16","Article","https://journal-labreche.fr/des-etablissements-resistent-a-pronote-lappli-de-lhyperconnexion-scolaire/"]]],
 ["Études et ouvrages",[
- ["Deci, Eghrari, Patrick et Leone","1994, Facilitating internalization, Journal of Personality, 62(1), p. 119-142","Article","https://doi.org/10.1111/j.1467-6494.1994.tb00797.x"],
- ["Glass et Kang","2019, Dividing attention in the classroom reduces exam performance, Educational Psychology","Article","https://doi.org/10.1080/01443410.2018.1489046"],
- ["Goodyear et ses collègues","2025, School phone policies (SMART Schools), The Lancet Regional Health – Europe, 51, 101211","Article","https://pmc.ncbi.nlm.nih.gov/articles/PMC11984610/"],
+ ["Goodyear et ses collègues","2025, School phone policies (SMART Schools), The Lancet Regional Health – Europe, 51, 101211","Article complet","https://pmc.ncbi.nlm.nih.gov/articles/PMC11984610/"],
  ["Proust","2021, Penser vite ou penser bien ?, Odile Jacob","",""],
- ["Roediger et Karpicke","2006, Test-enhanced learning, Psychological Science, 17(3), p. 249-255","Résumé","https://pubmed.ncbi.nlm.nih.gov/16507066/"],
+ ["Roediger et Karpicke","2006, Test-enhanced learning, Psychological Science, 17(3), p. 249-255","Article complet","https://learninglab.psych.purdue.edu/downloads/2006/2006_Roediger_Karpicke_PsychSci.pdf"],
  ["Romero","2026, AIdiots. L'IA va-t-elle nous rendre idiots ?, CC BY","Texte intégral","https://hal.science/hal-05746048/document"],
- ["Simons et Chabris","1999, Gorillas in our midst, Perception, 28, p. 1059-1074","Article","https://journals.sagepub.com/doi/10.1068/p281059"],
- ["Wineburg et McGrew","2019, Lateral reading and the nature of expertise, Teachers College Record","Article","https://journals.sagepub.com/doi/10.1177/016146811912101102"]]],
+ ["Wineburg et McGrew","2019, Lateral reading and the nature of expertise, Teachers College Record","Article complet","https://purl.stanford.edu/yk133ht8603"]]],
+["Résumé seulement (article complet payant)",[
+ ["Deci, Eghrari, Patrick et Leone","1994, Facilitating internalization, Journal of Personality, 62(1), p. 119-142","Résumé","https://doi.org/10.1111/j.1467-6494.1994.tb00797.x"],
+ ["Glass et Kang","2019, Dividing attention in the classroom reduces exam performance, Educational Psychology","Résumé","https://doi.org/10.1080/01443410.2018.1489046"],
+ ["Simons et Chabris","1999, Gorillas in our midst, Perception, 28, p. 1059-1074","Résumé","https://journals.sagepub.com/doi/10.1068/p281059"]]],
 ["À voir, à écouter",[
  ["Frédéric Guilleray","Les sciences cognitives au service de l'accessibilité des apprentissages","Conférence","https://podeduc.apps.education.fr/video/171336-conference-de-frederic-guilleray-les-sciences-cognitives-au-service-de-laccessibilite-des-apprentissages/"],
  ["Grégoire Borst","Parlons temps d'écran et qualité des contenus, CLEMI","Vidéo","https://www.youtube.com/watch?v=SOlQsuCYPGc"],
@@ -3213,7 +3214,9 @@ function render0(){clearTimeout(rTimer);rTimer=null;const s=S[cur];checkAward();
   if(keepId&&$('#'+keepId)){const el=$('#'+keepId);el.value=keepV;el.focus({preventScroll:true})}
   if($('#send'))$('#send').disabled=!$('#inp').value.trim();
   if($('#xnames')&&!keepId){try{$('#xnames').value=localStorage.getItem('w3-names')||''}catch(e){}}
-  $('#steps a[aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'})}
+  /* barre des paragraphes : défilement horizontal seulement, et seulement quand on change de paragraphe (sinon la page remontait) */
+  if(navKey!==cur){navKey=cur;const c=$('#steps a[aria-current]'),bar=c&&c.parentElement;if(c&&bar){const l=c.offsetLeft-bar.offsetLeft,r=l+c.offsetWidth;if(l<bar.scrollLeft||r>bar.scrollLeft+bar.clientWidth)bar.scrollLeft=Math.max(0,l-bar.clientWidth/2+c.offsetWidth/2)}}}
+let navKey=null;
 
 function go(i,local=true){i=Math.max(0,Math.min(S.length-1,i));if(i===cur&&local)return;cur=i;armed=null;
   if(location.hash!=='#'+S[i].id)history.replaceState(null,'',location.search+'#'+S[i].id);render();window.scrollTo(0,0);
