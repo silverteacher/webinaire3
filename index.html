@@ -2669,7 +2669,7 @@ const S=[
  mod:{type:"poll",id:"gorille",q:"Avez-vous vu le gorille ?",o:["Oui, je l'ai vu","Non, je ne l'ai pas vu","Je connaissais déjà la vidéo"]},go:"p6b"},
 {id:"p6b",nav:"§6 bis",lieu:L1,t:"L'épreuve des crêpes",dur:5,
  txt:["Deuxième test. Autre idée de la conférence : le cerveau apprend aussi en se trompant, à condition que l'erreur soit repérée et reprise. Voyons-le en classe.","Dans « Être et avoir » (Nicolas Philibert, 2002), le maître fait préparer des crêpes, puis fait expliquer aux enfants ce qu'ils ont fait.","Pendant l'extrait, repérez la place des erreurs : où surviennent-elles, et qu'en fait le maître ?"],
- links:[["« Être et avoir » : la scène des crêpes (à 22 min 12 s)","https://youtu.be/4U32HimPOMI?t=1332"]],
+ links:[["« Être et avoir » : la scène des crêpes (à 22 min 12 s)","https://youtu.be/4U32HimPOMI?t=1332"],["Bonus : l'échec, un bonus (vidéo, première partie)","https://youtube.com/shorts/OmAuHA67V4g"]],
  notes:{id:"n32",q:"Pendant l'extrait, notez où apparaissent les erreurs et ce qu'en fait le maître."},mod:{type:"wall",id:"crepes",timer:120,q:"La place de l'erreur : qu'avez-vous repéré ?"},go:"p6c"},
 {id:"p6c",nav:"§6 ter",lieu:L1,t:"Apprendre à…",dur:1,noDisc:true,picsL:[["guilleray-cerveau-predictif.png","Schéma « Le cerveau prédictif » : le modèle interne produit des réponses, comparées aux entrées reçues du monde extérieur (feedback) ; en cas d'erreur, le modèle s'ajuste grâce aux signaux d'erreur ; sans erreur, l'apprentissage s'arrête","Schéma de Frédéric Guilleray (@sciencesco.com), licence CC BY-NC-ND, reproduit sans modification"]],pics:[["apprendre-a.png","Schéma « Apprendre à… » : connaître (connaissance, compréhension), faire (aptitudes), être (valeurs), vivre ensemble (attitudes)","Source : Conseil de l'Europe, Éducation à la citoyenneté numérique, manuel"]],txt:["Dans la scène des crêpes, on apprend bien plus qu'une recette : connaître, faire, être et vivre ensemble."],links:[["Conseil de l'Europe, Éducation à la citoyenneté numérique : manuel","https://rm.coe.int/prems-047719-fra-2511-handbook-for-schools-web-16x24/168098f322"]],go:"p7"},
 {id:"p7",n:7,nav:"§7",lieu:L1,t:"Capter l'attention",
@@ -2901,13 +2901,13 @@ const ansOn=s=>!s.after||revd('ans:'+s.id);
 function setRev(k,v){const st=game();st.rev=Object.assign({},st.rev||{});if(v)st.rev[k]=true;else delete st.rev[k];saveGame(st)}
 const needSc=s=>!!((s.ph||s.img||s.pics)&&(s.vote||s.mod||s.q)&&!s.defi);
 const scOn=s=>!needSc(s)||revd('sc:'+s.id);
-const stageKeys=s=>[needSc(s)?'sc:'+s.id:null,s.defi&&s.defi.zoom?'zoom:'+s.id:null,s.defi&&s.defi.clues?'cl:'+s.id:null,s.defi?'open:'+s.id:null,s.mod&&s.mod.type==='wall'&&s.vote&&!s.wallFirst?'wall:'+s.mod.id:null,s.opt?'opt:'+s.id:null,s.after?'ans:'+s.id:null,s.reveal2?'r2:'+s.id:null].filter(Boolean);
+const stageKeys=s=>[needSc(s)?'sc:'+s.id:null,s.defi&&s.defi.zoom?'zoom:'+s.id:null,s.defi&&s.defi.clues?'cl:'+s.id:null,s.defi&&!s.defiOnly?'open:'+s.id:null,s.mod&&s.mod.type==='wall'&&s.vote&&!s.wallFirst?'wall:'+s.mod.id:null,s.opt?'opt:'+s.id:null,s.after?'ans:'+s.id:null,s.reveal2?'r2:'+s.id:null].filter(Boolean);
 function resetStages(s){if(!ANIM)return;const ks=stageKeys(s);const st=game();if(!ks.some(k=>(st.rev||{})[k]))return;st.rev=Object.assign({},st.rev);ks.forEach(k=>delete st.rev[k]);saveGame(st)}
 function stageBack(s){const ks=stageKeys(s).filter(k=>revd(k));if(!ks.length)return false;setRev(ks[ks.length-1],false);return true}
 const zoomed=s=>!(s.defi&&s.defi.zoom)||revd('zoom:'+s.id);
 const opened=s=>!s.defi||!!(game().rev||{})['open:'+s.id];
 const qrev=s=>!s.qcm||!!(game().rev||{})[s.qcm.id];
-function openDefi(){const s=S[cur];if(!ANIM||!s.defi)return;const st=game();st.rev=Object.assign({},st.rev||{});st.rev['open:'+s.id]=true;saveGame(st)}
+function openDefi(){const s=S[cur];if(!ANIM||!s.defi)return;if(s.defiOnly)return cont();const st=game();st.rev=Object.assign({},st.rev||{});st.rev['open:'+s.id]=true;saveGame(st)}
 const cluesHTML=s=>s.clues&&qrev(s)?`<div class="apport"><b>Les indices du faux</b><ul>${s.clues.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>`:'';
 const boxesD=d=>`<div class="apport"><b>Les indices du faux</b><ul>${d.clues.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>`+(d.apport?`<div class="apport"><b>Ce que dit la recherche, ce que dit le cadre</b><ul>${d.apport.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'')+linksHTML({links:d.links})+(d.rc?`<div class="rcard"><small>Carte ressource gagnée</small>${esc(d.rc)}</div>`:'')+(d.quote?`<blockquote class="rq">« ${esc(d.quote[0])} »<cite>${esc(d.quote[1])}</cite></blockquote>`:'');
 const boxesHTML=s=>cluesHTML(s)+(s.apport&&qrev(s)?`<div class="apport"><b>Ce que dit la recherche, ce que dit le cadre</b><ul>${s.apport.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'')+linksHTML(s)+(s.rc&&qrev(s)?`<div class="rcard"><small>Carte ressource gagnée</small>${esc(s.rc)}</div>`:'');
