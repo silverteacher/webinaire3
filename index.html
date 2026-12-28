@@ -3091,7 +3091,8 @@ document.addEventListener('scroll',()=>{if(touching<Date.now()+400)touching=Math
 /* regrouper les mises à jour venues de la base : au plus un rendu toutes les 0,6 s, jamais pendant un défilement */
 function soon(){if(rTimer)return;const tick=()=>{const w=touching-Date.now();if(w>0){rTimer=setTimeout(tick,Math.min(w,400));return}rTimer=null;render()};rTimer=setTimeout(tick,ANIM?250:600)}
 let PR=false;
-function render(){clearTimeout(rTimer);rTimer=null;const s=S[cur];checkAward();PR=ANIM&&!s.wait&&!s.memory&&!s.res&&!!(imgHTML(s)+phHTML(s))&&(!scOn(s)||(s.defi&&zoomed(s)&&!opened(s)&&!s.defi.showMod&&!s.defi.zoom&&!s.defi.img)||(zoomed(s)&&opened(s)&&!s.vote&&!s.qcm&&!s.dice&&!(s.opt&&!optOn(s))&&!s.mod&&!s.jury&&!s.comptes));
+function render(){try{render0()}catch(e){console.error(e);const m=document.getElementById('msg')||document.body;const d=document.createElement('p');d.className='msg';d.style.cssText='background:#fde2e1;color:#8a1c1c;padding:8px;border-radius:8px';d.textContent='Erreur d\'affichage ('+S[cur].id+') : '+e.message;document.getElementById('stage')?.prepend(d)}}
+function render0(){clearTimeout(rTimer);rTimer=null;const s=S[cur];checkAward();PR=ANIM&&!s.wait&&!s.memory&&!s.res&&!!(imgHTML(s)+phHTML(s))&&(!scOn(s)||(s.defi&&zoomed(s)&&!opened(s)&&!s.defi.showMod&&!s.defi.zoom&&!s.defi.img)||(zoomed(s)&&opened(s)&&!s.vote&&!s.qcm&&!s.dice&&!(s.opt&&!optOn(s))&&!s.mod&&!s.jury&&!s.comptes));
   $('#sheet').innerHTML=s.wait?'':sheetHTML();$('#sheet').hidden=!!s.wait;
   $('#qrmini').hidden=!!s.wait||qrOff||!ANIM;$('#qrshow').hidden=!ANIM||!!s.wait||!qrOff;
   const st=game();
@@ -3128,9 +3129,10 @@ function render(){clearTimeout(rTimer);rTimer=null;const s=S[cur];checkAward();P
 
 function go(i,local=true){i=Math.max(0,Math.min(S.length-1,i));if(i===cur&&local)return;cur=i;armed=null;
   if(location.hash!=='#'+S[i].id)history.replaceState(null,'',location.search+'#'+S[i].id);render();window.scrollTo(0,0);
-  if(local&&ANIM){lastNav=Date.now();adopted=true;if(get('now')!==i){setIn(['now'],i);req('/now','PUT',i)}}}
+  if(local&&ANIM){lastNav=Date.now();adopted=true;seenNow=i;if(get('now')!==i){setIn(['now'],i);req('/now','PUT',i)}}}
 let lastNav=0,adopted=!ANIM;
-function followNow(){const n=get('now');
+let seenNow=null;
+function followNow(){const n=get('now');if(ANIM&&adopted){if(n===seenNow)return;seenNow=n}
   if(ANIM&&!adopted&&live){adopted=true;if(!Number.isInteger(n)){req('/now','PUT',cur);return}}
   if(ANIM&&Date.now()-lastNav<2000)return;
   if(Number.isInteger(n)&&n!==cur&&n>=0&&n<S.length)go(n,false)}
