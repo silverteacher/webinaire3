@@ -2645,7 +2645,7 @@ const ENIGME={q:"Moins d'écrans garantissent-ils plus d'attention, de motivatio
 const S=[
 {id:"accueil",wait:true,nav:"Accueil",lieu:"Accueil"},
 {id:"teaser",nav:"Bande-annonce",lieu:"Accueil",t:"Bande-annonce",dur:1,video:"Teaser webinaire 3.mp4",links:[["Ouvrir la bande-annonce dans un nouvel onglet","Teaser%20webinaire%203.mp4"]],short:"Regardez l'écran partagé : la bande-annonce de l'aventure.",txt:["Avant de commencer, la bande-annonce de l'aventure (50 secondes)."],go:"brise"},
-{id:"brise",nav:"Brise-glace",lieu:"Accueil",t:"Brise-glace",dur:2,pics:[["bulle.jpg","Une bulle de savon gelée posée sur la neige",""]],txt:["Avant de rencontrer Jeanne, un mot sur vous."],mod:{type:"wall",cloud:true,id:"brise",q:"Comment vous sentez-vous, en un mot ?"},go:"p1"},
+{id:"brise",nav:"Brise-glace",lieu:"Accueil",t:"Brise-glace",dur:2,keepPic:true,pics:[["bulle.jpg","Une bulle de savon gelée posée sur la neige",""]],txt:["Avant de rencontrer Jeanne, un mot sur vous."],mod:{type:"wall",cloud:true,id:"brise",q:"Comment vous sentez-vous, en un mot ?"},go:"p1"},
 {id:"p1",n:1,nav:"§1",lieu:L0,t:"Le portail",
  txt:["Lundi, 6 h 30. Le réveil de Jeanne, élève de seconde et interne au lycée Jean-Moulin, sonne : elle a déjà son téléphone en main. Vous la suivrez toute la journée. Vous êtes affecté dans son lycée : choisissez votre profil.","Les quatre jauges de la classe commencent à 5 sur 10. Chaque choix du groupe les fera bouger.","Avant d'entrer, l'énigme du jour : votre réponse sera comparée à celle de la fin."],
  ph:PH("jeanne-reveil.jpg","Jeanne au lit, son téléphone en main, au moment où son réveil sonne"),profil:true,mod:{type:"poll",id:"enigme1",q:ENIGME.q,o:ENIGME.o},go:"p2"},
@@ -2768,7 +2768,7 @@ async function req(path,method,body){if(PREV)return true;try{const r=await fetch
   if(!r.ok)throw new Error(r.status);if(ANIM&&(path==='/now'||path==='/game'))nowFail=false;return true}catch(e){if(ANIM&&(path==='/now'||path==='/game')){nowFail=true;setMode(false,"Non diffusé : vérifiez les règles Firebase")}msg("L'envoi n'a pas abouti. Vérifiez la connexion et réessayez.");return false}}
 function connect(){try{if(es)es.close();es=new EventSource(BASE+'.json')}catch(e){startPoll();return}
   const tm=setTimeout(()=>{if(!live)setMode(false,'Connexion lente…')},10000);
-  const on=ev=>{try{const d=JSON.parse(ev.data);applyAt(d.path,d.data,ev.type==='patch');live=true;lastUp=Date.now();clearTimeout(tm);status();if(followNow()===true)render();else soon()}catch(e){}};
+  const on=ev=>{try{const d=JSON.parse(ev.data);applyAt(d.path,d.data,ev.type==='patch');keepMine();live=true;lastUp=Date.now();clearTimeout(tm);status();if(followNow()===true)render();else soon()}catch(e){}};
   es.addEventListener('put',on);es.addEventListener('patch',on);es.addEventListener('keep-alive',()=>{lastUp=Date.now();status()});es.onopen=()=>{lastUp=Date.now()};
   es.addEventListener('cancel',()=>{es.close();setMode(false,'Accès refusé par les règles de la base')});
   es.onerror=()=>{if(es.readyState===2){setMode(false,'Connexion perdue : nouvel essai…');startPoll()}}}
@@ -2776,7 +2776,7 @@ function startPoll(){if(poll)return;lightPoll();poll=setInterval(lightPoll,4000)
 let lpBusy=false,lpItems=0;
 const getJ=async p=>{const r=await fetch(BASE+p+'.json',{cache:'no-store'});if(r.status===401||r.status===403){setMode(false,'Accès refusé par Firebase : les règles webinaire-3 ne sont pas publiées');throw 0}if(!r.ok)throw 0;return r.json()};
 async function lightPoll(){if(lpBusy||document.hidden)return;lpBusy=true;try{
-  const[n,g]=await Promise.all([getJ('/now'),getJ('/game')]);setIn(['now'],n);setIn(['game'],g);live=true;lastUp=Date.now();followNow();
+  const[n,g]=await Promise.all([getJ('/now'),getJ('/game')]);setIn(['now'],n);setIn(['game'],g);keepMine();live=true;lastUp=Date.now();followNow();
   const s=S[cur],id=s.mod?s.mod.id:s.qcm?s.qcm.id:s.vote?'v'+s.id:null;
   if(id){const[a,rs]=await Promise.all([getJ('/answers/'+id),getJ('/resets')]);setIn(['answers',id],a);setIn(['resets'],rs)}
   if(s.profil||s.memory){const[p,md,pk]=await Promise.all([getJ('/people'),getJ('/memdone'),getJ('/pick')]);setIn(['people'],p);setIn(['memdone'],md);setIn(['pick'],pk)}
@@ -2806,7 +2806,9 @@ function tmAct(id,act){const s=S[cur],m=s.mod;if(!m||m.id!==id)return;const st=g
   else{const l=tmLeft(t,m);n=t&&t.end&&l>0?{id,left:l}:{id,end:Date.now()+(l>0?l:m.timer*1000)}}
   st.tm=n;saveGame(st)}
 setInterval(()=>{document.querySelectorAll('.tmr[data-tm]').forEach(e=>{const m=(S[cur].mod||{});if(m.id!==e.dataset.tm)return;const l=tmLeft(tmOf(m),m);const b=e.querySelector('b');const f=fmt(l);if(b.textContent!==f)b.textContent=f;e.classList.toggle('done',l<=0)})},250);
-function saveGame(st){setIn(['game'],st);render();return req('/game','PUT',st)}
+/* l'écran animatrice fait foi pour l'état du jeu : une fois qu'il a écrit, il ignore les copies plus anciennes qui reviennent de la base */
+let myGame=null;const keepMine=()=>{if(ANIM&&myGame)setIn(['game'],myGame)};
+function saveGame(st){if(ANIM)myGame=JSON.parse(JSON.stringify(st));setIn(['game'],st);render();return req('/game','PUT',st)}
 /* entrer dans un paragraphe : on applique ses effets (jauges, objet) une seule fois */
 function enter(st,id,extra){const t=S[IDX[id]];const before={...st.g};addFx(st,extra);if(t.fx)addFx(st,t.fx);if(t.inv)st.inv[t.inv]=true;
   st.path=(st.path||[]).concat(id);st.dice=null;st.last={from:S[cur].id,to:id,before};return t}
@@ -2921,7 +2923,7 @@ function sceneHTML(s){const st=game();
   if(!opened(s)){let h=`<section class="scene${s.defi.zoom?' zoomin':''}"><p class="kick">${esc(s.lieu)}</p><h1>${s.n?`<span class="num">§${s.n}</span> · `:""}${esc(s.defi.t)}</h1>${(ANIM?s.defi.txt:[s.defi.txt[0]]).map(p=>`<p>${esc(p)}</p>`).join('')}`;h+=s.defi.img?`<figure class="pic"><img src="${esc(s.defi.img)}" alt="${esc(s.imgAlt||'')}"></figure>`:PR?'':phHTML(s)+imgHTML(s);if(ANIM&&s.yt!==undefined)h+=videoHTML(s);return h+`</section>`}
   const num0=s.n?`<span class="num">§${s.n}</span> · `:s.nav.startsWith('§')?`<span class="num">${esc(s.nav)}</span> · `:'';
   if(!scOn(s)){let h=`<section class="scene"><p class="kick">${esc(s.lieu)}</p><h1>${num0}${esc(s.t)}</h1>${picsL({picsL:s.picsTop})}`;(ANIM?(s.txt||[]):[s.short||(s.txt||[])[0]]).filter(Boolean).forEach(p=>h+=`<p>${esc(p)}</p>`);h+=PR?'':imgHTML(s)+phHTML(s);if(s.fx||s.inv)h+=fxHTML(s.fx,s.inv);return h+`</section>`}
-  const noPic=needSc(s);
+  const noPic=needSc(s)&&!s.keepPic;
   const num=s.n?`<span class="num">§${s.n}</span> · `:s.nav.startsWith('§')?`<span class="num">${esc(s.nav)}</span> · `:'';
   let h=`<section class="scene${s.fin?' end3':''}"><p class="kick">${esc(s.lieu)}</p><h1>${num}${esc(s.t)}</h1>${picsL({picsL:s.picsTop})}`;
   /* téléphones : une phrase seulement, le détail reste sur l'écran de l'animatrice */
@@ -3151,7 +3153,7 @@ function render0(){clearTimeout(rTimer);rTimer=null;const s=S[cur];checkAward();
 
 function go(i,local=true){i=Math.max(0,Math.min(S.length-1,i));if(i===cur&&local)return;cur=i;armed=null;
   if(location.hash!=='#'+S[i].id)history.replaceState(null,'',location.search+'#'+S[i].id);render();window.scrollTo(0,0);
-  if(local&&ANIM){lastNav=Date.now();adopted=true;seenNow=i;if(get('now')!==i){setIn(['now'],i);req('/now','PUT',i)}}}
+  if(local&&ANIM){if(!myGame)myGame=JSON.parse(JSON.stringify(game()));lastNav=Date.now();adopted=true;seenNow=i;if(get('now')!==i){setIn(['now'],i);req('/now','PUT',i)}}}
 let lastNav=0,adopted=!ANIM;
 let seenNow=null;
 function followNow(){const n=get('now');
@@ -3215,6 +3217,7 @@ if(PREV){cur=fromHash();const gate=document.createElement('div');gate.id='gate';
 else if(ANIM&&new URLSearchParams(location.search).has('carte'))drawCarte();else{cur=ANIM?fromHash():0;render();setMode(false,'Connexion…');connect();}
 setInterval(()=>{if(document.hidden)return;status();if(es&&es.readyState===1&&live)return;if(Date.now()-lastUp<3500)return;lightPoll()},4000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!poll&&(!es||es.readyState===2))connect()});
+window.__w3={S,keepMine,resetStages,applyAt,cur:()=>cur};
 
 }
 </script>
