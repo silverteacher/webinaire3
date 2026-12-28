@@ -2729,7 +2729,8 @@ const S=[
  mod:{type:"wall",id:"jury",q:"Votre réponse au jury, en trois phrases"},go:"enigme"},
 {id:"enigme",nav:"L'énigme",lieu:LE,t:"Retour à l'énigme",after:true,short:"Votez de nouveau : votre avis a-t-il changé depuis le §1 ?",
  txt:["Moins d'écrans ne garantissent rien. Cela aide quand on supprime des interruptions non choisies, quand on protège le sommeil et quand on libère du temps pour la relation.","Cela n'aide pas quand l'écran sert une activité exigeante (simulation, vérification d'une image, évaluation avec retour immédiat), ou quand l'interdiction ne propose aucune alternative."],
- mod:{type:"poll",id:"enigme2",q:ENIGME.q,o:ENIGME.o},cmp:"enigme1",go:"ressources"},
+ mod:{type:"poll",id:"enigme2",q:ENIGME.q,o:ENIGME.o},cmp:"enigme1",go:"epilogue"},
+{id:"epilogue",nav:"Épilogue",lieu:"Épilogue",t:"Le cahier et l'ENT",dur:2,noDisc:true,short:"L'ENT ne remplace pas le cahier : gardons les deux.",txt:["Le soir, l'ENT ne répond plus. Jeanne ouvre son cahier : la leçon est là.","L'ENT relie l'élève, la famille et le lycée. Le cahier reste quand on ne peut pas se connecter : panne, pas de connexion ou d'équipement à la maison, téléphone rangé.","L'un ne remplace pas l'autre : gardons les deux."],go:"ressources"},
 {id:"ressources",nav:"Ressources",lieu:"Pour aller plus loin",t:"Ressources",res:true,end:true}
 ];
 
