@@ -3141,8 +3141,13 @@ function go(i,local=true){i=Math.max(0,Math.min(S.length-1,i));if(i===cur&&local
   if(local&&ANIM){lastNav=Date.now();adopted=true;seenNow=i;if(get('now')!==i){setIn(['now'],i);req('/now','PUT',i)}}}
 let lastNav=0,adopted=!ANIM;
 let seenNow=null;
-function followNow(){const n=get('now');if(ANIM&&adopted){if(n===seenNow)return;seenNow=n}
-  if(ANIM&&!adopted&&live){adopted=true;if(!Number.isInteger(n)){req('/now','PUT',cur);return}}
+function followNow(){const n=get('now');
+  /* animatrice : un seul écran fait foi, le sien. Elle ne suit jamais la base après le premier chargement. */
+  if(ANIM&&adopted)return;
+  if(ANIM&&!adopted&&live){adopted=true;const p=(game().path||[]),last=p.length?S.findIndex(s=>s.id===p[p.length-1]):-1;
+    const h=location.hash?S.findIndex(s=>'#'+s.id===location.hash):-1;
+    const t=h>=0?h:last>=0?last:(Number.isInteger(n)&&n<S.length?n:cur);
+    if(t!==cur)go(t,false);seenNow=t;if(n!==t){setIn(['now'],t);req('/now','PUT',t)}return}
   if(ANIM&&Date.now()-lastNav<2000)return;
   if(Number.isInteger(n)&&n!==cur&&n>=0&&n<S.length)go(n,false)}
 const fromHash=()=>{const i=S.findIndex(s=>'#'+s.id===location.hash);return i<0?0:i};
