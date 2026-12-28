@@ -288,6 +288,12 @@ body:not(.part) #stage .picr .pics2 .pic img{max-height:max(160px,calc((100vh - 
 .mod .apport b{color:var(--navy)}.mod .apport ul{margin:0;padding-left:18px}
 .mod .lks{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .mod .lks a{background:var(--soft);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--ink);text-decoration:none;font-weight:600}
+.tmr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.tmr b{font:700 34px/1 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:.06em;background:var(--navy);color:#fff;border-radius:10px;padding:6px 14px;font-variant-numeric:tabular-nums}
+.tmr button{background:var(--soft);border:0;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer;color:var(--ink)}
+.tmr.done b{background:#c0392b;animation:tmblink 1s steps(2) infinite}
+@keyframes tmblink{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.tmr.done b{animation:none}}
 
 </style>
 </head>
@@ -2658,10 +2664,10 @@ const S=[
  apport:["La cécité attentionnelle (Simons et Chabris, 1999) : dans l'expérience originale, environ la moitié des observateurs ne voient pas le gorille.","L'attention sélectionne, donc elle exclut.","Extraits choisis de la conférence de Frédéric Guilleray."],
  links:[["Conférence de Frédéric Guilleray (Podeduc)","https://podeduc.apps.education.fr/video/171336-conference-de-frederic-guilleray-les-sciences-cognitives-au-service-de-laccessibilite-des-apprentissages/"]],
  mod:{type:"poll",id:"gorille",q:"Avez-vous vu le gorille ?",o:["Oui, je l'ai vu","Non, je ne l'ai pas vu","Je connaissais déjà la vidéo"]},go:"p6b"},
-{id:"p6b",nav:"§6 bis",lieu:L1,t:"L'épreuve des crêpes",
+{id:"p6b",nav:"§6 bis",lieu:L1,t:"L'épreuve des crêpes",dur:5,
  txt:["Deuxième test. Autre idée de la conférence : le cerveau apprend aussi en se trompant, à condition que l'erreur soit repérée et reprise. Voyons-le en classe.","Dans « Être et avoir » (Nicolas Philibert, 2002), le maître fait préparer des crêpes, puis fait expliquer aux enfants ce qu'ils ont fait.","Pendant l'extrait, repérez la place des erreurs : où surviennent-elles, et qu'en fait le maître ?"],
  links:[["« Être et avoir » : la scène des crêpes (à 22 min 12 s)","https://youtu.be/4U32HimPOMI?t=1332"]],
- notes:{id:"n32",q:"Pendant l'extrait, notez où apparaissent les erreurs et ce qu'en fait le maître."},mod:{type:"wall",id:"crepes",q:"La place de l'erreur : qu'avez-vous repéré ?"},go:"p6c"},
+ notes:{id:"n32",q:"Pendant l'extrait, notez où apparaissent les erreurs et ce qu'en fait le maître."},mod:{type:"wall",id:"crepes",timer:120,q:"La place de l'erreur : qu'avez-vous repéré ?"},go:"p6c"},
 {id:"p6c",nav:"§6 ter",lieu:L1,t:"Apprendre à…",dur:1,noDisc:true,picsL:[["guilleray-cerveau-predictif.png","Schéma « Le cerveau prédictif » : le modèle interne produit des réponses, comparées aux entrées reçues du monde extérieur (feedback) ; en cas d'erreur, le modèle s'ajuste grâce aux signaux d'erreur ; sans erreur, l'apprentissage s'arrête","Schéma de Frédéric Guilleray (@sciencesco.com), licence CC BY-NC-ND, reproduit sans modification"]],pics:[["apprendre-a.png","Schéma « Apprendre à… » : connaître (connaissance, compréhension), faire (aptitudes), être (valeurs), vivre ensemble (attitudes)","Source : Conseil de l'Europe, Éducation à la citoyenneté numérique, manuel"]],txt:["Dans la scène des crêpes, on apprend bien plus qu'une recette : connaître, faire, être et vivre ensemble."],links:[["Conseil de l'Europe, Éducation à la citoyenneté numérique : manuel","https://rm.coe.int/prems-047719-fra-2511-handbook-for-schools-web-16x24/168098f322"]],go:"p7"},
 {id:"p7",n:7,nav:"§7",lieu:L1,t:"Capter l'attention",
  txt:["Il est 16 h et la seconde de Jeanne décroche. Mme Lefèvre cherche comment relancer la classe.","Question provocatrice : faut-il absolument du numérique pour capter l'attention des élèves ?"],
@@ -2680,7 +2686,7 @@ const S=[
  defi:{t:"Une une qui circule",zoom:{img:"jeanne-une.jpg",alt:"Jeanne, au CDI, montre une une imprimée du New York Times",txt:"Mardi, au CDI. Jeanne arrive avec une une du New York Times qu'elle a vue sur les réseaux sociaux, partagée à ses amis, puis imprimée pour son exposé.",an:"Présentez la scène, puis faites le gros plan sur la une.",btn:"Gros plan sur la une"},txt:["Gros plan sur la une de Jeanne.","Regardez cette image et réagissez à l'oral."],showMod:true,an:"Laissez réagir et noter les indices, révélez-les si vous voulez (touche R), puis passez au vote.",ph:"Regardez cette image : notez ce que vous remarquez.",btn:"Passer au vote"},
  wallFirst:true,
  txt:["Mardi, au CDI. Jeanne arrive avec une une du New York Times qu'elle a vue sur les réseaux sociaux, partagée à ses amis, puis imprimée pour son exposé.","Comment vérifier ce document avec elle ?"],
- mod:{type:"wall",id:"indices12",q:"Qu'avez-vous remarqué dans cette image ?"},
+ mod:{type:"wall",id:"indices12",timer:120,q:"Qu'avez-vous remarqué dans cette image ?"},
  vote:{q:"Quelle méthode de vérification choisissez-vous ?",o:[{t:"La recherche d'image inversée",go:"p13"},{t:"Chercher qui publie l'image et ce qu'en disent d'autres sources (lecture latérale)",go:"p14"},{t:"Demander à une IA",go:"p15"},{t:"Croiser les sources avec la professeure documentaliste",go:"p14",fx:{a:1}}]}},
 {id:"p13",lyc:"la recherche d'image inversée au CDI",n:13,nav:"§13",lieu:L2,t:"L'image inversée",txt:["Jeanne retrouve des images sources : le montage apparaît."],fx:{e:1},inv:"loupe",go:"p18s"},
 {id:"p14",lyc:"la lecture latérale enseignée au CDI",n:14,nav:"§14",lieu:L2,t:"La lecture latérale",txt:["Jeanne quitte la page et vérifie la source ailleurs, comme le font les vérificateurs professionnels (Wineburg et McGrew, 2019)."],fx:{e:1,a:1},inv:"lecture",go:"p18s"},
@@ -2784,11 +2790,22 @@ function status(){if(!lastUp)return;if($('#mode').textContent.startsWith('Accès
 
 /* ===================== ÉTAT DU JEU ===================== */
 const G0=()=>({g:{a:5,m:5,e:5,b:5},inv:{},pw:{},pts:{ens:0,doc:0,cpe:0,dir:0},path:['p1'],dice:null,last:null,hist:[]});
-const game=()=>{const g=get('game');if(!g||!g.g)return G0();const d=G0();return{g:Object.assign(d.g,g.g),inv:g.inv||{},pw:g.pw||{},pts:Object.assign(d.pts,g.pts||{}),path:Array.isArray(g.path)?g.path:d.path,dice:g.dice||null,last:g.last||null,rev:g.rev||{},hist:Array.isArray(g.hist)?g.hist:[]}};
+const game=()=>{const g=get('game');if(!g||!g.g)return G0();const d=G0();return{g:Object.assign(d.g,g.g),inv:g.inv||{},pw:g.pw||{},pts:Object.assign(d.pts,g.pts||{}),path:Array.isArray(g.path)?g.path:d.path,dice:g.dice||null,last:g.last||null,rev:g.rev||{},hist:Array.isArray(g.hist)?g.hist:[],tm:g.tm||null}};
 const clamp=v=>Math.max(0,Math.min(10,v));
 function addFx(st,fx,mul=1){for(const k in fx||{})st.g[k]=clamp((st.g[k]??5)+mul*fx[k])}
 const snap=st=>JSON.stringify({g:st.g,inv:st.inv,pw:st.pw,pts:st.pts,path:st.path,dice:st.dice,last:st.last,at:S[cur].id});
 function pushHist(st){st.hist=(st.hist||[]).concat(snap(st)).slice(-30)}
+/* minuteur des murs : état partagé dans game.tm = {id, end} (en cours) ou {id, left} (en pause) */
+const tmOf=m=>{const t=game().tm;return t&&t.id===m.id?t:null};
+const tmLeft=(t,m)=>!t?m.timer*1000:t.end?Math.max(0,t.end-Date.now()):t.left;
+const fmt=ms=>{const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+function tmrHTML(m){if(!m.timer)return '';const t=tmOf(m);if(!ANIM&&!t)return '';const l=tmLeft(t,m);
+  return `<div class="tmr${l<=0?' done':''}" data-tm="${m.id}"><b>${fmt(l)}</b>${ANIM?`<button data-tma="go">${t&&t.end&&l>0?'Pause':'▶ Lancer'}</button><button data-tma="add">+30 s</button><button data-tma="rst">↺</button>`:''}</div>`}
+function tmAct(id,act){const s=S[cur],m=s.mod;if(!m||m.id!==id)return;const st=game();const t=tmOf(m);let n;
+  if(act==='rst')n=null;else if(act==='add')n=t&&t.end?{id,end:t.end+30000}:{id,left:tmLeft(t,m)+30000};
+  else{const l=tmLeft(t,m);n=t&&t.end&&l>0?{id,left:l}:{id,end:Date.now()+(l>0?l:m.timer*1000)}}
+  st.tm=n;saveGame(st)}
+setInterval(()=>{document.querySelectorAll('.tmr[data-tm]').forEach(e=>{const m=(S[cur].mod||{});if(m.id!==e.dataset.tm)return;const l=tmLeft(tmOf(m),m);const b=e.querySelector('b');const f=fmt(l);if(b.textContent!==f)b.textContent=f;e.classList.toggle('done',l<=0)})},250);
 function saveGame(st){setIn(['game'],st);render();return req('/game','PUT',st)}
 /* entrer dans un paragraphe : on applique ses effets (jauges, objet) une seule fois */
 function enter(st,id,extra){const t=S[IDX[id]];const before={...st.g};addFx(st,extra);if(t.fx)addFx(st,t.fx);if(t.inv)st.inv[t.inv]=true;
@@ -3042,7 +3059,7 @@ function modHTML(s){const m=s.mod;let h=`<section class="mod" aria-live="polite"
     if(ANIM)h+=barsHTML(m.id,m.o,!s.cmp);
     if(s.cmp&&ANIM){h=h.replace(/<div class="bars">/,'<div class="cmp"><div><h3>Maintenant</h3><div class="bars">');h+=`</div><div><h3>Au §1</h3>${barsHTML(s.cmp,m.o,false)}</div></div>`}}
   if(m.type==='wall'&&m.cloud){h+=`<p class="tag">Nuage de mots</p><h2>${esc(m.q)}</h2><form class="add" id="add"><input id="inp" maxlength="40" placeholder="Un mot…" aria-label="Votre mot" autocomplete="off"><button id="send" disabled>Envoyer ➤</button></form>${cloud(m.id)}`}
-  else if(m.type==='wall'){const rvw=wallRev(m)||!!(s.defi&&s.defi.showMod&&!s.wallFirst),nw=items(m.id).length;h+=`${s.jury?'':`<p class="tag">Mur des réponses</p><h2>${esc(m.q)}</h2>`}<form class="add" id="add"><input id="inp" maxlength="280" placeholder="Votre réponse…" aria-label="Votre réponse" autocomplete="off"><button id="send" disabled>Envoyer ➤</button></form>${rvw?wallHTML(m.id):`<div class="empty"><b style="font-size:1.6em;color:var(--ink)">${nw}</b><br>réponse${nw>1?'s':''} reçue${nw>1?'s':''}. ${ANIM?'Elles restent masquées sur tous les écrans.':'Les réponses seront affichées par l\'animatrice.'}</div>`}${ANIM?`<div class="ctl"><button class="${rvw?'':'main'}" id="bRevW">${rvw?'Masquer les réponses':'Révéler les réponses'}</button><span class="note2">Touche R</span></div>`:''}`}
+  else if(m.type==='wall'){const rvw=wallRev(m)||!!(s.defi&&s.defi.showMod&&!s.wallFirst),nw=items(m.id).length;h+=`${s.jury?'':`<p class="tag">Mur des réponses</p><h2>${esc(m.q)}</h2>`}${tmrHTML(m)}<form class="add" id="add"><input id="inp" maxlength="280" placeholder="Votre réponse…" aria-label="Votre réponse" autocomplete="off"><button id="send" disabled>Envoyer ➤</button></form>${rvw?wallHTML(m.id):`<div class="empty"><b style="font-size:1.6em;color:var(--ink)">${nw}</b><br>réponse${nw>1?'s':''} reçue${nw>1?'s':''}. ${ANIM?'Elles restent masquées sur tous les écrans.':'Les réponses seront affichées par l\'animatrice.'}</div>`}${ANIM?`<div class="ctl"><button class="${rvw?'':'main'}" id="bRevW">${rvw?'Masquer les réponses':'Révéler les réponses'}</button><span class="note2">Touche R</span></div>`:''}`}
   if(s.reveal2&&ANIM&&!r2On(s))h+=`<div class="ctl"><button class="main" id="bR2">${esc(s.reveal2.btn)}</button><span class="note2">Touche →</span></div>`;
   if(s.after&&ANIM&&!ansOn(s))h+=`<div class="ctl"><button class="main" id="bAns">Révéler la réponse</button><span class="note2">Touche →</span></div>`;
   if(s.epreuve)h+=`<p class="tag">Points du labo</p>`+ptsHTML();
@@ -3152,7 +3169,7 @@ function next(){if(PREV&&!document.body.classList.contains('locked')){const s=S[
   if(s.dice){const st=game();if(!(st.dice&&st.dice.s===s.id))return roll()}cont()}
 function prev(){if(PREV){if(stageBack(S[cur]))return;if(cur>0){go(cur-1);resetStages(S[cur])}return}if(ANIM&&stageBack(S[cur]))return;const st=game();const p=st.path;const i=p.lastIndexOf(S[cur].id);if(i>0)return go(IDX[p[i-1]]);go(cur-1)}
 
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tma){if(ANIM&&!PREV)tmAct(b.closest('.tmr').dataset.tm,b.dataset.tma);return}
   if(b.dataset.ans!==undefined){if(S[cur].vote&&b.dataset.pid==='v'+S[cur].id&&!canVote(S[cur]))return;answer(b.dataset.pid,+b.dataset.ans);setIn(['answers',b.dataset.pid,me],{v:+b.dataset.ans,at:Date.now()});render();return}
   if(b.dataset.poll!==undefined){animCount(b.dataset.pid,+b.dataset.poll,+b.dataset.d);return}
   if(b.dataset.choose!==undefined){choose(+b.dataset.choose);return}
