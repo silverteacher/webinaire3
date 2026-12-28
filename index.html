@@ -2615,7 +2615,7 @@ const ENIGME={q:"Moins d'écrans garantissent-ils plus d'attention, de motivatio
 
 const S=[
 {id:"accueil",wait:true,nav:"Accueil",lieu:"Accueil"},
-{id:"brise",nav:"Brise-glace",lieu:"Accueil",t:"Brise-glace",dur:2,txt:["Avant de rencontrer Jeanne, un mot sur vous."],mod:{type:"wall",cloud:true,id:"brise",q:"Comment vous sentez-vous, en un mot ?"},go:"p1"},
+{id:"brise",nav:"Brise-glace",lieu:"Accueil",t:"Brise-glace",dur:2,pics:[["bulle.jpg","Une bulle de savon gelée posée sur la neige",""]],txt:["Avant de rencontrer Jeanne, un mot sur vous."],mod:{type:"wall",cloud:true,id:"brise",q:"Comment vous sentez-vous, en un mot ?"},go:"p1"},
 {id:"p1",n:1,nav:"§1",lieu:L0,t:"Le portail",
  txt:["Lundi, 6 h 30. Le réveil de Jeanne, élève de seconde et interne au lycée Jean-Moulin, sonne : elle a déjà son téléphone en main. Vous la suivrez toute la journée. Vous êtes affecté dans son lycée : choisissez votre profil.","Les quatre jauges de la classe commencent à 5 sur 10. Chaque choix du groupe les fera bouger.","Avant d'entrer, l'énigme du jour : votre réponse sera comparée à celle de la fin."],
  ph:PH("jeanne-reveil.jpg","Jeanne au lit, son téléphone en main, au moment où son réveil sonne"),profil:true,mod:{type:"poll",id:"enigme1",q:ENIGME.q,o:ENIGME.o},go:"p2"},
@@ -2637,7 +2637,8 @@ const S=[
 {id:"p6b",nav:"§6 bis",lieu:L1,t:"L'épreuve des crêpes",
  txt:["Deuxième test. Autre idée de la conférence : le cerveau apprend aussi en se trompant, à condition que l'erreur soit repérée et reprise. Voyons-le en classe.","Dans « Être et avoir » (Nicolas Philibert, 2002), le maître fait préparer des crêpes, puis fait expliquer aux enfants ce qu'ils ont fait.","Pendant l'extrait, repérez la place des erreurs : où surviennent-elles, et qu'en fait le maître ?"],
  links:[["« Être et avoir » : la scène des crêpes (à 22 min 12 s)","https://youtu.be/4U32HimPOMI?t=1332"]],
- notes:{id:"n32",q:"Pendant l'extrait, notez où apparaissent les erreurs et ce qu'en fait le maître."},mod:{type:"wall",id:"crepes",q:"La place de l'erreur : qu'avez-vous repéré ?"},go:"p6c"},
+ notes:{id:"n32",q:"Pendant l'extrait, notez où apparaissent les erreurs et ce qu'en fait le maître."},mod:{type:"wall",id:"crepes",q:"La place de l'erreur : qu'avez-vous repéré ?"},go:"p6g"},
+{id:"p6g",nav:"Cerveau prédictif",lieu:L1,t:"Le cerveau prédictif",dur:2,pics:[["guilleray-cerveau-predictif.png","Schéma « Le cerveau prédictif » : le modèle interne produit des réponses, comparées aux entrées reçues du monde extérieur (feedback) ; en cas d'erreur, le modèle s'ajuste grâce aux signaux d'erreur ; sans erreur, l'apprentissage s'arrête","Schéma de Frédéric Guilleray (@sciencesco.com), licence CC BY-NC-ND, reproduit sans modification"]],txt:["Ce que montre la scène des crêpes, le cerveau le fait en permanence : il prédit, compare avec ce qu'il reçoit, et s'ajuste quand il se trompe.","Sans erreur, pas d'ajustement : l'apprentissage s'arrête."],links:[["Conférence de Frédéric Guilleray (Podeduc)","https://podeduc.apps.education.fr/video/171336-conference-de-frederic-guilleray-les-sciences-cognitives-au-service-de-laccessibilite-des-apprentissages/"]],go:"p6c"},
 {id:"p6c",nav:"§6 ter",lieu:L1,t:"Apprendre à…",dur:3,pics:[["apprendre-a.png","Schéma « Apprendre à… » : connaître (connaissance, compréhension), faire (aptitudes), être (valeurs), vivre ensemble (attitudes)","Source : Conseil de l'Europe, Éducation à la citoyenneté numérique, manuel"]],txt:["Dans la scène des crêpes, on apprend bien plus qu'une recette.","Retrouvez les quatre dimensions : connaître, faire, être, vivre ensemble. Qu'est-ce qui, dans la scène, relève de chacune ? Réponse à l'oral."],links:[["Conseil de l'Europe, Éducation à la citoyenneté numérique : manuel","https://rm.coe.int/prems-047719-fra-2511-handbook-for-schools-web-16x24/168098f322"]],go:"p7"},
 {id:"p7",n:7,nav:"§7",lieu:L1,t:"Capter l'attention",
  txt:["Il est 16 h et la seconde de Jeanne décroche. Mme Lefèvre cherche comment relancer la classe.","Question provocatrice : faut-il absolument du numérique pour capter l'attention des élèves ?"],
@@ -2855,7 +2856,7 @@ const revd=k=>!!(game().rev||{})[k];
 const optOn=s=>!s.opt||revd('opt:'+s.id);
 const ansOn=s=>!s.after||revd('ans:'+s.id);
 function setRev(k,v){const st=game();st.rev=Object.assign({},st.rev||{});if(v)st.rev[k]=true;else delete st.rev[k];saveGame(st)}
-const needSc=s=>!!((s.ph||s.img)&&(s.vote||s.mod||s.q)&&!s.defi);
+const needSc=s=>!!((s.ph||s.img||s.pics)&&(s.vote||s.mod||s.q)&&!s.defi);
 const scOn=s=>!needSc(s)||revd('sc:'+s.id);
 const stageKeys=s=>[needSc(s)?'sc:'+s.id:null,s.defi&&s.defi.zoom?'zoom:'+s.id:null,s.defi?'open:'+s.id:null,s.mod&&s.mod.type==='wall'&&s.vote?'wall:'+s.mod.id:null,s.opt?'opt:'+s.id:null,s.after?'ans:'+s.id:null].filter(Boolean);
 function resetStages(s){if(!ANIM)return;const ks=stageKeys(s);const st=game();if(!ks.some(k=>(st.rev||{})[k]))return;st.rev=Object.assign({},st.rev);ks.forEach(k=>delete st.rev[k]);saveGame(st)}
@@ -3059,7 +3060,7 @@ function render(){clearTimeout(rTimer);rTimer=null;const s=S[cur];checkAward();
   else if(s.memory)h=sceneHTML(s)+memoryHTML(s);
   else if(s.res)h=resHTML();
   else{h=sceneHTML(s);
-    if(!scOn(s))h+=ANIM?`<section class="mod"><p class="tag">La scène</p><h2>Laissez découvrir la scène.</h2><div class="ctl"><button class="main" id="bSc">${s.vote?'Passer au vote':s.mod?(s.mod.type==='wall'?'Passer au mur':'Passer au sondage'):'Passer à la question'}</button><span class="note2">Touche →</span></div></section>`:'';
+    if(!scOn(s))h+=ANIM?`<section class="mod"><p class="tag">La scène</p><h2>Laissez découvrir la scène.</h2><div class="ctl"><button class="main" id="bSc">${s.vote?'Passer au vote':s.mod?(s.mod.type==='wall'?(s.mod.cloud?'Passer au nuage de mots':'Passer au mur'):'Passer au sondage'):'Passer à la question'}</button><span class="note2">Touche →</span></div></section>`:'';
     else if(!zoomed(s))h+=ANIM?`<section class="mod"><p class="tag">La scène</p><h2>${esc(s.defi.zoom.an)}</h2><div class="ctl"><button class="main" id="bZoom">${esc(s.defi.zoom.btn)}</button><span class="note2">Touche →</span></div></section>`:`<section class="mod"><p class="tag">La scène</p><h2>Regardez l'écran partagé.</h2></section>`;
     else if(!opened(s))h+=(s.defi.showMod&&s.mod?modHTML(s):'')+(ANIM?`<section class="mod"><p class="tag">${s.defi.showMod?'Enquête':'Défi en cours'}</p><h2>${esc(s.defi.an)}</h2><div class="ctl"><button class="main" id="bOpen">${esc(s.defi.btn)}</button><span class="note2">Touche →</span></div></section>`:`<section class="mod"><p class="tag">À vous</p><h2>${esc(s.defi.ph)}</h2></section>`);
     else if(s.vote){if(s.mod){h+=wallRev(s.mod)?voteHTML(s)+modHTML(s):modHTML(s)}else h+=voteHTML(s)}else if(s.qcm){h+=qcmHTML(s);if(s.mod)h+=modHTML(s)}else if(s.dice)h+=diceHTML(s);else if(s.opt&&!optOn(s)){if(ANIM)h+=`<section class="mod"><p class="tag">Activité facultative</p><h2>${esc(s.opt.label)} · ≈ ${s.opt.min} min</h2><p>${esc(s.opt.txt)}</p><div class="ctl"><button id="bOpt">Lancer l'activité</button></div>${nextHTML(s)}<p class="msg" id="msg"></p></section>`}else if(s.mod||s.jury)h+=modHTML(s);
