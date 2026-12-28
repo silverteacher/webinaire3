@@ -280,6 +280,10 @@ body:not(.part) #stage .picr .pics2 .pic img{max-height:max(160px,calc((100vh - 
 .tbar{height:10px;background:var(--line,#e3e8ef);border-radius:6px;overflow:hidden;margin:8px 0}
 .tbar i{display:block;height:100%;background:var(--or,#e8792b);animation:tb 30s linear forwards}
 @keyframes tb{from{width:100%}to{width:0}}
+#gate{position:fixed;inset:0;z-index:999;background:#0b2540;display:grid;place-items:center}
+#gate form{background:#fff;border-radius:16px;padding:28px;max-width:420px;width:90%;display:grid;gap:10px}
+#gate input{font:inherit;padding:10px;border:1px solid #ccd;border-radius:10px}
+#gate button{font:inherit;font-weight:700;padding:10px;border:0;border-radius:10px;background:#e8792b;color:#fff}
 
 </style>
 </head>
@@ -2730,7 +2734,8 @@ const S=[
 {id:"ressources",nav:"Ressources",lieu:"Pour aller plus loin",t:"Ressources",res:true,end:true}
 ];
 
-const ANIM=new URLSearchParams(location.search).has('anim');
+const PREV=new URLSearchParams(location.search).has('relecture');
+const ANIM=PREV||new URLSearchParams(location.search).has('anim');
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const IDX={};S.forEach((s,i)=>IDX[s.id]=i);
@@ -2753,7 +2758,7 @@ function setIn(k,v){if(!T||typeof T!=='object')T={};let o=T;for(let i=0;i<k.leng
 const get=(...k)=>k.reduce((o,x)=>o&&typeof o==='object'?o[x]:undefined,T);
 const msg=t=>{const m=$('#msg');if(m)m.textContent=t};
 let poll=null,nowFail=false,es=null,lastUp=0;
-async function req(path,method,body){try{const r=await fetch(BASE+path+'.json',{method,headers:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)});
+async function req(path,method,body){if(PREV)return true;try{const r=await fetch(BASE+path+'.json',{method,headers:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)});
   if(!r.ok)throw new Error(r.status);if(ANIM&&(path==='/now'||path==='/game'))nowFail=false;return true}catch(e){if(ANIM&&(path==='/now'||path==='/game')){nowFail=true;setMode(false,"Non diffusé : vérifiez les règles Firebase")}msg("L'envoi n'a pas abouti. Vérifiez la connexion et réessayez.");return false}}
 function connect(){try{if(es)es.close();es=new EventSource(BASE+'.json')}catch(e){startPoll();return}
   const tm=setTimeout(()=>{if(!live)setMode(false,'Connexion lente…')},10000);
@@ -3131,9 +3136,9 @@ function followNow(){const n=get('now');
   if(Number.isInteger(n)&&n!==cur&&n>=0&&n<S.length)go(n,false)}
 const fromHash=()=>{const i=S.findIndex(s=>'#'+s.id===location.hash);return i<0?0:i};
 /* Suivant : selon le paragraphe, appliquer le vote, lancer le dé ou continuer */
-function next(){const s=S[cur];if(s.wait)return go(IDX.teaser);if(!scOn(s))return setRev('sc:'+s.id,true);if(!zoomed(s))return setRev('zoom:'+s.id,true);if(!opened(s))return openDefi();if(s.vote&&s.mod&&!wallRev(s.mod))return revWall();if(s.qcm&&!qrev(s))return toggleRev();if(s.after&&!ansOn(s))return setRev('ans:'+s.id,true);if(s.reveal2&&!r2On(s))return setRev('r2:'+s.id,true);if(s.vote){const{bi,best}=majority();if(bi>=0&&best>0)return choose(bi);return msg('Aucun vote pour l\'instant : utilisez les boutons « Aller au § ».')}
+function next(){if(PREV&&!document.body.classList.contains('locked')){const s=S[cur];const ks=stageKeys(s).filter(k=>!revd(k));if(s.reveal2&&!r2On(s)&&!ks.includes('r2:'+s.id))ks.push('r2:'+s.id);if(ks.length)return setRev(ks[0],true);if(cur<S.length-1){const n=cur+1;go(n);resetStages(S[n])}return}const s=S[cur];if(s.wait)return go(IDX.teaser);if(!scOn(s))return setRev('sc:'+s.id,true);if(!zoomed(s))return setRev('zoom:'+s.id,true);if(!opened(s))return openDefi();if(s.vote&&s.mod&&!wallRev(s.mod))return revWall();if(s.qcm&&!qrev(s))return toggleRev();if(s.after&&!ansOn(s))return setRev('ans:'+s.id,true);if(s.reveal2&&!r2On(s))return setRev('r2:'+s.id,true);if(s.vote){const{bi,best}=majority();if(bi>=0&&best>0)return choose(bi);return msg('Aucun vote pour l\'instant : utilisez les boutons « Aller au § ».')}
   if(s.dice){const st=game();if(!(st.dice&&st.dice.s===s.id))return roll()}cont()}
-function prev(){if(ANIM&&stageBack(S[cur]))return;const st=game();const p=st.path;const i=p.lastIndexOf(S[cur].id);if(i>0)return go(IDX[p[i-1]]);go(cur-1)}
+function prev(){if(PREV){if(stageBack(S[cur]))return;if(cur>0){go(cur-1);resetStages(S[cur])}return}if(ANIM&&stageBack(S[cur]))return;const st=game();const p=st.path;const i=p.lastIndexOf(S[cur].id);if(i>0)return go(IDX[p[i-1]]);go(cur-1)}
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.ans!==undefined){if(S[cur].vote&&b.dataset.pid==='v'+S[cur].id&&!canVote(S[cur]))return;answer(b.dataset.pid,+b.dataset.ans);setIn(['answers',b.dataset.pid,me],{v:+b.dataset.ans,at:Date.now()});render();return}
@@ -3173,7 +3178,12 @@ $('#hdate').textContent=DATE_WEBINAIRE;
 if(ANIM){$('#keys').hidden=false;$('#keyhelp').onclick=()=>{$('#keyhelp').hidden=true};$('#share').hidden=false;$('#share').onclick=()=>setShare(true);$('#dlqr').hidden=false;$('#rstall').hidden=false;$('#bCarte').hidden=false;if(shareOn)document.body.classList.add('share')}
 else document.body.classList.add('part');
 $('#qrminia').href=partURL();$('#qrx').onclick=()=>{qrOff=true;try{localStorage.setItem('w3-qroff','1')}catch(e){}render()};$('#qrshow').onclick=()=>{qrOff=false;try{localStorage.removeItem('w3-qroff')}catch(e){}render()};drawQR($('#qrminic'),110);
-if(ANIM&&new URLSearchParams(location.search).has('carte'))drawCarte();else{cur=ANIM?fromHash():0;render();setMode(false,'Connexion…');connect();}
+if(PREV){cur=fromHash();const gate=document.createElement('div');gate.id='gate';gate.innerHTML='<form id="gform"><h2>Mode relecture</h2><p>Entrez le code pour parcourir toutes les diapositives, sans vote ni diffusion.</p><input id="gcode" type="password" autocomplete="off" aria-label="Code"><button>Entrer</button><p class="msg" id="gmsg"></p></form>';document.body.appendChild(gate);document.body.classList.add('locked');
+  const okGate=()=>{gate.remove();document.body.classList.remove('locked');render();setMode(false,'Mode relecture : rien n\'est envoyé aux téléphones')};
+  try{if(sessionStorage.getItem('w3-relecture')==='1')okGate()}catch(e){}
+  $('#gform')&&$('#gform').addEventListener('submit',async e=>{e.preventDefault();e.stopPropagation();const v=$('#gcode').value.trim();let h='';try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(x){}
+    if(h==='8aa3ea59df4437f325a1a4f29bf79cff74395ffa136e2bd46376b96291e595bc'){try{sessionStorage.setItem('w3-relecture','1')}catch(x){}okGate()}else $('#gmsg').textContent='Code incorrect.'},true)}
+else if(ANIM&&new URLSearchParams(location.search).has('carte'))drawCarte();else{cur=ANIM?fromHash():0;render();setMode(false,'Connexion…');connect();}
 setInterval(()=>{if(document.hidden)return;status();if(es&&es.readyState===1&&live)return;if(Date.now()-lastUp<3500)return;lightPoll()},4000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!poll&&(!es||es.readyState===2))connect()});
 
