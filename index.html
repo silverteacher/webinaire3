@@ -2622,7 +2622,7 @@ const ADRESSE_PUBLIQUE="";
 const DATE_WEBINAIRE="";
 const BASE="https://le-mur-des-savoirs-default-rtdb.europe-west1.firebasedatabase.app/webinaire-3";
 /* Vidéo du gorille : collez ici l'identifiant YouTube de la version que vous diffusez (ex. vJG698U2Mvo) */
-const YT_GORILLE="";
+const YT_GORILLE="xNSgmm9FX2s";
 const MEMORY_URL="memo3.html";
 const IMG_JFK="jfk-1973.jpg";
 const IMG_JFK_DEFI="jfk-defi.jpg";
@@ -2889,7 +2889,7 @@ let meOpen=false;
 function linksHTML(s){if(!s.links||!s.links.length)return '';return `<div class="lks">${s.links.map(([n,u])=>ANIM?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`:`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}</div>`}
 function videoHTML(s){if(!ANIM)return `<p class="msg">▶ ${esc(s.vt)} : vidéo diffusée sur l'écran partagé.</p>`;
   if(!s.yt)return '';
-  return `<figure class="vid" style="margin:0"><iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(s.yt)}?rel=0&modestbranding=1&playsinline=1" title="${esc(s.vt)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption class="msg">${esc(s.vt)}</figcaption></figure>`}
+  return `<figure class="vid" style="margin:0"><iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(s.yt)}?rel=0&modestbranding=1&playsinline=1" title="${esc(s.vt)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption class="msg">${esc(s.vt)} · <a href="https://www.youtube-nocookie.com/embed/${encodeURIComponent(s.yt)}?rel=0&autoplay=1" target="_blank" rel="noopener">Ouvrir la vidéo dans un nouvel onglet ↗</a></figcaption></figure>`}
 const revd=k=>!!(game().rev||{})[k];
 const optOn=s=>!s.opt||revd('opt:'+s.id);
 const r2On=s=>!!s.reveal2&&revd('r2:'+s.id);
@@ -3075,7 +3075,7 @@ function memoryHTML(s){const md=get('memdone')||{},ppl=livePeople(),pk=get('pick
   <textarea id="xnames" rows="3" style="width:100%;border:2px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink);font:inherit" class="ctl"></textarea>
   <div class="ctl"><button class="main" id="bPick">Tirer deux participants</button></div><div class="pick2" aria-live="polite">${Array.isArray(pk)?pk.map(x=>`<div>${esc(x)}</div>`).join(''):''}</div>
   <p class="msg"><a href="${esc(MEMORY_URL)}" target="_blank" rel="noopener">Ouvrir le memory en grand pour les deux joueurs ↗</a></p>${nextHTML(s)}</section>`}
-function allLinks(){const L=[];S.forEach(s=>(s.links||[]).forEach(l=>{if(!L.some(x=>x[1]===l[1]))L.push(l)}));[["Live Quiz","https://live-quiz.forge.apps.education.fr"],["Grégoire Borst, CLEMI (vidéo)","https://www.youtube.com/watch?v=SOlQsuCYPGc"]].forEach(l=>{if(!L.some(x=>x[1]===l[1]))L.push(l)});return L}
+function allLinks(){const L=[];S.forEach(s=>(s.links||[]).forEach(l=>{if(!L.some(x=>x[1]===l[1]))L.push(l)}));[["Vidéo du défi des passes (Simons et Chabris, 1999)","https://youtu.be/xNSgmm9FX2s"],["Éduscol : Éducation à la culture et à la citoyenneté numériques","https://eduscol.education.gouv.fr/6765/education-la-culture-et-la-citoyennete-numeriques"],["Live Quiz","https://live-quiz.forge.apps.education.fr"],["Grégoire Borst, CLEMI (vidéo)","https://www.youtube.com/watch?v=SOlQsuCYPGc"]].forEach(l=>{if(!L.some(x=>x[1]===l[1]))L.push(l)});return L}
 const absURL=u=>{try{return new URL(u,location.href).href}catch(e){return u}};
 const jAns=()=>{try{return localStorage.getItem('w3-jury')||''}catch(e){return ''}};
 function recapText(){const st=game();const rcs=S.filter(s=>s.rc&&st.path.includes(s.id)).map(s=>s.rc);
@@ -3090,17 +3090,16 @@ function recapText(){const st=game();const rcs=S.filter(s=>s.rc&&st.path.include
   Object.keys(myInv).filter(k=>ITEMS[k]).length?"\nMES ATOUTS\n"+Object.keys(myInv).filter(k=>ITEMS[k]).map(k=>"- "+ITEMS[k]).join("\n"):"",
   Object.keys(notes).length?"\nMES NOTES\n"+S.filter(s=>s.notes&&notes[s.notes.id]).map(s=>(s.notes.id==='n32'?"« Être et avoir », la place de l'erreur : ":"")+notes[s.notes.id].trim()).join("\n"):"","","À FAIRE DANS LES JOURS QUI VIENNENT","Rejouer au memory du labo : "+absURL(MEMORY_URL),"",
   "LES LIENS",...allLinks().map(([n,u])=>"- "+n+" : "+u),"",
-  "RÉFÉRENCES","- Tricot et Chesné (2020), Numérique et apprentissages scolaires, CNESCO","- Simons et Chabris (1999), « Gorillas in our midst », Perception","- Wineburg et McGrew (2019), lecture latérale","- Goodyear et al. (2025), étude SMART Schools","- Margarida Romero (2026), AIdiots. L'intelligence artificielle va-t-elle nous rendre idiots ?, HAL","- Proust (2021), Penser vite ou penser bien ?, Odile Jacob","- « Être et avoir », Nicolas Philibert (2002)"].filter((x,i,arr)=>x!==""||arr[i-1]!=="").join("\n")}
+  "RÉFÉRENCES","- Tricot et Chesné (2020), Numérique et apprentissages scolaires, CNESCO","- Simons et Chabris (1999), vidéo du défi des passes : https://youtu.be/xNSgmm9FX2s","- Wineburg et McGrew (2019), lecture latérale","- Goodyear et al. (2025), étude SMART Schools","- Margarida Romero (2026), AIdiots. L'intelligence artificielle va-t-elle nous rendre idiots ?, HAL","- Proust (2021), Penser vite ou penser bien ?, Odile Jacob","- « Être et avoir », Nicolas Philibert (2002)"].filter((x,i,arr)=>x!==""||arr[i-1]!=="").join("\n")}
 async function copyRecap(){const t=recapText();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
   if(!ok){try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}}
   const m=$('#copied');if(m)m.textContent=ok?'Copié ! Collez-le dans vos notes ou un mail.':'Copie impossible ici : faites une capture d\'écran de cette page.'}
-function resHTML(){const st=game();const rcs=S.filter(s=>s.rc&&st.path.includes(s.id)).map(s=>s.rc);const L=[];S.forEach(s=>(s.links||[]).forEach(l=>{if(!L.some(x=>x[1]===l[1]))L.push(l)}));
-  L.push(["Live Quiz","https://live-quiz.forge.apps.education.fr"],["Grégoire Borst, CLEMI (vidéo)","https://www.youtube.com/watch?v=SOlQsuCYPGc"]);
+function resHTML(){const st=game();const rcs=S.filter(s=>s.rc&&st.path.includes(s.id)).map(s=>s.rc);const L=allLinks();
   const mem=`<div class="rcard" style="border-style:solid"><small>Pour fixer ce que vous avez appris</small>Rejouez au memory du labo dans les jours qui suivent : se tester à distance de la formation renforce la mémoire.<div style="margin-top:10px"><a class="membtn" href="${esc(MEMORY_URL)}" target="_blank" rel="noopener">Jouer au memory</a></div></div>`;
   const cp=`<div class="ctl2"><button class="main" id="bCopy">📋 Copier tous les liens et infos</button><p class="msg" id="copied"></p></div>`;
   return `<section class="scene"><p class="kick">Pour aller plus loin</p><h1>Vos cartes ressources</h1>${cp}${mem}${rcs.length?rcs.map(r=>`<div class="rcard">${esc(r)}</div>`).join(''):'<p class="msg">Aucune carte pour l\'instant.</p>'}
   <div class="path">Votre chemin : ${st.path.map(p=>`<span>${esc(S[IDX[p]]?S[IDX[p]].nav:p)}</span>`).join('')}</div></section>
-  <section class="mod"><p class="tag">Ressources</p><h2>Les liens de la formation</h2><ul class="resl">${[...new Map(L.map(l=>[l[1],l])).values()].map(([n,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join('')}<li>Simons et Chabris (1999), « Gorillas in our midst », <i>Perception</i></li></ul>
+  <section class="mod"><p class="tag">Ressources</p><h2>Les liens de la formation</h2><ul class="resl">${[...new Map(L.map(l=>[l[1],l])).values()].map(([n,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join('')}</ul>
   ${ANIM?`<div class="ctl"><button id="bNew" class="${armed==='new'?'warn':''}">${armed==='new'?'Confirmer : remettre le jeu à zéro':'Nouvelle partie'}</button></div>`:''}</section>`}
 function waitHTML(){return ANIM?`<section class="welc"><p class="kick">Webinaire 3 · Le labo de l'attention</p><h1>Bienvenue !</h1><figure class="pic" style="max-width:560px;margin:10px auto"><img src="${esc(IMG_BUS)}" alt="Jeanne, élève de seconde, sur son téléphone dans le bus"><figcaption class="msg">Voici Jeanne. Vous allez vivre sa journée et, avec vos votes, construire le lycée de demain, le sien. Les scènes de Jeanne sont illustrées par des images générées par IA.</figcaption></figure>
   <ol class="wsteps"><li><b>1</b><span><strong>Scannez le QR code</strong> avec votre téléphone.</span></li><li><b>2</b><span><strong>Choisissez votre profil</strong> : enseignant, professeur documentaliste, CPE ou personnel de direction.</span></li><li><b>3</b><span><strong>Votez à chaque embranchement</strong> : le groupe décide de la suite de l'histoire.</span></li></ol></section>
