@@ -2873,7 +2873,7 @@ const S=[
 {id:"enigme",nav:"L'énigme",lieu:LE,t:"Retour à l'énigme",after:true,short:"Votez de nouveau : votre avis a-t-il changé depuis le §1 ?",
  txt:["Moins d'écrans ne garantissent rien. Cela aide quand on supprime des interruptions non choisies, quand on protège le sommeil et quand on libère du temps pour la relation.","Cela n'aide pas quand l'écran sert une activité exigeante (simulation, vérification d'une image, évaluation avec retour immédiat), ou quand l'interdiction ne propose aucune alternative."],
  mod:{type:"poll",id:"enigme2",q:ENIGME.q,o:ENIGME.o},cmp:"enigme1",go:"epilogue"},
-{id:"epilogue",nav:"Épilogue",lieu:"Épilogue",t:"Le cahier et l'ENT",dur:2,noDisc:true,ph:PH("jeanne-noel.jpg","Pendant les vacances de Noël, Jeanne travaille chez elle dans son cahier ; sur l'ordinateur, l'ENT affiche « Page inaccessible, accès restreint pendant les vacances de Noël »"),short:"L'ENT ne remplace pas le cahier : gardons les deux.",txt:["Quelques semaines plus tard, pendant les vacances de Noël, l'ENT est inaccessible. Jeanne ouvre son cahier : la leçon est là.","L'ENT relie l'élève, la famille et le lycée. Le cahier reste quand on ne peut pas se connecter : panne, pas de connexion ou d'équipement à la maison, téléphone rangé.","L'un ne remplace pas l'autre : gardons les deux."],go:"ressources"},
+{id:"epilogue",ines:true,nav:"Épilogue",lieu:"Épilogue",t:"Le cahier et l'ENT",dur:2,noDisc:true,ph:PH("jeanne-noel.jpg","Pendant les vacances de Noël, Jeanne travaille chez elle dans son cahier ; sur l'ordinateur, l'ENT affiche « Page inaccessible, accès restreint pendant les vacances de Noël »"),short:"L'ENT ne remplace pas le cahier : gardons les deux.",txt:["Quelques semaines plus tard, pendant les vacances de Noël, l'ENT est inaccessible. Jeanne ouvre son cahier : la leçon est là.","L'ENT relie l'élève, la famille et le lycée. Le cahier reste quand on ne peut pas se connecter : panne, pas de connexion ou d'équipement à la maison, téléphone rangé.","L'un ne remplace pas l'autre : gardons les deux."],go:"ressources"},
 {id:"ressources",nav:"Ressources",lieu:"Pour aller plus loin",t:"Ressources",res:true,end:true}
 ];
 
@@ -3036,6 +3036,8 @@ async function bagImage(){const ks=Object.keys(ITEMS),W=900,row=170,H=170+ks.len
 const ico=(k,cls)=>ICOIMG[k]?`<span class="ico ${cls||''}" role="img" aria-label="${esc(ITEMS[k])}" title="${esc(ITEMS[k])}"><img src="${ICOIMG[k]}" alt="" style="width:100%;height:100%;object-fit:contain"></span>`:ICO[k]?`<span class="ico ${cls||''}" role="img" aria-label="${esc(ITEMS[k])}" title="${esc(ITEMS[k])}">${ICO[k]}</span>`:'';
 
 const FXN={a:'Attention',m:'Motivation',e:'Engagement',b:'Bien-être'};
+function inesTxt(){const p=game().path||[],deja=p.includes('p5')||p.includes('p8');
+return 'Jeudi soir, le téléphone de Jeanne vibre'+(deja?'. C\'est Inès : « On s\'appelle ? »':' enfin. C\'est Inès : « Désolée, semaine de fou. On s\'appelle ? »')+' Jeanne sourit. Cette fois, c\'est elle qui choisit le moment.'}
 const illHTML=s=>s.ill?`<figure class="pic ill"><img src="${esc(s.ill[0])}" alt="${esc(s.ill[1])}"><figcaption>Image générée par IA</figcaption></figure>`:'';
 function ficheHTML(s){const g=game().g,fx=s.fx||{};let h='<div class="fiche-in"><p class="tag">Fiche de l\'équipe</p><div class="fg">';
 for(const k of ['a','m','e','b']){const d=fx[k]||0;h+=`<div class="fgr"><span class="fn">${FXN[k]}</span><span class="ft"><span class="ff ff-${k}" style="width:${g[k]*10}%"></span></span><b>${g[k]}<small>/10</small></b><span class="fd ${d>0?'p':d<0?'n':'z'}">${d>0?'+'+d:d<0?'−'+Math.abs(d):'='}</span></div>`}
@@ -3093,7 +3095,7 @@ function sceneHTML(s){const st=game();
     if(s.after)h+=ansOn(s)?`<div class="rcard" style="border-style:solid"><small>La réponse</small>${esc(ENIGME.o[ENIGME.ok])}</div><p>${esc(s.txt[0])}</p>`:'';if(s.opt&&optOn(s))h+=`<p><b>${esc(s.opt.label)} :</b> ${esc(s.opt.txt)}</p>`;return h+`</section>`}
   if(s.after&&!ansOn(s)){h+=`<p>${esc(s.short)}</p>`;return h+`</section>`}
   if(s.after)h+=`<div class="rcard" style="border-style:solid"><small>La réponse</small>${esc(ENIGME.o[ENIGME.ok])}</div>`;
-  if(s.sheet)h+=illHTML(s);if(!(noPic&&(s.vote||s.mod)))(s.txt||[]).forEach(p=>h+=`<p>${esc(p)}</p>`);h+=picsL(s);
+  if(s.sheet)h+=illHTML(s);if(s.ines)h+=`<p>${esc(inesTxt())}</p>`;if(!(noPic&&(s.vote||s.mod)))(s.txt||[]).forEach(p=>h+=`<p>${esc(p)}</p>`);h+=picsL(s);
   if(s.opt&&optOn(s))h+=`<p><b>${esc(s.opt.label)} :</b> ${esc(s.opt.txt)}</p>`;
   h+=(s.defi&&s.defi.zoom&&s.vote&&(s.wallFirst||wallRev(s.mod)))?zoomPic(s):noPic?picLink(s):PR?"":imgHTML(s)+phHTML(s);h+=r2HTML(s);
   h+=(s.sheet?'':qHTML(s)+lycHTML(s));
