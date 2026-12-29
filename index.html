@@ -3002,6 +3002,7 @@ var qrcode = function() {
 </script>
 <script>
 {
+const APPV="1798562327";
 /* ===================== RÉGLAGES ===================== */
 const LIEN_COURT="";
 /* Laisser vide : le QR code reprend automatiquement l'adresse où la page est publiée (GitHub, Forge…) */
@@ -3280,7 +3281,8 @@ let myInv={},myAw={};try{myInv=JSON.parse(localStorage.getItem('w3-myinv')||'{}'
 let flash=null;
 const optItem=o=>o.pw==='cpe'?'charte':(S[IDX[o.go]]||{}).inv||null;
 function checkAward(){if(ANIM)return;const ra=+get('resets','all')||0;let seen=0;try{seen=+localStorage.getItem('w3-reset')||0}catch(e){}
-  if(ra>seen){try{localStorage.setItem('w3-reset',String(ra));if(seen){['w3-prof','w3-myinv','w3-myaw','w3-notes','w3-cnt'].forEach(k=>localStorage.removeItem(k))}}catch(e){}if(seen){myProf='';myInv={};myAw={};notes={}}}
+  if(ra>seen){let old=!!seen;if(!old){const pm=get('people',me);let has=false;try{has=['w3-prof','w3-myinv','w3-myaw','w3-notes','w3-jury','w3-mine'].some(k=>localStorage.getItem(k))}catch(e){}old=has&&!(pm&&(+pm.at||0)>ra)}
+    try{localStorage.setItem('w3-reset',String(ra));if(old){['w3-prof','w3-name','w3-myinv','w3-myaw','w3-notes','w3-cnt','w3-jury','w3-mine'].forEach(k=>localStorage.removeItem(k))}}catch(e){}if(old){myProf='';myName='';myInv={};myAw={};notes={};meOpen=false}}
   {const s=S[cur],q=s.qcm,g=game();if(q&&g.rev&&g.rev[q.id]&&isOk(q,liveAns(q.id)[me])&&!myAw['q:'+q.id]){myAw['q:'+q.id]=q.item;myInv[q.item]=true;try{localStorage.setItem('w3-myinv',JSON.stringify(myInv));localStorage.setItem('w3-myaw',JSON.stringify(myAw))}catch(e){}}}
   const st=game(),l=st.last;if(!l||!l.from)return;const vs=S[IDX[l.from]];if(!vs||!vs.vote)return;
   const key=l.from+'>'+l.to+'@'+(st.path||[]).length;if(myAw[key]!==undefined){flash=myAw[key]&&S[cur].id===l.to?myAw[key]:null;return}
@@ -3818,6 +3820,11 @@ addEventListener('keydown',e=>{const z=document.querySelector('#zlb');if(!z)retu
 document.addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if(b){e.preventDefault();openZoom(b.dataset.zoom,b.dataset.alt);return}
  const sv=e.target.closest('#stage svg.zdoc');if(sv){e.preventDefault();const x=new XMLSerializer().serializeToString(sv);openZoom('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x),sv.getAttribute('aria-label')||'');return}
  const i=e.target.closest('#stage img.zdoc');if(i){e.preventDefault();openZoom(i.currentSrc||i.src,i.alt)}});
+
+/* nouvelle version en ligne : rechargement automatique, une seule fois, sans couper une saisie */
+(function(){const chk=()=>{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===APPV)return;const k='w3-reload-'+j.v;try{if(sessionStorage.getItem(k))return;}catch(e){}
+  const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.value)return;if(document.querySelector('#zlb'))return;try{sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(()=>{})};
+ if(location.protocol.startsWith('http')){setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})}})();
 
 }
 </script>
