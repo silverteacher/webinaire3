@@ -441,6 +441,8 @@ body:not(.part) #stage .ill.below img{max-height:none!important;height:0!importa
 #stage .ill.below{padding:0!important;border:0!important;background:none!important}
 #stage:has(.ill.below)>.mod li{font-size:clamp(14px,1.2vw,18px);line-height:1.35;margin:2px 0}
 #stage:has(.ill.below)>.mod{padding-top:14px;padding-bottom:14px}
+#stage .ill.below{margin-top:8px}#stage .ill.below figcaption{margin-top:2px}
+#stage:has(.ill.below)>.scene{max-height:calc(100vh - 220px)}@media (max-height:920px){#stage:has(.ill.below)>.scene{max-height:calc(100vh - 196px)}}
 
 </style>
 </head>
@@ -2816,7 +2818,7 @@ const S=[
  links:[["« Être et avoir » : la scène des crêpes (à 22 min 12 s)","https://youtu.be/4U32HimPOMI?t=1332"],["Bonus : l'échec, un bonus (vidéo, première partie)","https://youtube.com/shorts/OmAuHA67V4g"]],
  notes:{id:"n32",q:"Pendant l'extrait, notez où apparaissent les erreurs et ce qu'en fait le maître."},mod:{type:"wall",id:"crepes",timer:120,q:"La place de l'erreur : qu'avez-vous repéré ?"},go:"p6c"},
 {id:"p6c",nav:"§6 ter",lieu:L1,t:"Apprendre à…",dur:1,noDisc:true,picsL:[["guilleray-cerveau-predictif.png","Schéma « Le cerveau prédictif » : le modèle interne produit des réponses, comparées aux entrées reçues du monde extérieur (feedback) ; en cas d'erreur, le modèle s'ajuste grâce aux signaux d'erreur ; sans erreur, l'apprentissage s'arrête","Schéma de Frédéric Guilleray (@sciencesco.com), licence CC BY-NC-ND, reproduit sans modification"]],pics:[["apprendre-a.png","Schéma « Apprendre à… » : connaître (connaissance, compréhension), faire (aptitudes), être (valeurs), vivre ensemble (attitudes)","Source : Conseil de l'Europe, Éducation à la citoyenneté numérique, manuel"]],txt:["Dans la scène des crêpes, on apprend bien plus qu'une recette : connaître, faire, être et vivre ensemble."],sideNote:"Et le numérique ? C'est l'un de ses vrais atouts : il peut signaler l'erreur tout de suite, à chaque élève, et lui permettre de recommencer (Tricot et Chesné, CNESCO, 2020).",links:[["Conseil de l'Europe, Éducation à la citoyenneté numérique : manuel","https://rm.coe.int/prems-047719-fra-2511-handbook-for-schools-web-16x24/168098f322"]],go:"p7"},
-{id:"p7",n:7,nav:"§7",lieu:L1,t:"Capter l'attention",
+{id:"p7",illBelow:true,ill:["classe-lefevre.jpg","16 h en salle 112 : Mme Lefèvre devant une classe de seconde qui décroche, têtes posées sur les tables"],n:7,nav:"§7",lieu:L1,t:"Capter l'attention",
  txt:["16 h, toujours en salle 112. Après six heures de cours, la seconde de Jeanne décroche : les têtes tombent, Jeanne regarde par la fenêtre. Il reste une heure à Mme Lefèvre pour relancer la classe.","Question provocatrice : faut-il absolument du numérique pour capter l'attention des élèves ?"],
  links:[["Live Quiz (Forge des communs numériques)","https://live-quiz.forge.apps.education.fr"]],
  vote:{q:"Quelle activité choisissez-vous ?",o:[{t:"Un Kahoot sur tablettes, avec classement",go:"p8"},{t:"Live Quiz en mode cartes papier, scannées par l'enseignante",go:"p9"},{t:"Ardoises et questions orales, sans outil",go:"p10"},{t:"Une séance sans quiz, construite sur l'oral",go:"p10",fx:{e:1}}]}},
