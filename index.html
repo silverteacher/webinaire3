@@ -579,11 +579,21 @@ body.part .qcmb .choice button{font-size:19px;padding:14px 12px;text-align:left}
 #stage[data-sid^=qz]>.mod.qcmb>.msg{margin:4px 0}
 #stage[data-sid^=p6b] .wall .empty,#stage[data-sid=p6b] .wallbox{padding:10px}
 #zlb{position:fixed;inset:0;z-index:9999;background:#0a1423;display:flex;flex-direction:column}
-#zlb .zlbbar{display:flex;gap:10px;justify-content:flex-end;padding:10px;padding-top:max(10px,env(safe-area-inset-top))}
+#zlb .zlbbar{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:10px;padding-top:max(10px,env(safe-area-inset-top))}
+#zlb .zright{display:flex;gap:10px;margin-left:auto}
+#zlb .ztools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#zlb .ztools button{font-size:15px!important;padding:9px 11px!important;min-width:0!important}
+#zlb .ztools button:not(.zcol)[aria-pressed=true]{background:#ffd9b8!important;box-shadow:0 0 0 3px #e8792b inset}
+#zlb .ztools .zcol{width:34px;height:34px;padding:0!important;border-radius:50%!important;border:3px solid #fff!important}
+#zlb .ztools .zcol[aria-pressed=true]{box-shadow:0 0 0 3px #e8792b}
+#zlb .zsep{width:1px;height:28px;background:#41546e;margin:0 4px}
 #zlb .zlbbar button{font:inherit;font-size:18px;font-weight:800;border:0;border-radius:12px;padding:12px 16px;min-width:52px;background:#fff;color:#0f2340}
 #zlb .zclose{background:#e8792b!important;color:#fff!important}
-#zlb .zlbview{flex:1;overflow:hidden;touch-action:none;display:grid;place-items:center}
-#zlb .zlbview img{max-width:100%;max-height:100%;transform-origin:center;user-select:none;-webkit-user-drag:none}
+#zlb .zlbview{flex:1;min-height:0;overflow:hidden;touch-action:none;display:flex;align-items:center;justify-content:center;position:relative}
+#zlb .zst{position:relative;flex:0 0 auto;transform-origin:center}
+#zlb .zst img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+#zlb .zst svg.zan{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#zlb.drawing .zlbview{cursor:crosshair}
 #zlb .zlbhint{color:#dbe4f0;text-align:center;font-size:14px;margin:6px 10px 14px}
 body.part #stage figure img{cursor:zoom-in}
 .zbtn{font:inherit;font-weight:800;font-size:17px;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:12px;padding:10px 14px}
@@ -3657,7 +3667,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   const id=b.id;
   if(id==='bRevote'){startRevote(b.dataset.p);setIn(['resets','v'+S[cur].id],Date.now());render()}else if(id==='bRefuse'){refuseParole();setIn(['resets','pw'+S[cur].id],Date.now());render()}else if(id==='bR2')setRev('r2:'+S[cur].id,true);else if(id==='bOpen')openDefi();else if(id==='bClue')setRev('cl:'+S[cur].id,true);else if(id==='bSc')setRev('sc:'+S[cur].id,true);else if(id==='bZoom')setRev(zkey(S[cur]),true);else if(id==='bBr'||id==='bHello')next();else if(id==='bOpt')setRev('opt:'+S[cur].id,true);else if(id==='bAns')setRev('ans:'+S[cur].id,true);else if(id==='bDoOpt')cont(true);else if(id==='bMe'){meOpen=!meOpen;render()}else if(id==='bAll')toggleAll();else if(id==='bCarte')window.open(location.pathname+'?anim&carte','_blank','noopener');else if(id==='bRevW')revWall();else if(id==='bCopy')copyRecap();else if(id==='bBag')bagImage();else if(id==='bRev')toggleRev();else if(id==='bMaj')next();else if(id==='bPow')usePower();else if(id==='bRoll')roll();else if(id==='bCont')cont();else if(id==='bUndo')undo();
   else if(id==='bNew'){if(armed==='new'){armed=null;newGame()}else{armed='new';render()}}
-  else if(id==='rstall'){if(armed==='rstall'){armed=null;b.textContent='Réinitialiser';b.classList.remove('warn');newGame()}else{armed='rstall';b.textContent='Confirmer : tout remettre à zéro';b.classList.add('warn');setTimeout(()=>{if(armed==='rstall'){armed=null;b.textContent='Réinitialiser';b.classList.remove('warn')}},5000)}}
+  else if(id==='rstall'){if(armed==='rstall'){armed=null;b.textContent='Réinitialiser';b.classList.remove('warn');ANNOT={};newGame()}else{armed='rstall';b.textContent='Confirmer : tout remettre à zéro';b.classList.add('warn');setTimeout(()=>{if(armed==='rstall'){armed=null;b.textContent='Réinitialiser';b.classList.remove('warn')}},5000)}}
   else if(id==='bPick'){const ppl=livePeople();let n=Object.values(ppl).map(p=>p&&p.n&&String(p.n).trim()).filter(Boolean);n=n.concat(($('#xnames').value||'').split('\n').map(x=>x.trim()).filter(Boolean));n=[...new Set(n)];
     if(n.length<2){msg('Il faut au moins deux prénoms.');return}for(let i=n.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n[i],n[j]]=[n[j],n[i]]}const pk=n.slice(0,2);setIn(['pick'],pk);req('/pick','PUT',pk);render()}
   else if(id==='dlqr'){const c=document.createElement('canvas');drawQR(c,800);const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='qr-webinaire-3.png';document.body.appendChild(a);a.click();a.remove()}
@@ -3746,22 +3756,43 @@ const isDoc=i=>ZDOCS.includes((i.getAttribute('src')||'').split('/').pop());
 setInterval(()=>{const e=document.getElementById('brTime');if(!e||!window.__brT)return;const r=Math.max(0,60-Math.floor((Date.now()-window.__brT)/1000));e.textContent=r?(r===60?'1:00':`0:${String(r).padStart(2,'0')}`):'Fini';e.classList.toggle('done',!r)},250);
 function markDocs(){document.querySelectorAll('#stage img').forEach(i=>{if(isDoc(i)){i.classList.add('zdoc');const f=i.closest('figure');if(f)f.classList.add('zfig')}});document.querySelectorAll('#stage .schemab svg').forEach(s=>s.classList.add('zdoc'))}
 /* loupe sur téléphone : appui pour agrandir, pincement, déplacement, Fermer */
+let ANNOT={};
 function openZoom(src,alt){if(document.querySelector('#zlb'))return;const d=document.createElement('div');d.id='zlb';d.setAttribute('role','dialog');d.setAttribute('aria-label','Image agrandie');
- d.innerHTML=`<div class="zlbbar"><button type="button" class="zmin" aria-label="Réduire">−</button><button type="button" class="zplus" aria-label="Agrandir">+</button><button type="button" class="zclose">Fermer ✕</button></div><div class="zlbview"><img alt=""></div><p class="zlbhint">${ANIM?'Molette, pincement ou + et − pour zoomer ; faites glisser pour vous déplacer ; Échap ou un clic à côté pour fermer.':'Pincez ou touchez deux fois pour zoomer, faites glisser pour vous déplacer.'}</p>`;
- const im=d.querySelector('img');im.alt=alt||'';im.src=src;document.body.appendChild(d);document.body.classList.add('zlbon');
- let sc=1,tx=0,ty=0;const pts=new Map();let st=null,lastTap=0,moved=false;
- const ap=()=>{sc=Math.min(5,Math.max(1,sc));if(sc===1){tx=0;ty=0}im.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`};
- const v=d.querySelector('.zlbview');
- v.addEventListener('pointerdown',e=>{moved=false;v.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const p=[...pts.values()];
-  if(p.length===2)st={d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y),sc};else if(p.length===1){st={x:e.clientX,y:e.clientY,tx,ty};const now=Date.now();if(now-lastTap<300){sc=sc>1?1:2.5;ap()}lastTap=now}});
- v.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const p=[...pts.values()];
+ const T=ANIM?[['move','✋ Déplacer'],['pen','✏️ Stylo'],['hl','🖍 Surligneur'],['circ','◯ Cercle'],['arr','➜ Flèche']]:[];
+ const C=[['#e53935','rouge'],['#ffd400','jaune'],['#1e88e5','bleu']];
+ d.innerHTML=`<div class="zlbbar">${ANIM?`<div class="ztools">${T.map(([k,l])=>`<button type="button" data-tool="${k}" aria-pressed="${k==='move'}">${l}</button>`).join('')}<span class="zsep"></span>${C.map(([c,n])=>`<button type="button" class="zcol" data-col="${c}" aria-label="Couleur ${n}" aria-pressed="${c===C[0][0]}" style="background:${c}"></button>`).join('')}<span class="zsep"></span><button type="button" class="zundo" title="Annuler (Ctrl+Z)">↶ Annuler</button><button type="button" class="zclear">Tout effacer</button></div>`:''}<div class="zright"><button type="button" class="zmin" aria-label="Réduire">−</button><button type="button" class="zplus" aria-label="Agrandir">+</button><button type="button" class="zclose">Fermer ✕</button></div></div><div class="zlbview"><div class="zst"><img alt=""><svg class="zan" xmlns="http://www.w3.org/2000/svg"></svg></div></div><p class="zlbhint">${ANIM?'Déplacer : molette ou + et − pour zoomer, glisser pour se déplacer. Outils : dessinez sur l\'image. Échap pour fermer.':'Pincez ou touchez deux fois pour zoomer, faites glisser pour vous déplacer.'}</p>`;
+ const im=d.querySelector('img'),zs=d.querySelector('.zst'),sv=d.querySelector('svg.zan'),v=d.querySelector('.zlbview');im.alt=alt||'';document.body.appendChild(d);document.body.classList.add('zlbon');
+ let iw=0,ih=0,sc=1,tx=0,ty=0,tool='move',col=C[0][0];const L=ANNOT[src]||(ANNOT[src]=[]);
+ const fit=()=>{if(!iw)return;const W=v.clientWidth-16,H=v.clientHeight-16,k=Math.min(W/iw,H/ih);zs.style.width=Math.round(iw*k)+'px';zs.style.height=Math.round(ih*k)+'px'};
+ const ap=()=>{sc=Math.min(6,Math.max(1,sc));if(sc===1){tx=0;ty=0}zs.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`};
+ const SW=()=>Math.max(iw,ih);
+ const shp=s=>{const w=s.t==='hl'?SW()/38:SW()/220;if(s.t==='pen'||s.t==='hl')return `<polyline points="${s.p.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}" fill="none" stroke="${s.c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${s.t==='hl'?' stroke-opacity=".38"':''}/>`;
+  const [x0,y0]=s.p[0],[x1,y1]=s.p[s.p.length-1];
+  if(s.t==='circ')return `<ellipse cx="${(x0+x1)/2}" cy="${(y0+y1)/2}" rx="${Math.abs(x1-x0)/2}" ry="${Math.abs(y1-y0)/2}" fill="none" stroke="${s.c}" stroke-width="${w*1.2}"/>`;
+  const a=Math.atan2(y1-y0,x1-x0),h=SW()/40,b1=[x1-h*Math.cos(a-.45),y1-h*Math.sin(a-.45)],b2=[x1-h*Math.cos(a+.45),y1-h*Math.sin(a+.45)];
+  return `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="${s.c}" stroke-width="${w*1.2}" stroke-linecap="round"/><polygon points="${x1},${y1} ${b1.join(',')} ${b2.join(',')}" fill="${s.c}"/>`};
+ const draw=()=>{sv.innerHTML=L.map(shp).join('')};
+ im.onload=()=>{iw=im.naturalWidth||1200;ih=im.naturalHeight||800;sv.setAttribute('viewBox',`0 0 ${iw} ${ih}`);fit();draw()};im.src=src;
+ const ro=new ResizeObserver(fit);ro.observe(v);
+ const toImg=e=>{const r=zs.getBoundingClientRect();return [(e.clientX-r.left)/r.width*iw,(e.clientY-r.top)/r.height*ih]};
+ const setTool=k=>{tool=k;d.querySelectorAll('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===k));d.classList.toggle('drawing',k!=='move')};
+ d.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
+ d.querySelectorAll('.zcol').forEach(b=>b.onclick=()=>{col=b.dataset.col;d.querySelectorAll('.zcol').forEach(x=>x.setAttribute('aria-pressed',x===b));if(tool==='move')setTool('pen')});
+ const undo=()=>{L.pop();draw()};if(ANIM){d.querySelector('.zundo').onclick=undo;d.querySelector('.zclear').onclick=()=>{L.length=0;draw()}}d.zundo=undo;
+ const pts=new Map();let st=null,lastTap=0,moved=false,cur=null;
+ v.addEventListener('pointerdown',e=>{moved=false;v.setPointerCapture(e.pointerId);
+  if(tool!=='move'&&e.target.closest('.zst')){cur={t:tool,c:col,p:[toImg(e)]};L.push(cur);draw();return}
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const p=[...pts.values()];
+  if(p.length===2)st={d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y),sc};else if(p.length===1){st={x:e.clientX,y:e.clientY,tx,ty};const now=Date.now();if(now-lastTap<300&&tool==='move'){sc=sc>1?1:2.5;ap()}lastTap=now}});
+ v.addEventListener('pointermove',e=>{if(cur){const q=toImg(e);if(cur.t==='pen'||cur.t==='hl')cur.p.push(q);else cur.p[1]=q;draw();return}
+  if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const p=[...pts.values()];
   if(p.length===2&&st&&st.d){sc=st.sc*Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)/st.d;ap()}else if(p.length===1&&st&&st.x!==undefined&&sc>1){moved=true;tx=st.tx+e.clientX-st.x;ty=st.ty+e.clientY-st.y;ap()}});
- const up=e=>{pts.delete(e.pointerId);const p=[...pts.values()];st=p.length===1?{x:p[0].x,y:p[0].y,tx,ty}:null};v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
+ const up=e=>{if(cur){if(cur.p.length<2&&cur.t!=='pen'&&cur.t!=='hl')L.pop();else if(cur.p.length<2)cur.p.push([cur.p[0][0]+.5,cur.p[0][1]+.5]);cur=null;draw();moved=true;return}pts.delete(e.pointerId);const p=[...pts.values()];st=p.length===1?{x:p[0].x,y:p[0].y,tx,ty}:null};v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
  d.querySelector('.zplus').onclick=()=>{sc+=.75;ap()};d.querySelector('.zmin').onclick=()=>{sc-=.75;ap()};
  v.addEventListener('wheel',e=>{e.preventDefault();sc*=Math.exp(-e.deltaY*(e.ctrlKey?0.01:0.0015));ap()},{passive:false});
- const close=()=>{d.remove();document.body.classList.remove('zlbon')};d.zclose=close;d.querySelector('.zclose').onclick=close;
- v.addEventListener('click',e=>{if(e.target===v&&!moved&&sc===1)close()})}
-addEventListener('keydown',e=>{const z=document.querySelector('#zlb');if(!z)return;if(e.key==='Escape'&&z.zclose)z.zclose();else if(e.key==='+'||e.key==='=')z.querySelector('.zplus').click();else if(e.key==='-')z.querySelector('.zmin').click();e.stopImmediatePropagation();e.preventDefault()},true);
+ const close=()=>{ro.disconnect();d.remove();document.body.classList.remove('zlbon')};d.zclose=close;d.querySelector('.zclose').onclick=close;
+ v.addEventListener('click',e=>{if(e.target===v&&!moved&&sc===1&&tool==='move')close()})}
+addEventListener('keydown',e=>{const z=document.querySelector('#zlb');if(!z)return;if(e.key==='Escape'&&z.zclose)z.zclose();else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&z.zundo)z.zundo();else if(e.key==='+'||e.key==='=')z.querySelector('.zplus').click();else if(e.key==='-')z.querySelector('.zmin').click();e.stopImmediatePropagation();e.preventDefault()},true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if(b){e.preventDefault();openZoom(b.dataset.zoom,b.dataset.alt);return}
  const sv=e.target.closest('#stage svg.zdoc');if(sv){e.preventDefault();const x=new XMLSerializer().serializeToString(sv);openZoom('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x),sv.getAttribute('aria-label')||'');return}
  const i=e.target.closest('#stage img.zdoc');if(i){e.preventDefault();openZoom(i.currentSrc||i.src,i.alt)}});
