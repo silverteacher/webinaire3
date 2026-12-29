@@ -469,6 +469,12 @@ body:not(.part) #stage .ill.below img{max-height:none!important;height:0!importa
 .pil span{font-size:clamp(15px,1.25vw,20px)}
 .pil.on{background:var(--navy);color:#fff}.pil.on b{color:#fff}
 .asksub{font-size:clamp(16px,1.3vw,20px);color:var(--muted,#5a6475);margin:6px 0 0}
+#stage[data-sid=enigme]>.mod h2{font-size:clamp(19px,1.6vw,26px)!important;line-height:1.2;margin:2px 0 6px}
+#stage[data-sid=enigme]>.mod .bars{gap:4px}
+#stage[data-sid=enigme]>.mod .bars .lab{line-height:1.15;font-size:clamp(14px,1.15vw,18px)}
+#stage[data-sid=enigme]>.mod .track{height:9px}
+#stage[data-sid=enigme] .ill.below img{max-height:none!important;height:0!important;flex:1 1 0;width:100%;object-fit:cover}
+#stage[data-sid=enigme]{align-items:stretch}#stage[data-sid=enigme]>.mod{display:flex;flex-direction:column;justify-content:space-between}
 
 </style>
 </head>
@@ -2822,7 +2828,7 @@ const S=[
 {id:"teaser",nav:"Bande-annonce",lieu:"Accueil",t:"Bande-annonce",dur:1,video:"Teaser webinaire 3.mp4",links:[["Ouvrir la bande-annonce dans un nouvel onglet","Teaser%20webinaire%203.mp4"]],short:"Regardez l'écran partagé : la bande-annonce de l'aventure.",txt:["Avant de commencer, la bande-annonce de l'aventure (50 secondes)."],go:"brise"},
 {id:"brise",noSc:true,nav:"Brise-glace",lieu:"Accueil",t:"Brise-glace",dur:2,keepPic:true,pics:[["bulle.jpg","Une bulle de savon gelée posée sur la neige",""]],txt:["Avant de rencontrer Jeanne, un mot sur vous."],mod:{type:"wall",cloud:true,id:"brise",q:"Comment vous sentez-vous, en un mot ?"},go:"p1"},
 {id:"p1",n:1,nav:"§1",lieu:L0,t:"Le réveil",
- txt:["Lundi, 6 h 30. Le réveil sonne, mais Jeanne a déjà son téléphone en main : hier soir, elle a écrit à Inès, sa meilleure amie partie dans un autre lycée, et attend sa réponse. Jeanne est en seconde au lycée Jean-Moulin, où elle est interne du lundi au vendredi. Vous allez la suivre toute la semaine, car vous êtes affecté dans son lycée : choisissez votre profil.","Les quatre jauges de la classe commencent à 5 sur 10. Chaque choix du groupe les fera bouger.","Avant d'entrer, l'énigme du jour : votre réponse sera comparée à celle de la fin."],
+ txt:["Lundi, 6 h 30. Le réveil sonne, mais Jeanne a déjà son téléphone en main : hier soir, elle a écrit à Inès, sa meilleure amie partie dans un autre lycée, et attend sa réponse. Jeanne est en seconde au lycée Jean-Moulin, où elle est interne du lundi au vendredi. Vous allez la suivre toute la semaine, car vous êtes affecté dans son lycée : choisissez votre profil.","Les quatre jauges de la classe commencent à 5 sur 10. Chaque choix du groupe les fera bouger.","Avant d'entrer, la grande question du jour : votre réponse sera comparée à celle de la fin."],
  ph:PH("jeanne-reveil.jpg","Jeanne au lit, son téléphone en main, au moment où son réveil sonne"),profil:true,mod:{type:"poll",id:"enigme1",q:ENIGME.q,o:ENIGME.o},go:"p2"},
 {id:"p2",n:2,nav:"§2",lieu:L0,t:"La boîte à téléphones",
  txt:["7 h 55, dans le hall, juste après la grille. Depuis la rentrée, le téléphone est interdit au lycée : chaque élève dépose le sien dans une pochette numérotée. Jeanne serre son téléphone contre elle. « Inès doit me répondre ce matin, je ne peux pas le laisser ! » Derrière elle, la file s'allonge et le surveillant se tourne vers vous."],ph:PH("jeanne-hall.jpg","Dans le hall du lycée, Jeanne garde son téléphone et fait la moue devant un surveillant qui tend la main au-dessus des pochettes numérotées"),
@@ -2909,7 +2915,7 @@ const S=[
  txt:["Chaque profil répond à sa question de jury en trois phrases : l'objectif, le mécanisme, une référence.","Tout le monde écrit sa réponse ; deux volontaires la lisent ensuite à l'oral."],dur:5,
  jury:{ens:"§34 · Faut-il du numérique pour capter l'attention de vos élèves ?",doc:"§35 · Vous trouvez Jeanne endormie au CDI. Que faites-vous ?",cpe:"§36 · Un parent conteste le ramassage des téléphones à l'internat. Que lui répondez-vous ?",dir:"§37 · Comment appliquez-vous le portable en pause sans renoncer au numérique pédagogique ?"},
  mod:{type:"wall",id:"jury",q:"Votre réponse au jury, en trois phrases"},go:"enigme"},
-{id:"enigme",nav:"L'énigme",lieu:LE,t:"Retour à l'énigme",after:true,short:"Votez de nouveau : votre avis a-t-il changé depuis le §1 ?",
+{id:"enigme",nav:"La question",lieu:LE,t:"Retour à la grande question",noPg:true,illBelow:true,ill:["jury.jpg","Un jury de concours écoute une candidate"],after:true,short:"Votez de nouveau : votre avis a-t-il changé depuis le §1 ?",
  txt:["Moins d'écrans ne garantissent rien. Cela aide quand on supprime des interruptions non choisies, quand on protège le sommeil et quand on libère du temps pour la relation.","Cela n'aide pas quand l'écran sert une activité exigeante (simulation, vérification d'une image, évaluation avec retour immédiat), ou quand l'interdiction ne propose aucune alternative."],
  mod:{type:"poll",id:"enigme2",q:ENIGME.q,o:ENIGME.o},cmp:"enigme1",go:"ines"},
 {id:"ines",ines:true,nav:"Inès",lieu:"Épilogue",t:"Pendant ce temps, Inès…",dur:1,noDisc:true,ph:PH("ines.jpg","Seule dans sa salle de classe, Inès pense à Jeanne, qu'elle imagine au CDI de son lycée"),go:"epilogue"},
@@ -3137,7 +3143,7 @@ function sceneHTML(s){const st=game();
   /* téléphones : une phrase seulement, le détail reste sur l'écran de l'animatrice */
   if(!ANIM){const t=s.short||(s.txt&&s.txt[0]);if(t)h+=`<p>${esc(t)}</p>`;if(s.ines19)h+=`<p>${esc(ines19Txt())}</p>`;h+=picsL(s);h+=r2HTML(s);h+=(s.defi&&s.defi.zoom&&s.vote&&(s.wallFirst||wallRev(s.mod)))?zoomPic(s):noPic?picLink(s):PR?'':imgHTML(s)+phHTML(s);h+=qHTML(s)+lycHTML(s);if(s.fin)h+=lycCard();if(s.fin&&s.jeanne)h+=`<div class="rcard jn"><small>Et Jeanne ?</small>${esc(s.jeanne)}</div>`;if(s.phImg)h+=`<figure class="pic"><img src="${esc(s.phImg)}" alt="${esc(s.phAlt||'')}"></figure>`;if(s.notes)h+=`<div class="mynotes"><label for="ntxt"><b>📝 Mes notes</b> · ${esc(s.notes.q)}</label><textarea id="ntxt" data-nid="${esc(s.notes.id)}" rows="5" placeholder="Vos repérages (gardés sur ce téléphone, copiés dans le récap final)">${esc(notes[s.notes.id]||'')}</textarea><p class="msg" id="nmsg2"></p></div>`;if(s.fx||s.inv)h+=fxHTML(s.fx,s.inv);if(flash)h+=`<div class="won">${ico(flash,'lg')}</div>`;if(s.rc&&qrev(s))h+=`<div class="rcard"><small>Carte ressource gagnée</small>${esc(s.rc)}</div>`;
     if(s.after)h+=ansOn(s)?`<div class="rcard" style="border-style:solid"><small>La réponse</small>${esc(ENIGME.o[ENIGME.ok])}</div><p>${esc(s.txt[0])}</p>`:'';if(s.opt&&optOn(s))h+=`<p><b>${esc(s.opt.label)} :</b> ${esc(s.opt.txt)}</p>`;return h+`</section>`}
-  if(s.after&&!ansOn(s)){h+=`<p>${esc(s.short)}</p>`;return h+`</section>`}
+  if(s.after&&!ansOn(s)){h+=`<p>${esc(s.short)}</p>`;if(s.illBelow&&ANIM)h+=illHTML(s).replace('pic ill','pic ill below');return h+`</section>`}
   if(s.after)h+=`<div class="rcard" style="border-style:solid"><small>La réponse</small>${esc(ENIGME.o[ENIGME.ok])}</div>`;
   if(s.sheet)h+=illHTML(s);if(s.ines){const q=inesParts();h+=`<p>${esc(q[0])}</p><div class="bulle"><small>Inès</small>${esc(q[1])}</div><p>${esc(q[2])}</p>`}if(!(noPic&&(s.vote||s.mod)))(s.txt||[]).forEach(p=>h+=`<p>${esc(p)}</p>`);if(s.illBelow&&ANIM)h+=illHTML(s).replace('pic ill','pic ill below');if(s.ines19&&!(noPic&&(s.vote||s.mod)))h+=`<p>${esc(ines19Txt())}</p>`;h+=picsL(s);
   if(s.opt&&optOn(s))h+=`<p><b>${esc(s.opt.label)} :</b> ${esc(s.opt.txt)}</p>`;
@@ -3264,7 +3270,7 @@ function modHTML(s){const m=s.mod;let h=`<section class="mod" aria-live="polite"
   if(s.profil)h+=profilHTML();
   if(s.jury){h+=ANIM?`<div class="apport" style="background:var(--soft);border-radius:14px;padding:12px 16px"><ul style="margin:0;padding-left:18px">${Object.keys(PROFILS).map(k=>`<li><b>${esc(PROFILS[k])}</b> ${esc(s.jury[k])}</li>`).join('')}</ul></div>`
     :`<p class="tag">Votre question de jury</p><h2>${esc(myProf?s.jury[myProf]:'Choisissez votre profil en haut de l\'écran pour voir votre question.')}</h2>`}
-  if(m.type==='poll'){const{a}=counts(m.id,m.o.length),my=a[me];h+=`<p class="tag">${s.profil?'L\'énigme':'Sondage'}</p><h2>${esc(m.q)}</h2>`;
+  if(m.type==='poll'){const{a}=counts(m.id,m.o.length),my=a[me];h+=`<p class="tag">${s.profil?'La grande question':'Sondage'}</p><h2>${esc(m.q)}</h2>`;
     if(!ANIM)h+=`<div class="choice">${m.o.map((o,i)=>`<button data-ans="${i}" data-pid="${m.id}" aria-pressed="${my===i}">${esc(o)}</button>`).join('')}</div>`;
     if(!ANIM)h+=`<p class="msg">${Number.isInteger(my)?'Réponse enregistrée. Vous pouvez la changer. Les résultats s\'affichent sur l\'écran partagé.':'Touchez votre réponse.'}</p>`;
     if(ANIM)h+=barsHTML(m.id,m.o,!s.cmp);
@@ -3474,7 +3480,7 @@ window.__w3={S,keepMine,resetStages,applyAt,finFor,cur:()=>cur};
 /* pagination automatique : un écran trop long se lit en deux temps (touche →) */
 let PG={k:'',i:0,n:1};
 function pgKey(){const s=S[cur];return s.id+'|'+stageKeys(s).filter(k=>revd(k)).length}
-function paginate(force){const st=$('#stage');if(!ANIM||!st)return;const s0=S[cur];if(s0.res||st.querySelector('.resl')){st.querySelectorAll('.pgmark').forEach(e=>e.remove());PG={k:'',i:0,n:1};return}const k=pgKey();if(PG.k!==k){PG={k,i:0,n:1}}
+function paginate(force){const st=$('#stage');if(!ANIM||!st)return;const s0=S[cur];if(s0.res||s0.noPg||st.querySelector('.resl')){st.querySelectorAll('.pgmark').forEach(e=>e.remove());PG={k:'',i:0,n:1};return}const k=pgKey();if(PG.k!==k){PG={k,i:0,n:1}}
 
  const cols=[st.querySelector(':scope>.scene'),st.querySelector(':scope>.mod')].filter(Boolean);
  cols.forEach(c=>[...c.children].forEach(e=>{if(e.dataset.pgh){e.style.display='';delete e.dataset.pgh}}));st.querySelectorAll('.pgmark').forEach(e=>e.remove());
@@ -3505,7 +3511,7 @@ function fitStage(){const st=$('#stage');if(!st)return;{const b=st.querySelector
  const need=()=>{const k=[...sc.children];const last=k.length?Math.max(...k.map(e=>e.getBoundingClientRect().bottom)):0;return last-sc.getBoundingClientRect().top+parseFloat(getComputedStyle(sc).paddingBottom)};
  let lo=base,hi=Math.max(base,Math.min(40,innerHeight/21));for(let i=0;i<8;i++){const mid=(lo+hi)/2;sc.style.setProperty('--fs',mid+'px');if(need()<=H*0.96)lo=mid;else hi=mid}
  sc.style.setProperty('--fs',lo+'px')}
-{const _r=render;render=function(){_r.apply(this,arguments);try{fitStage();paginate()}catch(e){console.error(e)}};addEventListener('resize',()=>{try{fitStage();paginate(true)}catch(e){}})}
+{const _r=render;render=function(){_r.apply(this,arguments);try{$('#stage')&&($('#stage').dataset.sid=S[cur].id);fitStage();paginate()}catch(e){console.error(e)}};addEventListener('resize',()=>{try{fitStage();paginate(true)}catch(e){}})}
 {let t=0;document.addEventListener('load',e=>{if(e.target.tagName==='IMG'&&e.target.closest('#stage')){clearTimeout(t);t=setTimeout(()=>{try{fitStage();paginate()}catch(_){}},60)}},true)}
 
 }
