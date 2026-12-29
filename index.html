@@ -399,6 +399,29 @@ body:not(.part) .g{grid-template-columns:auto 48px auto;gap:4px}body:not(.part) 
 /* la barre de commandes reste toujours visible en bas de l'écran animatrice */
 body:not(.part) .foot{position:sticky;bottom:0;z-index:20}
 #stage.vd>.mod video{max-height:calc(100vh - 470px)!important}
+/* page « conséquence » en double page : illustration + récit à gauche, fiche de l'équipe à droite */
+.fx .ico{padding:0}
+#stage .ill{margin:4px 0 6px}
+#stage .ill img{width:100%;max-height:calc(100vh - 470px);min-height:160px;object-fit:cover;border-radius:12px;display:block}
+#stage>.mod.fiche{justify-content:space-between}
+.fiche-in{display:flex;flex-direction:column;gap:14px}
+.fiche h2:empty{display:none}
+.fg{display:grid;gap:10px;border:2px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.fgr{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto 3em;gap:12px;align-items:center;font-size:clamp(16px,min(1.35vw,2.4vh),22px)}
+.fgr .fn{font-weight:700}
+.fgr .ft{height:12px;background:var(--soft);border-radius:8px;overflow:hidden}
+.fgr .ff{display:block;height:100%;border-radius:8px;background:var(--blue)}
+.ff-m{background:#e8792b!important}.ff-e{background:#0b2540!important}.ff-b{background:#1f9d55!important}
+.fgr b{font-variant-numeric:tabular-nums}.fgr b small{color:var(--mut);font-weight:500}
+.fgr .fd{text-align:center;border-radius:8px;font-weight:800;padding:2px 0}
+.fgr .fd.p{background:light-dark(#e9f8ef,#10301f);color:var(--ok)}.fgr .fd.n{background:light-dark(#fdeaea,#3a1616);color:var(--ko)}.fgr .fd.z{color:var(--mut)}
+.fat{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:var(--soft);border-radius:14px;padding:14px 16px}
+.fat .ico.xl{width:clamp(64px,9vh,96px);height:clamp(64px,9vh,96px)}
+.fat small{display:block;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:13px}
+.fat b{font-size:clamp(18px,min(1.5vw,2.6vh),26px)}
+.fat p{margin:4px 0 0;font-size:clamp(15px,min(1.2vw,2.1vh),19px)!important}
+.fly{margin:0;font-size:clamp(16px,min(1.3vw,2.3vh),21px)!important}
+#stage:has(>.mod.fiche){align-items:stretch}
 
 </style>
 </head>
@@ -2794,7 +2817,7 @@ const S=[
  mod:{type:"wall",id:"indices12",timer:120,q:"Qu'avez-vous remarqué dans cette image ?"},
  vote:{q:"Quelle méthode de vérification choisissez-vous ?",o:[{t:"La recherche d'image inversée",go:"p13"},{t:"Chercher qui publie l'image et ce qu'en disent d'autres sources (lecture latérale)",go:"p14"},{t:"Demander à une IA",go:"p15"},{t:"Croiser les sources avec la professeure documentaliste",go:"p14",fx:{a:1}}]}},
 {id:"p13",lyc:"la recherche d'image inversée au CDI",n:13,nav:"§13",lieu:L2,t:"L'image inversée",txt:["Jeanne glisse l'image dans un moteur de recherche inversée. D'autres versions de cette une apparaissent, et elles ne sont pas identiques. « Attendez… quelqu'un a fait un montage ? »"],fx:{e:1},inv:"loupe",go:"p18s"},
-{id:"p14",lyc:"la lecture latérale enseignée au CDI",n:14,nav:"§14",lieu:L2,t:"La lecture latérale",txt:["Jeanne ne reste pas sur l'image : elle ouvre d'autres onglets pour savoir qui l'a publiée et ce qu'en disent d'autres sources, comme le font les vérificateurs professionnels (Wineburg et McGrew, 2019). Dix minutes plus tard, elle fronce les sourcils : quelque chose ne colle pas."],fx:{e:1,a:1},inv:"lecture",go:"p18s"},
+{id:"p14",sheet:true,ill:["cdi-postes.jpg","Au CDI, Jeanne vérifie la une sur un poste informatique, entourée de rayonnages"],lyc:"la lecture latérale enseignée au CDI",n:14,nav:"§14",lieu:L2,t:"La lecture latérale",txt:["Jeanne ne reste pas sur l'image : elle ouvre d'autres onglets pour savoir qui l'a publiée et ce qu'en disent d'autres sources, comme le font les vérificateurs professionnels (Wineburg et McGrew, 2019). Dix minutes plus tard, elle fronce les sourcils : quelque chose ne colle pas."],fx:{e:1,a:1},inv:"lecture",go:"p18s"},
 {id:"p15",lyc:"l'IA consultée, puis confrontée aux sources",n:15,nav:"§15",lieu:L2,t:"L'IA",txt:["Jeanne demande à une IA générative si la une est authentique. Réponse, avec assurance : « Oui, cette une est authentique. » Son voisin pose la même question et obtient : « J'ai un doute sur ce document. »","Jeanne hésite : qui croire ? Mme Diallo s'approche de leur écran."],q:"Qui croire ? Et que fait-on maintenant ?",fx:{e:1},go:"p18s"},
 {id:"p18s",nav:"Sketchnote",lieu:L2,t:"Une sketchnote",dur:7,imgAlt:"La fausse une du New York Times",use:{poster:{lecture:["sift-lecture-laterale.jpg","Affiche « Comment lire latéralement : SIFT » : S'arrêter, Investiguer la source, Fouiller et comparer les sources, Trouver le contexte d'origine (#LaSciencedAbord)"]},items:["loupe","lecture"],txt:"Une preuve est révélée : Kennedy est mort en 1963, dix ans avant la date de ce journal."},defi:{t:"Les indices du faux",img:IMG_JFK,txt:["Jeanne retire sa publication et prévient ses amis. Au passage : l'image de Jeanne au CDI, comme toutes ses scènes, a été générée par IA.","Quels indices prouvent, à eux seuls, que cette une est fausse ? Cherchez à l'oral."],an:"Laissez le groupe chercher à l'oral, puis révélez les indices.",ph:"Quels indices prouvent que cette une est fausse ? Répondez à l'oral.",btn:"Passer à la sketchnote",quote:["Raisonner, comparer différentes possibilités ou résoudre un problème complexe exige souvent une pensée lente, délibérée et exigeante [...]","Margarida Romero, AIdiots, 2026, p. 12"],clues:["Kennedy est mort en 1963, dix ans avant cette date.","La légende parle du « President Kennedy », alors que l'article cite le président Richard Nixon, qui était bien en fonction en 1973.","Le 27 janvier 1973 était un samedi, pas un lundi.","L'article présente Henry Kissinger comme secrétaire d'État. En janvier 1973, il est conseiller à la sécurité nationale ; il ne devient secrétaire d'État que le 22 septembre 1973."],apport:["La Charte pour l'éducation à la culture et à la citoyenneté numériques et la stratégie du numérique pour l'éducation 2023-2027 font de l'esprit critique et des compétences numériques une mission de l'École.","Savoir décrypter une image, trouver les bonnes sources, se protéger des arnaques.","Piste hybride : construire les critères sur des documents papier, puis vérifier en ligne."],links:[["Charte (Éduscol)","https://eduscol.education.gouv.fr/6765/charte-pour-l-education-la-culture-et-la-citoyennete-numeriques"],["Stratégie du numérique 2023-2027","https://www.education.gouv.fr/strategie-du-numerique-pour-l-education-2023-2027-344263"]],rc:"Déconnecter n'est pas toujours la réponse."},pics:[["charte-art13.png","Extrait de la charte, article 13, La désinformation : repérer les fausses informations pour s'en prémunir en ligne ; déconstruire la désinformation et les théories conspirationnistes (Éduscol) ; prise de notes graphiques et mise en récit sur les ressources de la désinformation (Édubase)","Extrait de la charte du citoyen numérique, article 13"],["sketchnote-credulite.jpg","Sketchnote manuscrite sur la crédulité et les fausses informations","Sketchnote faite à la main"]],txt:["La charte le prévoit à l'article 13 : la prise de notes graphiques sert aussi à comprendre la désinformation.","Voici une sketchnote faite à la main sur la crédulité et les fausses informations. Qu'en retenez-vous ? Que permet-elle que des notes linéaires ne permettent pas ? Parlons-en."],go:"p18"},
 {id:"p18",n:18,nav:"§18",lieu:L3,t:"22 h 45, l'internat",phImg:IMG_CERVEAU,phAlt:"Illustration : un chemin sinueux à travers un cerveau, jalonné de jeux et d'énigmes",
@@ -3004,6 +3027,11 @@ async function bagImage(){const ks=Object.keys(ITEMS),W=900,row=170,H=170+ks.len
 const ico=(k,cls)=>ICOIMG[k]?`<span class="ico ${cls||''}" role="img" aria-label="${esc(ITEMS[k])}" title="${esc(ITEMS[k])}"><img src="${ICOIMG[k]}" alt="" style="width:100%;height:100%;object-fit:contain"></span>`:ICO[k]?`<span class="ico ${cls||''}" role="img" aria-label="${esc(ITEMS[k])}" title="${esc(ITEMS[k])}">${ICO[k]}</span>`:'';
 
 const FXN={a:'Attention',m:'Motivation',e:'Engagement',b:'Bien-être'};
+const illHTML=s=>s.ill?`<figure class="pic ill"><img src="${esc(s.ill[0])}" alt="${esc(s.ill[1])}"><figcaption>Image générée par IA</figcaption></figure>`:'';
+function ficheHTML(s){const g=game().g,fx=s.fx||{};let h='<div class="fiche-in"><p class="tag">Fiche de l\'équipe</p><div class="fg">';
+for(const k of ['a','m','e','b']){const d=fx[k]||0;h+=`<div class="fgr"><span class="fn">${FXN[k]}</span><span class="ft"><span class="ff ff-${k}" style="width:${g[k]*10}%"></span></span><b>${g[k]}<small>/10</small></b><span class="fd ${d>0?'p':d<0?'n':'z'}">${d>0?'+'+d:d<0?'−'+Math.abs(d):'='}</span></div>`}
+h+='</div>';if(s.inv)h+=`<div class="fat">${ico(s.inv,'xl')}<div><small>Atout gagné</small><b>${esc(ITEMS[s.inv])}</b><p>${esc(BAG[s.inv]||'')}</p></div></div>`;
+if(s.lyc)h+=`<p class="fly">🏫 <b>Votre lycée :</b> ${esc(s.lyc)}</p>`;return h+'</div>'}
 const fxHTML=(fx,inv)=>{const p=Object.entries(fx||{}).filter(([,v])=>v).map(([k,v])=>`<span class="${v>0?'p':'n'}">${FXN[k]} ${v>0?'+':'−'}${Math.abs(v)}</span>`);if(inv&&ANIM)p.push(`<span class="o">${ico(inv,'sm')} ${esc(ITEMS[inv])}</span>`);return p.length?`<div class="fx">${p.join('')}</div>`:''};
 function sheetHTML(){const st=game(),l=st.last,ch=k=>l&&l.before&&S[IDX[l.to]]&&st.path[st.path.length-1]===l.to?Math.sign(st.g[k]-(l.before[k]??st.g[k])):0;
   const gg=GAUGES.map(([k,n])=>{const d=ch(k);return `<div class="g ${k}${d>0?' up':d<0?' down':''}" title="${n}"><i>${n}</i><span class="gt"><span class="gf" style="width:${st.g[k]*10}%"></span></span><b>${st.g[k]}${d>0?'▲':d<0?'▼':''}</b></div>`}).join('');
@@ -3056,11 +3084,11 @@ function sceneHTML(s){const st=game();
     if(s.after)h+=ansOn(s)?`<div class="rcard" style="border-style:solid"><small>La réponse</small>${esc(ENIGME.o[ENIGME.ok])}</div><p>${esc(s.txt[0])}</p>`:'';if(s.opt&&optOn(s))h+=`<p><b>${esc(s.opt.label)} :</b> ${esc(s.opt.txt)}</p>`;return h+`</section>`}
   if(s.after&&!ansOn(s)){h+=`<p>${esc(s.short)}</p>`;return h+`</section>`}
   if(s.after)h+=`<div class="rcard" style="border-style:solid"><small>La réponse</small>${esc(ENIGME.o[ENIGME.ok])}</div>`;
-  if(!(noPic&&(s.vote||s.mod)))(s.txt||[]).forEach(p=>h+=`<p>${esc(p)}</p>`);h+=picsL(s);
+  if(s.sheet)h+=illHTML(s);if(!(noPic&&(s.vote||s.mod)))(s.txt||[]).forEach(p=>h+=`<p>${esc(p)}</p>`);h+=picsL(s);
   if(s.opt&&optOn(s))h+=`<p><b>${esc(s.opt.label)} :</b> ${esc(s.opt.txt)}</p>`;
   h+=(s.defi&&s.defi.zoom&&s.vote&&(s.wallFirst||wallRev(s.mod)))?zoomPic(s):noPic?picLink(s):PR?"":imgHTML(s)+phHTML(s);h+=r2HTML(s);
-  h+=qHTML(s)+lycHTML(s);
-  if(s.fx||s.inv&&!noPic)h+=noPic?'':fxHTML(s.fx,s.inv);
+  h+=qHTML(s)+(s.sheet?'':lycHTML(s));
+  if(!s.sheet&&(s.fx||s.inv&&!noPic))h+=noPic?'':fxHTML(s.fx,s.inv);
   h+=prevApport(s);
   const BR=ANIM&&s.boxRight;
   if(s.apport&&qrev(s)&&!s.vote&&!BR)h+=`<div class="apport"><b>Ce que dit la recherche, ce que dit le cadre</b><ul>${s.apport.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
@@ -3298,7 +3326,7 @@ function render0(){clearTimeout(rTimer);rTimer=null;const s=S[cur];checkAward();
     else if(!zoomed(s))h+=ANIM?`<section class="mod"><p class="tag">La scène</p><h2>${esc(s.defi.zoom.an)}</h2><div class="ctl"><button class="main" id="bZoom">${esc(s.defi.zoom.btn)}</button><span class="note2">Touche →</span></div></section>`:`<section class="mod"><p class="tag">La scène</p><h2>Regardez l'écran partagé.</h2></section>`;
     else if(!opened(s))h+=(s.defi.showMod&&s.mod?modHTML(s):'')+(ANIM?`<section class="mod${PR?' picr':''}">${PR?imgHTML(s)+phHTML(s):''}${s.defi.clues&&revd('cl:'+s.id)?boxesD(s.defi):`<p class="tag">${s.defi.showMod||s.defi.clues?'Enquête':'Défi en cours'}</p><h2>${esc(s.defi.an)}</h2>`}<div class="ctl">${s.defi.clues&&!revd('cl:'+s.id)?`<button class="main" id="bClue">Révéler les indices du faux</button>`:`<button class="main" id="bOpen">${esc(s.defi.btn)}</button>`}<span class="note2">Touche →</span></div></section>`:`<section class="mod"><p class="tag">À vous</p><h2>${esc(s.defi.ph)}</h2>${s.defi.count?cntHTML(s):""}</section>`);
     else if(s.vote){if(s.mod&&!s.wallFirst){h+=wallRev(s.mod)?voteHTML(s)+modHTML(s):modHTML(s)}else h+=voteHTML(s)}else if(s.qcm){h+=qcmHTML(s);if(s.mod)h+=modHTML(s)}else if(s.dice)h+=diceHTML(s);else if(s.opt&&!optOn(s)){if(ANIM)h+=`<section class="mod"><p class="tag">Activité facultative</p><h2>${esc(s.opt.label)} · ≈ ${s.opt.min} min</h2><p>${esc(s.opt.txt)}</p><div class="ctl"><button id="bOpt">Lancer l'activité</button></div>${nextHTML(s)}<p class="msg" id="msg"></p></section>`}else if(s.mod||s.jury)h+=modHTML(s);
-    else if(ANIM)h+=`<section class="mod${PR?' picr':''}">${PR?imgHTML(s)+phHTML(s):''}${s.boxRight?boxesHTML(s):''}${s.sideNote?`<p class="qnote" style="margin:4px 0 14px">${esc(s.sideNote)}</p>`:''}${s.comptes||s.noDisc?'':`<p class="tag">${s.fin?'Fin de l\'histoire':s.reveal?'Révélation':s.fx?'Conséquence':s.video?'Vidéo':'Discussion'}</p>`}${s.comptes?nextHTML(s):`<h2>${s.fin?`Allez maintenant au paragraphe de votre profil (§34 à §37).</h2><p class="msg">Vos jauges : Bien-être + Engagement = ${game().g.b+game().g.e} · Attention ${game().g.a} · Motivation ${game().g.m}</p><h2 hidden>`:s.reveal?'Tous les chemins se rejoignent ici.':s.fx?'Les jauges ont bougé.':s.video?'Lancez la bande-annonce.':s.noDisc?'':'À vous la parole.'}</h2>${nextHTML(s)}`}<p class="msg" id="msg"></p></section>`;
+    else if(ANIM)h+=`<section class="mod${PR?' picr':''}${s.sheet?' fiche':''}">${PR?imgHTML(s)+phHTML(s):''}${s.boxRight?boxesHTML(s):''}${s.sideNote?`<p class="qnote" style="margin:4px 0 14px">${esc(s.sideNote)}</p>`:''}${s.sheet?ficheHTML(s):''}${s.comptes||s.noDisc||s.sheet?'':`<p class="tag">${s.fin?'Fin de l\'histoire':s.reveal?'Révélation':s.fx?'Conséquence':s.video?'Vidéo':'Discussion'}</p>`}${s.comptes?nextHTML(s):`<h2>${s.fin?`Allez maintenant au paragraphe de votre profil (§34 à §37).</h2><p class="msg">Vos jauges : Bien-être + Engagement = ${game().g.b+game().g.e} · Attention ${game().g.a} · Motivation ${game().g.m}</p><h2 hidden>`:s.reveal?'Tous les chemins se rejoignent ici.':s.sheet?'':s.fx?'Les jauges ont bougé.':s.video?'Lancez la bande-annonce.':s.noDisc?'':'À vous la parole.'}</h2>${nextHTML(s)}`}<p class="msg" id="msg"></p></section>`;
     else h+=s.comptes?`<section class="mod"><p class="tag">Les comptes</p><h2>Bien-être + Engagement = ${st.g.b+st.g.e}</h2><p>Attention ${st.g.a} · Motivation ${st.g.m}</p><p class="msg">L'animatrice révèle la fin…</p></section>`:''}
   /* éviter de recréer l'iframe du memory à chaque mise à jour */
   const wsc=[...document.querySelectorAll('#stage .wall')].map(w=>w.scrollTop);const wy=scrollY;
