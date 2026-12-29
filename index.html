@@ -679,6 +679,8 @@ body:not(.part) #stage .apport ul{padding-left:1.15em}
 #stage[data-sid=creuser] .pic img{object-fit:contain!important}
 #stage[data-sid=creuser]>.scene .lks{margin-top:4px}
 #stage[data-sid=creuser] table.cmpt td{padding:5px 9px}
+#prevban{position:fixed;left:50%;bottom:62px;transform:translateX(-50%);z-index:50;background:#e8792b;color:#fff;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18);pointer-events:none;white-space:nowrap}
+#rstall.warn{background:#d9381e!important;color:#fff!important}
 
 </style>
 </head>
@@ -3002,7 +3004,7 @@ var qrcode = function() {
 </script>
 <script>
 {
-const APPV="1798562327";
+const APPV="1798562593";
 /* ===================== RÉGLAGES ===================== */
 const LIEN_COURT="";
 /* Laisser vide : le QR code reprend automatiquement l'adresse où la page est publiée (GitHub, Forge…) */
@@ -3227,7 +3229,7 @@ function tmAct(id,act){const s=S[cur],m=s.mod;if(!m||m.id!==id)return;const st=g
 setInterval(()=>{document.querySelectorAll('.tmr[data-tm]').forEach(e=>{const m=(S[cur].mod||{});if(m.id!==e.dataset.tm)return;const l=tmLeft(tmOf(m),m);const b=e.querySelector('b');const f=fmt(l);if(b.textContent!==f)b.textContent=f;e.classList.toggle('done',l<=0)})},250);
 /* l'écran animatrice fait foi pour l'état du jeu : une fois qu'il a écrit, il ignore les copies plus anciennes qui reviennent de la base */
 let myGame=null;const keepMine=()=>{if(ANIM&&myGame)setIn(['game'],myGame)};
-function saveGame(st){if(ANIM)myGame=JSON.parse(JSON.stringify(st));setIn(['game'],st);render();return req('/game','PUT',st)}
+function saveGame(st){if(ANIM){st.v=APPV}if(ANIM)myGame=JSON.parse(JSON.stringify(st));setIn(['game'],st);render();return req('/game','PUT',st)}
 /* entrer dans un paragraphe : on applique ses effets (jauges, objet) une seule fois */
 function enter(st,id,extra){const t=S[IDX[id]];const before={...st.g};addFx(st,extra);if(t.fx)addFx(st,t.fx);if(t.inv)st.inv[t.inv]=true;
   st.path=(st.path||[]).concat(id);st.dice=null;st.last={from:S[cur].id,to:id,before};return t}
@@ -3257,7 +3259,7 @@ function cont(doOpt){const s=S[cur];const st=game();
   go(cur+1)}
 function undo(){const st=game();const h=st.hist||[];if(!h.length)return msg('Rien à annuler.');const p=JSON.parse(h[h.length-1]);
   const nst={g:p.g,inv:p.inv||{},pw:p.pw||{},pts:p.pts,path:p.path,dice:p.dice||null,last:p.last||null,rev:st.rev||{},hist:h.slice(0,-1)};saveGame(nst);if(p.at&&IDX[p.at]!==undefined)go(IDX[p.at])}
-function newGame(){const st=G0();saveGame(st);req('/resets/all','PUT',{'.sv':'timestamp'});req('/pick','DELETE');go(IDX.accueil)}
+function newGame(){const st=G0();saveGame(st);req('/resets/all','PUT',{'.sv':'timestamp'});req('/pick','DELETE');ANNOT={};go(IDX.accueil);setIn(['now'],IDX.accueil);req('/now','PUT',IDX.accueil);render()}
 function addPts(k,d){const st=game();st.pts[k]=Math.max(0,(st.pts[k]||0)+d);saveGame(st)}
 
 let notes={};try{notes=JSON.parse(localStorage.getItem('w3-notes')||'{}')}catch(e){}
@@ -3665,7 +3667,7 @@ function go(i,local=true){i=Math.max(0,Math.min(S.length-1,i));if(i===cur&&local
   if(local&&ANIM){if(!myGame)myGame=JSON.parse(JSON.stringify(game()));lastNav=Date.now();adopted=true;seenNow=i;if(get('now')!==i){setIn(['now'],i);req('/now','PUT',i)}}}
 let lastNav=0,adopted=!ANIM;
 let seenNow=null;
-function followNow(){const n=get('now');
+function followNow(){const n=get('now');{const gv=get('game','v');if(!ANIM&&gv&&gv!==APPV&&window.__vchk)window.__vchk()}
   /* animatrice : un seul écran fait foi, le sien. Elle ne suit jamais la base après le premier chargement. */
   if(ANIM&&adopted)return;
   if(ANIM&&!adopted&&live){adopted=true;const p=(game().path||[]),last=p.length?S.findIndex(s=>s.id===p[p.length-1]):-1;
@@ -3691,7 +3693,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   const id=b.id;
   if(id==='bRevote'){startRevote(b.dataset.p);setIn(['resets','v'+S[cur].id],Date.now());render()}else if(id==='bRefuse'){refuseParole();setIn(['resets','pw'+S[cur].id],Date.now());render()}else if(id==='bR2')setRev('r2:'+S[cur].id,true);else if(id==='bOpen')openDefi();else if(id==='bClue')setRev('cl:'+S[cur].id,true);else if(id==='bSc')setRev('sc:'+S[cur].id,true);else if(id==='bZoom')setRev(zkey(S[cur]),true);else if(id==='bBr'||id==='bHello')next();else if(id==='bOpt')setRev('opt:'+S[cur].id,true);else if(id==='bAns')setRev('ans:'+S[cur].id,true);else if(id==='bDoOpt')cont(true);else if(id==='bMe'){meOpen=!meOpen;render()}else if(id==='bAll')toggleAll();else if(id==='bCarte')window.open(location.pathname+'?anim&carte','_blank','noopener');else if(id==='bRevW')revWall();else if(id==='bCopy')copyRecap();else if(id==='bBag')bagImage();else if(id==='bRev')toggleRev();else if(id==='bMaj')next();else if(id==='bPow')usePower();else if(id==='bRoll')roll();else if(id==='bCont')cont();else if(id==='bUndo')undo();
   else if(id==='bNew'){if(armed==='new'){armed=null;newGame()}else{armed='new';render()}}
-  else if(id==='rstall'){if(armed==='rstall'){armed=null;b.textContent='Réinitialiser';b.classList.remove('warn');ANNOT={};newGame()}else{armed='rstall';b.textContent='Confirmer : tout remettre à zéro';b.classList.add('warn');setTimeout(()=>{if(armed==='rstall'){armed=null;b.textContent='Réinitialiser';b.classList.remove('warn')}},5000)}}
+  else if(id==='rstall'){if(armed==='rstall'){armed=null;b.textContent='Réinitialiser';b.classList.remove('warn');ANNOT={};newGame()}else{armed='rstall';b.textContent='Cliquez encore pour tout remettre à zéro';b.classList.add('warn');setTimeout(()=>{if(armed==='rstall'){armed=null;b.textContent='Réinitialiser';b.classList.remove('warn')}},5000)}}
   else if(id==='bPick'){const ppl=livePeople();let n=Object.values(ppl).map(p=>p&&p.n&&String(p.n).trim()).filter(Boolean);n=n.concat(($('#xnames').value||'').split('\n').map(x=>x.trim()).filter(Boolean));n=[...new Set(n)];
     if(n.length<2){msg('Il faut au moins deux prénoms.');return}for(let i=n.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n[i],n[j]]=[n[j],n[i]]}const pk=n.slice(0,2);setIn(['pick'],pk);req('/pick','PUT',pk);render()}
   else if(id==='dlqr'){const c=document.createElement('canvas');drawQR(c,800);const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='qr-webinaire-3.png';document.body.appendChild(a);a.click();a.remove()}
@@ -3719,7 +3721,7 @@ if(ANIM){$('#keys').hidden=false;$('#keyhelp').onclick=()=>{$('#keyhelp').hidden
 else document.body.classList.add('part');
 $('#qrminia').href=partURL();$('#qrx').onclick=()=>{qrOff=true;try{localStorage.setItem('w3-qroff','1')}catch(e){}render()};$('#qrshow').onclick=()=>{qrOff=false;try{localStorage.removeItem('w3-qroff')}catch(e){}render()};drawQR($('#qrminic'),110);
 if(PREV){cur=fromHash();const gate=document.createElement('div');gate.id='gate';gate.innerHTML='<form id="gform"><h2>Mode relecture</h2><p>Entrez le code pour parcourir toutes les diapositives, sans vote ni diffusion.</p><input id="gcode" type="password" autocomplete="off" aria-label="Code"><button>Entrer</button><p class="msg" id="gmsg"></p></form>';document.body.appendChild(gate);document.body.classList.add('locked');
-  const okGate=()=>{gate.remove();document.body.classList.remove('locked');render();setMode(false,'Mode relecture : rien n\'est envoyé aux téléphones')};
+  const okGate=()=>{gate.remove();document.body.classList.remove('locked');render();setMode(false,'Mode relecture : rien n\'est envoyé aux téléphones');if(!document.querySelector('#prevban')){const d=document.createElement('div');d.id='prevban';d.innerHTML='⚠ Mode relecture : les téléphones ne suivent pas. Pour animer, ouvrez l\'adresse avec <b>?anim</b>.';document.body.prepend(d)}};
   try{if(sessionStorage.getItem('w3-relecture')==='1')okGate()}catch(e){}
   $('#gform')&&$('#gform').addEventListener('submit',async e=>{e.preventDefault();e.stopPropagation();const v=$('#gcode').value.trim();let h='';try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(x){}
     if(h==='8aa3ea59df4437f325a1a4f29bf79cff74395ffa136e2bd46376b96291e595bc'){try{sessionStorage.setItem('w3-relecture','1')}catch(x){}okGate()}else $('#gmsg').textContent='Code incorrect.'},true)}
@@ -3824,7 +3826,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if
 /* nouvelle version en ligne : rechargement automatique, une seule fois, sans couper une saisie */
 (function(){const chk=()=>{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===APPV)return;const k='w3-reload-'+j.v;try{if(sessionStorage.getItem(k))return;}catch(e){}
   const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.value)return;if(document.querySelector('#zlb'))return;try{sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(()=>{})};
- if(location.protocol.startsWith('http')){setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})}})();
+ window.__vchk=()=>{if(location.protocol.startsWith('http'))chk()};if(location.protocol.startsWith('http')){setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})}})();
 
 }
 </script>
