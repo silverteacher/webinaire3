@@ -714,6 +714,11 @@ body.anim .bagbtn,body.anim .bagov{display:none!important}
 .pwc{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(980px,88vw);z-index:45;background:var(--card,#fff);box-shadow:0 18px 60px rgba(11,37,64,.35);padding:22px 28px!important}
 .pwc h2.pwname{font-size:clamp(30px,3vw,46px)}
 #pwov .pwc{position:fixed;left:calc((100vw - min(980px,88vw)) / 2);top:22vh;transform:none!important;animation:none!important;width:min(980px,88vw);box-sizing:border-box;margin:0!important}
+:root{color-scheme:light}
+.bag li.miss{opacity:1;filter:grayscale(1);color:#6b7a90}
+.bagat .ico,.bag .ico{transform:scale(1.25);margin:4px 6px}
+body:not(.anim) main,body:not(.anim) #stage{padding-bottom:84px}
+.bagat .ico,.bagat .ico img,.bagat .ico svg{width:44px!important;height:44px!important;transform:none}
 
 </style>
 </head>
@@ -3039,7 +3044,7 @@ var qrcode = function() {
 </script>
 <script>
 {
-const APPV="1798564117";
+const APPV="1798564583";
 /* ===================== RÉGLAGES ===================== */
 const LIEN_COURT="";
 /* Laisser vide : le QR code reprend automatiquement l'adresse où la page est publiée (GitHub, Forge…) */
