@@ -719,6 +719,10 @@ body.anim .bagbtn,body.anim .bagov{display:none!important}
 .bagat .ico,.bag .ico{transform:scale(1.25);margin:4px 6px}
 body:not(.anim) main,body:not(.anim) #stage{padding-bottom:84px}
 .bagat .ico,.bagat .ico img,.bagat .ico svg{width:44px!important;height:44px!important;transform:none}
+#stage .merci{grid-column:1/-1;display:flex;justify-content:center;align-items:center;height:calc(100vh - 200px)}
+#stage .merci .pic{margin:0;height:100%;display:flex;flex-direction:column;align-items:center}
+#stage .merci img{height:calc(100% - 30px)!important;width:auto!important;max-width:100%!important;max-height:none!important;object-fit:contain;border-radius:16px}
+.merci1{grid-column:1/-1;font-size:22px;font-weight:800;text-align:center;margin:4px 0 8px;color:var(--navy)}
 
 </style>
 </head>
@@ -3044,7 +3048,7 @@ var qrcode = function() {
 </script>
 <script>
 {
-const APPV="1798564583";
+const APPV="1798564905";
 /* ===================== RÉGLAGES ===================== */
 const LIEN_COURT="";
 /* Laisser vide : le QR code reprend automatiquement l'adresse où la page est publiée (GitHub, Forge…) */
@@ -3197,7 +3201,8 @@ const S=[
 {id:"schema",nav:"Schéma",lieu:LE,t:"Le webinaire en un schéma",dur:2,noDisc:true,noPg:true,schema:true,short:"Le webinaire en un schéma : moins d'écrans ne garantit rien, tout dépend des conditions.",go:"ines"},
 {id:"ines",ines:true,nav:"Inès",lieu:"Épilogue",t:"Pendant ce temps, Inès…",dur:1,noDisc:true,ph:PH("ines.jpg","Seule dans sa salle de classe, Inès pense à Jeanne, qu'elle imagine au CDI de son lycée"),go:"epilogue"},
 {id:"epilogue",nav:"Épilogue",lieu:"Épilogue",t:"Le cahier et l'ENT",dur:2,noDisc:true,ph:PH("jeanne-noel.jpg","Pendant les vacances de Noël, Jeanne travaille chez elle dans son cahier ; sur l'ordinateur, l'ENT affiche « Page inaccessible, accès restreint pendant les vacances de Noël »"),short:"L'ENT ne remplace pas le cahier : gardons les deux.",txt:["Quelques semaines plus tard, pendant les vacances de Noël, l'ENT est inaccessible. Jeanne ouvre son cahier : la leçon est là.","L'ENT relie l'élève, la famille et le lycée. Le cahier reste quand on ne peut pas se connecter : panne, pas de connexion ou d'équipement à la maison, téléphone rangé.","L'un ne remplace pas l'autre : gardons les deux."],go:"ressources"},
-{id:"ressources",nav:"Ressources",lieu:"Pour aller plus loin",t:"Ressources",res:true,end:true}
+{id:"ressources",nav:"Ressources",lieu:"Pour aller plus loin",t:"Ressources",res:true,go:"merci"},
+{id:"merci",nav:"Merci",lieu:"Pour aller plus loin",t:"Merci pour votre attention",res:true,merci:true,end:true,dur:0.25}
 ];
 
 let STCH=true,STKEY='';
@@ -3718,7 +3723,7 @@ function render0(){clearTimeout(rTimer);rTimer=null;const s=S[cur];checkAward();
   let h;
   if(s.wait)h=waitHTML();
   else if(s.memory)h=sceneHTML(s)+memoryHTML(s);
-  else if(s.res)h=resHTML();
+  else if(s.merci&&ANIM)h=`<section class="merci"><figure class="pic"><img src="merci.jpg" alt="Merci pour votre attention, à bientôt"><figcaption class="msg">Image générée par IA</figcaption></figure></section>`;else if(s.res)h=(s.merci?'<p class="merci1">Merci et à bientôt !</p>':'')+resHTML();
   else{h=sceneHTML(s)+(scOn(s)?useHTML(s):'');
     if(!scOn(s))h+=ANIM?`<section class="mod picr">${PR?imgHTML(s)+phHTML(s):''}<div class="ctl"><button class="main" id="bSc">${s.vote?'Passer au vote':s.mod?(s.mod.type==='wall'?(s.mod.cloud?'Passer au nuage de mots':'Passer au mur'):'Passer au sondage'):'Passer à la question'}</button><span class="note2">Touche →</span></div></section>`:'';
     else if(!zoomed(s))h+=ANIM?`<section class="mod picr"><figure class="pic"><img src="${esc(zst(s).img)}" alt="${esc(zst(s).alt)}"><figcaption class="msg">Image générée par IA</figcaption></figure><div class="ctl"><button class="main" id="bZoom">${esc(zst(s).btn)}</button><span class="note2">Touche →</span></div></section>`:`<section class="mod"><p class="tag">La scène</p><h2>Regardez l'écran partagé.</h2></section>`;
