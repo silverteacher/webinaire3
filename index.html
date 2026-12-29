@@ -3004,7 +3004,7 @@ const S=[
 {id:"p12",n:12,nav:"§12",lieu:L2,t:"Le jackpot",img:IMG_JFK_DEFI,imgAlt:"Une du New York Times datée du lundi 27 janvier 1973, avec une photo de signature des accords de paix de Paris",
  defi:{t:"Le jackpot",zoom:{img:"jeanne-une.jpg",alt:"Jeanne, au CDI, montre un journal d'époque à la professeure documentaliste",txt:"Mardi, 10 h. Jeanne pense avoir gagné le jackpot ! Dans un groupe de discussion, un camarade a partagé un journal d'époque, et elle l'a acheté pour illustrer son exposé sur le Vietnam. Enthousiaste, elle en parle à Mme Diallo, la professeure documentaliste.",an:"Présentez la scène, puis faites le gros plan sur la une.",btn:"Les conseils de Mme Diallo"},zoom2:{img:"cdi-postes.jpg",alt:"Le CDI du lycée, ses rayonnages et ses postes informatiques",txt:"Mme Diallo examine le journal avec elle : « Quelle trouvaille ! Au CDI, tu as tout pour en savoir plus : des encyclopédies, des livres sur la guerre du Vietnam, des articles de presse, le portail du CDI et internet. Et si tu veux, je peux t'aider. »",btn:"Gros plan sur la une"},txt:["Gros plan sur le journal de Jeanne."],showMod:true,an:"Laissez réagir et noter les indices, révélez-les si vous voulez (touche R), puis passez au vote.",ph:"Regardez cette image : notez ce que vous remarquez.",btn:"Passer au vote"},
  wallFirst:true,
- txt:["Gros plan sur le journal de Jeanne. Qu'en pensez-vous ?"],
+ txt:["Jeanne veut en savoir plus sur son journal. Par où commencer ?"],
  mod:{type:"wall",id:"indices12",timer:120,q:"Qu'avez-vous remarqué dans cette image ?"},
  vote:{q:"Quelle méthode de vérification choisissez-vous ?",o:[{t:"La recherche d'image inversée",go:"p13"},{t:"Chercher qui publie l'image et ce qu'en disent d'autres sources (lecture latérale)",go:"p14"},{t:"Demander à une IA",go:"p15"},{t:"Croiser les sources avec la professeure documentaliste",go:"p14",fx:{a:1}}]}},
 {id:"p13",sheet:true,ill:["jeanne-inversee.jpg","Au CDI, Jeanne lance une recherche d'image inversée sur un ordinateur"],lyc:"la recherche d'image inversée au CDI",n:13,nav:"§13",lieu:L2,t:"L'image inversée",txt:["Jeanne photographie la une et glisse l'image dans un moteur de recherche inversée. D'autres versions de ce journal apparaissent, et elles ne sont pas identiques. « Attendez… quelqu'un a fait un montage ? »"],fx:{e:1},inv:"loupe",go:"p18s"},
@@ -3669,20 +3669,23 @@ function nbspFix(root){if(!root)return;const w=document.createTreeWalker(root,No
 
 /* loupe sur téléphone : appui pour agrandir, pincement, déplacement, Fermer */
 function openZoom(src,alt){if(document.querySelector('#zlb'))return;const d=document.createElement('div');d.id='zlb';d.setAttribute('role','dialog');d.setAttribute('aria-label','Image agrandie');
- d.innerHTML=`<div class="zlbbar"><button type="button" class="zmin" aria-label="Réduire">−</button><button type="button" class="zplus" aria-label="Agrandir">+</button><button type="button" class="zclose">Fermer ✕</button></div><div class="zlbview"><img alt=""></div><p class="zlbhint">Pincez ou touchez deux fois pour zoomer, faites glisser pour vous déplacer.</p>`;
+ d.innerHTML=`<div class="zlbbar"><button type="button" class="zmin" aria-label="Réduire">−</button><button type="button" class="zplus" aria-label="Agrandir">+</button><button type="button" class="zclose">Fermer ✕</button></div><div class="zlbview"><img alt=""></div><p class="zlbhint">${ANIM?'Molette, pincement ou + et − pour zoomer ; faites glisser pour vous déplacer ; Échap ou un clic à côté pour fermer.':'Pincez ou touchez deux fois pour zoomer, faites glisser pour vous déplacer.'}</p>`;
  const im=d.querySelector('img');im.alt=alt||'';im.src=src;document.body.appendChild(d);document.body.classList.add('zlbon');
- let sc=1,tx=0,ty=0;const pts=new Map();let st=null,lastTap=0;
+ let sc=1,tx=0,ty=0;const pts=new Map();let st=null,lastTap=0,moved=false;
  const ap=()=>{sc=Math.min(5,Math.max(1,sc));if(sc===1){tx=0;ty=0}im.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`};
  const v=d.querySelector('.zlbview');
- v.addEventListener('pointerdown',e=>{v.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const p=[...pts.values()];
+ v.addEventListener('pointerdown',e=>{moved=false;v.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const p=[...pts.values()];
   if(p.length===2)st={d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y),sc};else if(p.length===1){st={x:e.clientX,y:e.clientY,tx,ty};const now=Date.now();if(now-lastTap<300){sc=sc>1?1:2.5;ap()}lastTap=now}});
  v.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const p=[...pts.values()];
-  if(p.length===2&&st&&st.d){sc=st.sc*Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)/st.d;ap()}else if(p.length===1&&st&&st.x!==undefined&&sc>1){tx=st.tx+e.clientX-st.x;ty=st.ty+e.clientY-st.y;ap()}});
+  if(p.length===2&&st&&st.d){sc=st.sc*Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)/st.d;ap()}else if(p.length===1&&st&&st.x!==undefined&&sc>1){moved=true;tx=st.tx+e.clientX-st.x;ty=st.ty+e.clientY-st.y;ap()}});
  const up=e=>{pts.delete(e.pointerId);const p=[...pts.values()];st=p.length===1?{x:p[0].x,y:p[0].y,tx,ty}:null};v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
  d.querySelector('.zplus').onclick=()=>{sc+=.75;ap()};d.querySelector('.zmin').onclick=()=>{sc-=.75;ap()};
- const close=()=>{d.remove();document.body.classList.remove('zlbon')};d.querySelector('.zclose').onclick=close;addEventListener('keydown',function k(e){if(e.key==='Escape'){close();removeEventListener('keydown',k)}})}
-document.addEventListener('click',e=>{if(ANIM)return;const b=e.target.closest('[data-zoom]');if(b){e.preventDefault();openZoom(b.dataset.zoom,b.dataset.alt);return}
- const i=e.target.closest('#stage figure img');if(i){e.preventDefault();openZoom(i.currentSrc||i.src,i.alt)}});
+ v.addEventListener('wheel',e=>{e.preventDefault();sc*=Math.exp(-e.deltaY*(e.ctrlKey?0.01:0.0015));ap()},{passive:false});
+ const close=()=>{d.remove();document.body.classList.remove('zlbon')};d.zclose=close;d.querySelector('.zclose').onclick=close;
+ v.addEventListener('click',e=>{if(e.target===v&&!moved&&sc===1)close()})}
+addEventListener('keydown',e=>{const z=document.querySelector('#zlb');if(!z)return;if(e.key==='Escape'&&z.zclose)z.zclose();else if(e.key==='+'||e.key==='=')z.querySelector('.zplus').click();else if(e.key==='-')z.querySelector('.zmin').click();e.stopImmediatePropagation();e.preventDefault()},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if(b){e.preventDefault();openZoom(b.dataset.zoom,b.dataset.alt);return}
+ if(ANIM)return;const i=e.target.closest('#stage figure img');if(i){e.preventDefault();openZoom(i.currentSrc||i.src,i.alt)}});
 
 }
 </script>
