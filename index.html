@@ -681,6 +681,39 @@ body:not(.part) #stage .apport ul{padding-left:1.15em}
 #stage[data-sid=creuser] table.cmpt td{padding:5px 9px}
 #prevban{position:fixed;left:50%;bottom:62px;transform:translateX(-50%);z-index:50;background:#e8792b;color:#fff;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18);pointer-events:none;white-space:nowrap}
 #rstall.warn{background:#d9381e!important;color:#fff!important}
+#stage .pwname{font-size:clamp(26px,2.6vw,40px);line-height:1.2}
+.askf label{display:block;font-weight:700;margin:6px 0}
+.askf .add{display:flex;gap:8px}.askf input{flex:1;min-width:0}
+.bagbtn{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;border-radius:999px;padding:10px 16px;font-weight:700;background:#fff;border:2px solid var(--line,#cfdce8);box-shadow:0 4px 14px rgba(11,37,64,.18)}
+.bagbtn b{display:inline-block;min-width:1.4em;margin-left:4px;padding:0 6px;border-radius:999px;background:var(--accent,#0ea0dc);color:#fff;font-size:.85em}
+.bagbtn b:empty{display:none}
+.bagbtn.new{animation:bagpulse 1.6s ease-in-out 3}
+@keyframes bagpulse{50%{box-shadow:0 0 0 8px rgba(244,143,189,.45)}}
+@media (prefers-reduced-motion:reduce){.bagbtn.new{animation:none;outline:3px solid #f48fbd}}
+.bagov{position:fixed;inset:0;z-index:70;background:rgba(11,37,64,.45);overflow:auto;padding:12px}
+.bagp{background:#fff;border-radius:16px;padding:16px;max-width:620px;margin:0 auto 60px}
+.bagh{display:flex;justify-content:space-between;align-items:center;gap:10px}.bagh h2{margin:0}
+.bagp h3{margin:16px 0 6px;font-size:1.05em}
+.bsrc{display:block;margin-top:6px;font-size:.85em;opacity:.85}
+.bagat{list-style:none;padding:0;margin:0}.bagat li{display:flex;gap:10px;align-items:flex-start;margin:6px 0}
+.bnote{white-space:pre-wrap;background:var(--soft,#f2f7fb);border-radius:10px;padding:8px 10px}
+.bagwarn{font-weight:700;color:#8a4b00;background:#fff4e0;border-radius:10px;padding:8px 10px}
+.cite{margin:10px 0}.cite label{display:block;margin-bottom:6px}.cite select{width:100%;font-size:16px;padding:10px;border-radius:10px}
+body.anim .bagbtn,body.anim .bagov{display:none!important}
+.cph{padding-left:130px;margin-bottom:70px}
+#stage .atuse{padding-top:10px;padding-bottom:10px}#stage .atuse h2.pwname{margin:4px 0}
+.pwq{margin:4px 0}.lnk{background:none!important;border:0!important;padding:0 4px!important;text-decoration:underline;font-size:inherit;color:inherit;box-shadow:none!important;min-height:0!important}
+.welz .zs{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.welz .zs li{padding:10px 12px;gap:10px;font-size:clamp(14px,1.05vw,18px);line-height:1.3}
+.welz .zs li b{width:34px;height:34px;font-size:18px}
+.welz .zs li:nth-child(4) b{background:var(--or)}.welz .zs li:nth-child(5) b{background:#f48fbd}
+.pwc{display:grid;grid-template-columns:1fr auto;column-gap:18px;align-items:center}
+.pwc>*{grid-column:1}.pwc>.ctl{grid-column:2;grid-row:2/span 3;margin:0;flex-direction:column}
+.pwc>.tbar{margin:4px 0}.pwc>p{margin:2px 0}
+.pwc h2.pwname{font-size:clamp(24px,2.2vw,34px)}.pwc .tag{margin:0}
+.pwc{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(980px,88vw);z-index:45;background:var(--card,#fff);box-shadow:0 18px 60px rgba(11,37,64,.35);padding:22px 28px!important}
+.pwc h2.pwname{font-size:clamp(30px,3vw,46px)}
+#pwov .pwc{position:fixed;left:calc((100vw - min(980px,88vw)) / 2);top:22vh;transform:none!important;animation:none!important;width:min(980px,88vw);box-sizing:border-box;margin:0!important}
 
 </style>
 </head>
@@ -704,6 +737,8 @@ body:not(.part) #stage .apport ul{padding-left:1.15em}
   <button id="fs">Plein écran</button>
   <span class="credit">Application conçue par Amélie Silvert<br>avec l'aide de l'IA</span>
 </div>
+<button id="bagbtn" class="bagbtn" hidden aria-label="Ouvrir mon sac">🎒 Mon sac <b id="bagn"></b></button>
+<div id="bagov" class="bagov" hidden></div>
 <p class="credit cph">Application conçue par Amélie Silvert avec l'aide de l'IA</p>
 <div class="sharetip" id="sharetip" hidden></div>
 <div class="keyhelp" id="keyhelp" hidden><div class="khc"><p id="khnote" class="khnote" hidden></p><b>Raccourcis clavier (écran animatrice)</b><dl>
@@ -3004,7 +3039,7 @@ var qrcode = function() {
 </script>
 <script>
 {
-const APPV="1798562593";
+const APPV="1798563346";
 /* ===================== RÉGLAGES ===================== */
 const LIEN_COURT="";
 /* Laisser vide : le QR code reprend automatiquement l'adresse où la page est publiée (GitHub, Forge…) */
@@ -3142,7 +3177,7 @@ const S=[
 {id:"p39",sidePic:["fin-silencieux.jpg","La cour du lycée vide et silencieuse, quelques élèves seulement derrière les vitres du CDI"],n:39,nav:"§39",lieu:LE,t:"Fin : le lycée silencieux",fin:true,jeanne:"Jeanne suit mieux en classe. Le soir, face à son téléphone, elle se débrouille seule.",gain:"Moins d'interruptions, un cadre clair et le même pour tous.",perte:"Accompagner les usages hors du lycée, travailler l'esprit critique et garder les outils qui aident vraiment à apprendre.",go:"temoins"},
 {id:"p40",sidePic:["fin-connecte.jpg","La cour du lycée : vélos électriques, écrans dans le CDI, élèves sur leurs ordinateurs portables"],n:40,nav:"§40",lieu:LE,t:"Fin : le lycée connecté",fin:true,jeanne:"Jeanne participe davantage en classe. Elle ne sait pas toujours quand poser son téléphone.",gain:"Un retour immédiat sur l'erreur, des outils variés pour créer et coopérer.",perte:"Des repères communs : quand l'écran aide à apprendre, quand il distrait, et quand on déconnecte.",go:"temoins"},
 {id:"temoins",illBelow:true,ill:["temoins.jpg","Au CDI, des enseignants, une CPE, une cheffe d'établissement et un professeur documentaliste échangent autour d'une table"],nav:"§34-37",lieu:LE,t:"Les témoignages",
- txt:["Chaque profil répond à sa question de jury en trois phrases : l'objectif, le mécanisme, une référence.","Tout le monde écrit sa réponse ; un volontaire la lit ensuite à l'oral."],dur:4,
+ txt:["Chaque profil répond à sa question de jury en trois phrases : l'objectif, le mécanisme, une référence.","Tout le monde écrit sa réponse et choisit dans son sac une ressource à citer. Un volontaire lit ensuite la sienne à l'oral : quelle ressource cite-t-il, et pourquoi ?"],dur:4,
  jury:{ens:"§34 · Faut-il du numérique pour capter l'attention de vos élèves ?",doc:"§35 · Vous trouvez Jeanne endormie au CDI. Que faites-vous ?",cpe:"§36 · Un parent conteste le ramassage des téléphones à l'internat. Que lui répondez-vous ?",dir:"§37 · Comment appliquez-vous le portable en pause sans renoncer au numérique pédagogique ?"},
  mod:{type:"wall",id:"jury",q:"Votre réponse au jury, en trois phrases"},go:"qz1"},
 {id:"qz1",noPg:true,nav:"Quiz 1",lieu:LE,t:"Le quiz ultime (1/3)",dur:2,txt:["Trois questions pour garder l'essentiel de la semaine de Jeanne. Répondez sur votre téléphone : la réponse n'apparaît qu'à la fin."],
@@ -3284,7 +3319,7 @@ let flash=null;
 const optItem=o=>o.pw==='cpe'?'charte':(S[IDX[o.go]]||{}).inv||null;
 function checkAward(){if(ANIM)return;const ra=+get('resets','all')||0;let seen=0;try{seen=+localStorage.getItem('w3-reset')||0}catch(e){}
   if(ra>seen){let old=!!seen;if(!old){const pm=get('people',me);let has=false;try{has=['w3-prof','w3-myinv','w3-myaw','w3-notes','w3-jury','w3-mine'].some(k=>localStorage.getItem(k))}catch(e){}old=has&&!(pm&&(+pm.at||0)>ra)}
-    try{localStorage.setItem('w3-reset',String(ra));if(old){['w3-prof','w3-name','w3-myinv','w3-myaw','w3-notes','w3-cnt','w3-jury','w3-mine'].forEach(k=>localStorage.removeItem(k))}}catch(e){}if(old){myProf='';myName='';myInv={};myAw={};notes={};meOpen=false}}
+    try{localStorage.setItem('w3-reset',String(ra));if(old){['w3-prof','w3-name','w3-myinv','w3-myaw','w3-notes','w3-cnt','w3-jury','w3-mine','w3-cite'].forEach(k=>localStorage.removeItem(k))}}catch(e){}if(old){myCite='';bagLastN=-1;bagOpen=false;myProf='';myName='';myInv={};myAw={};notes={};meOpen=false}}
   {const s=S[cur],q=s.qcm,g=game();if(q&&g.rev&&g.rev[q.id]&&isOk(q,liveAns(q.id)[me])&&!myAw['q:'+q.id]){myAw['q:'+q.id]=q.item;myInv[q.item]=true;try{localStorage.setItem('w3-myinv',JSON.stringify(myInv));localStorage.setItem('w3-myaw',JSON.stringify(myAw))}catch(e){}}}
   const st=game(),l=st.last;if(!l||!l.from)return;const vs=S[IDX[l.from]];if(!vs||!vs.vote)return;
   const key=l.from+'>'+l.to+'@'+(st.path||[]).length;if(myAw[key]!==undefined){flash=myAw[key]&&S[cur].id===l.to?myAw[key]:null;return}
@@ -3435,13 +3470,16 @@ function useHTML(s){if(!s.use)return '';const u=atUsed(s),on=s.use.items.filter(
 const PIDX=['ens','doc','cpe','dir'];
 const nUsed=st=>Object.keys(st.pw||{}).filter(k=>st.pw[k]).length;
 const rvOn=s=>!!(game().rev||{})['rv:'+s.id];
+const paroleList=s=>{const a=get('answers','pw'+s.id)||{},t=since('pw'+s.id),st=game(),o=[];for(const k in a){const x=ans(a[k]);const p=PIDX[x.v];if(x.at>t&&p&&!st.pw[p])o.push({k,p,at:x.at,n:((get('people',k)||{}).n||'').trim()})}return o.sort((x,y)=>x.at-y.at)};
+const HIDN=new Set();
 const paroleReq=s=>{const a=get('answers','pw'+s.id)||{},t=since('pw'+s.id),st=game();let best=null;for(const k in a){const x=ans(a[k]);const p=PIDX[x.v];if(x.at>t&&p&&!st.pw[p]&&(!best||x.at<best.at))best={p,at:x.at}}return best};
 const pwHint=s=>{if(!ANIM||!s.vote)return false;const st=game();return !rvOn(s)&&!paroleReq(s)&&nUsed(st)<2&&PIDX.some(p=>!st.pw[p])};
 const canAsk=s=>{const st=game();return !ANIM&&myProf&&!st.pw[myProf]&&nUsed(st)<2&&!rvOn(s)&&!paroleReq(s)};
 function paroleHTML(s){if(!s.vote)return '';const st=game(),r=paroleReq(s),rv=rvOn(s);
   if(rv)return `<p class="won" style="font-weight:700">🔁 Second vote, définitif : ${esc(PROFILS[st.rev['rv:'+s.id]]||'')} a demandé la parole.</p>`;
-  if(r){const left=Math.max(0,30-Math.round((Date.now()-r.at)/1000));return `<section class="mod atuse"><p class="tag">⚡ Pouvoir</p><h2>Un membre du profil ${esc(PROFILS[r.p])} demande la parole !</h2><p>30 secondes pour convaincre le groupe, puis ${voteFor(s)&&!voteOpenAll(s)?'les votants revotent':'tout le monde revote'}.</p><div class="tbar"><i style="animation-delay:-${30-left}s"></i></div>${ANIM?`<div class="ctl"><button class="main" id="bRevote" data-p="${r.p}">Lancer le second vote</button><button id="bRefuse">Ignorer</button></div>`:''}</section>`}
-  if(canAsk(s))return `<div class="ctl"><button class="main" data-ans="${PIDX.indexOf(myProf)}" data-pid="pw${s.id}">⚡ Je demande la parole</button><span class="note2">Une seule fois dans l'histoire : 30 secondes pour convaincre, puis ${voteFor(s)&&!voteOpenAll(s)?'les votants revotent':'on revote'}.</span></div>`;
+  if(r){const left=Math.max(0,30-Math.round((Date.now()-r.at)/1000));const L=paroleList(s),f=L[0]||{},nm=f.n&&!HIDN.has(f.k)?f.n:'';return `<section class="mod atuse${ANIM?' pwc':''}"><p class="tag">⚡ Pouvoir : je demande la parole</p><h2 class="pwname">${ANIM?(nm?`${esc(nm)}, ${esc(PROFILS[r.p])}, demande la parole !`:`Un membre du profil ${esc(PROFILS[r.p])} demande la parole !`):(f.k===me?'Vous avez la parole !':`${nm?esc(nm)+', ':''}${esc(PROFILS[r.p])}, demande la parole.`)}</h2>${ANIM&&(f.n||L.length>1)?`<p class="msg pwq">${L.length>1?`Ensuite, dans l'ordre d'arrivée : ${L.slice(1).map(x=>esc((x.n&&!HIDN.has(x.k)?x.n+', ':'')+PROFILS[x.p])).join(' ; ')}. `:''}${f.n?`<button class="lnk" data-hidn="${esc(f.k)}">${HIDN.has(f.k)?'Afficher le nom':'Masquer le nom'}</button>`:''}</p>`:''}${ANIM&&L.length>1?'':`<p>30 secondes pour convaincre le groupe, puis ${voteFor(s)&&!voteOpenAll(s)?'les votants revotent':'tout le monde revote'}.</p>`}<div class="tbar"><i style="animation-delay:-${30-left}s"></i></div>${ANIM?`<div class="ctl"><button class="main" id="bRevote" data-p="${r.p}">Lancer le second vote</button><button id="bRefuse">Ignorer</button></div>`:''}</section>`}
+  if(canAsk(s)&&!myName)return `<form class="askf" id="askf"><label for="askn">⚡ Pour demander la parole, indiquez votre prénom ou un surnom (un surnom suffit) :</label><div class="add"><input id="askn" maxlength="30" autocomplete="off" placeholder="Prénom ou surnom"><button class="main">Je demande la parole</button></div><span class="note2">Une seule fois par profil, deux fois au plus dans la séance : 30 secondes pour convaincre, puis ${voteFor(s)&&!voteOpenAll(s)?'les votants revotent':'on revote'}.</span></form>`;
+  if(canAsk(s))return `<div class="ctl"><button class="main" data-ans="${PIDX.indexOf(myProf)}" data-pid="pw${s.id}">⚡ Je demande la parole</button><span class="note2">Une seule fois par profil, deux fois au plus dans la séance : 30 secondes pour convaincre, puis ${voteFor(s)&&!voteOpenAll(s)?'les votants revotent':'on revote'}.</span></div>`;
   return ''}
 function startRevote(p){const s=S[cur];const st=game();st.pw=Object.assign({},st.pw||{});st.pw[p]=true;st.rev=Object.assign({},st.rev||{});st.rev['rv:'+s.id]=p;saveGame(st);req('/resets/v'+s.id,'PUT',{'.sv':'timestamp'})}
 function refuseParole(){const s=S[cur];req('/resets/pw'+s.id,'PUT',{'.sv':'timestamp'})}
@@ -3516,7 +3554,7 @@ function wallHTML(m){const its=items(m).sort((a,b)=>nVotes(b[0])-nVotes(a[0])||(
 function modHTML(s){const m=s.mod;let h=`<section class="mod" aria-live="polite">`;if(ANIM&&s.vidR&&s.yt)h+=videoHTML(s);
   if(s.profil)h+=profilHTML();
   if(s.jury){h+=ANIM?`<div class="apport" style="background:var(--soft);border-radius:14px;padding:12px 16px"><ul style="margin:0;padding-left:18px">${Object.keys(PROFILS).map(k=>`<li><b>${esc(PROFILS[k])}</b> ${esc(s.jury[k])}</li>`).join('')}</ul></div>`
-    :`<p class="tag">Votre question de jury</p><h2>${esc(myProf?s.jury[myProf]:'Choisissez votre profil en haut de l\'écran pour voir votre question.')}</h2>`}
+    :`<p class="tag">Votre question de jury</p><h2>${esc(myProf?s.jury[myProf]:'Choisissez votre profil en haut de l\'écran pour voir votre question.')}</h2>`+citeHTML()}
   if(m.type==='poll'){const{a}=counts(m.id,m.o.length),my=a[me];h+=`<p class="tag">${s.profil?'La grande question':'Sondage'}</p><h2>${esc(m.q)}</h2>`;
     if(!ANIM)h+=`<div class="choice">${m.o.map((o,i)=>`<button data-ans="${i}" data-pid="${m.id}" aria-pressed="${my===i}">${esc(o)}</button>`).join('')}</div>`;
     if(!ANIM&&m.txtOpt!==undefined&&my===m.txtOpt)h+=`<form class="add" id="add"><input id="inp" maxlength="140" placeholder="Qu'avez-vous vu de bizarre ?" aria-label="Ce que vous avez vu" autocomplete="off"><button id="send" disabled>Envoyer ➤</button></form>`;
@@ -3590,6 +3628,28 @@ function allLinks(){const L=[];S.forEach(s=>(s.links||[]).forEach(l=>{if(!L.some
   if(S[cur]&&S[cur].res&&(ANIM||get('now')===cur))L.unshift(["Le livre dont Jeanne est l'héroïne","https://silverteacher.github.io/webinaire3/livre-jeanne.html"],["Le livre dont Jeanne est l'héroïne (PDF)","https://silverteacher.github.io/webinaire3/livre-jeanne.pdf"]);return L}
 const absURL=u=>{try{return new URL(u,location.href).href}catch(e){return u}};
 const jAns=()=>{try{return localStorage.getItem('w3-jury')||''}catch(e){return ''}};
+/* le sac : cartes du chemin du groupe, avec leur source */
+const RCSRC={p11:["Tricot et Chesné, rapport de synthèse du Cnesco, 2020","https://www.cnesco.fr/wp-content/uploads/2024/07/Cnesco_Numerique_Tricot__Chesne_Rapport_synthese.pdf"],ludif:["Tricot et Chesné, Cnesco, 2020, p. 9 et 40","https://www.cnesco.fr/wp-content/uploads/2024/07/Cnesco_Numerique_Tricot__Chesne_Rapport_synthese.pdf"],p27:["Commission Enfants et écrans, 2024","https://www.vie-publique.fr/node/293978"],p42:["Pistes issues de l'enquête de La Brèche (2026), un reportage et non une étude","https://journal-labreche.fr/des-etablissements-resistent-a-pronote-lappli-de-lhyperconnexion-scolaire/"]};
+RCSRC.p43=RCSRC.p42;RCSRC.p44=RCSRC.p42;
+function bagCards(){const st=game(),seen=new Set(),o=[];S.forEach(s=>{if(s.rc&&(st.path.includes(s.id)||s===S[cur])&&!seen.has(s.rc)){seen.add(s.rc);const r=RCSRC[s.id]||[];o.push({t:s.rc,src:r[0]||'',url:r[1]||''})}});return o}
+const myAtouts=()=>Object.keys(ITEMS).filter(k=>myInv[k]).map(k=>({t:ITEMS[k]+' : '+BAG[k],src:'',url:''}));
+const citeList=()=>bagCards().concat(myAtouts());
+let myCite='';try{myCite=localStorage.getItem('w3-cite')||''}catch(e){}
+let bagOpen=false,bagLastN=-1,bagNew=false;
+function bagPanel(){const c=bagCards(),at=Object.keys(ITEMS).filter(k=>myInv[k]),nt=Object.values(notes).filter(x=>x&&x.trim());
+  return `<div class="bagp" role="dialog" aria-label="Mon sac"><div class="bagh"><h2>🎒 Mon sac</h2><button id="bagx">Fermer</button></div>
+  <p class="msg">Les cartes ressources gagnées par le groupe s'y rangent. Aux témoignages, vous en citerez une ; à la fin, vous repartez avec.</p>
+  <h3>Cartes ressources (${c.length})</h3>${c.length?c.map(x=>`<div class="rcard"><b>${esc(x.t)}</b>${x.src?`<small class="bsrc">Source : ${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a>`:esc(x.src)}</small>`:''}</div>`).join(''):'<p class="msg">Aucune carte pour l\'instant : elles arrivent au fil de l\'histoire.</p>'}
+  <h3>Mes atouts (${at.length})</h3>${at.length?`<ul class="bagat">${at.map(k=>`<li>${ico(k,'md')}<div><b>${esc(ITEMS[k])}</b><br>${esc(BAG[k])}</div></li>`).join('')}</ul>`:'<p class="msg">Pas encore d\'atout.</p>'}
+  ${myCite?`<h3>La ressource que je cite</h3><div class="rcard" style="border-style:solid">${esc(myCite)}</div>`:''}
+  ${nt.length?`<h3>Mes notes</h3>${nt.map(x=>`<p class="bnote">${esc(x)}</p>`).join('')}`:''}
+  <div class="ctl2"><button class="main" id="bCopy">📋 Copier mon sac (cartes, liens, notes)</button><button id="bBag">🖼️ Enregistrer mes atouts en image</button><p class="msg" id="copied"></p></div>
+  <p class="bagwarn">⚠ Enregistrez votre sac avant de quitter : il est gardé sur ce téléphone et sera effacé à la prochaine séance.</p></div>`}
+function bagUI(){const btn=$('#bagbtn'),ov=$('#bagov');if(!btn||!ov)return;if(ANIM||S[cur].wait){btn.hidden=true;ov.hidden=true;return}
+  const n=bagCards().length;if(bagLastN>=0&&n>bagLastN){bagNew=true;msg('📥 Nouvelle carte dans votre sac')}bagLastN=n;
+  btn.hidden=false;btn.classList.toggle('new',bagNew);$('#bagn').textContent=n?String(n):'';
+  if(bagOpen){const keep=ov.querySelector('.bagp')&&ov.dataset.k===String(n)+myCite;if(!keep){ov.innerHTML=bagPanel();ov.dataset.k=String(n)+myCite}ov.hidden=false}else{ov.hidden=true;ov.innerHTML='';ov.dataset.k=''}}
+function citeHTML(){if(ANIM)return '';const L=citeList();return `<div class="cite"><label for="cite"><b>📚 La ressource que je cite</b> (choisie dans mon sac)</label><select id="cite"><option value="">Choisir une ressource…</option>${L.map(x=>{const v=x.t+(x.src?' ('+x.src+')':'');return `<option ${v===myCite?'selected':''}>${esc(v)}</option>`}).join('')}</select></div>`}
 function recapText(){const st=game();const rcs=S.filter(s=>s.rc&&st.path.includes(s.id)).map(s=>s.rc);
   const fin=S.find(s=>s.fin&&st.path.includes(s.id));
   return ["Webinaire 3 · Le labo de l'attention","Moins d'écrans garantissent-ils plus d'attention, de motivation, d'engagement et de bien-être ?","",
@@ -3598,7 +3658,7 @@ function recapText(){const st=game();const rcs=S.filter(s=>s.rc&&st.path.include
   lycList().length?"LE LYCÉE QUE NOUS AVONS CONSTRUIT\n"+lycList().map(x=>"- "+x).join("\n"):"","",
   "CE QUE DIT LA RECHERCHE, CE QUE DIT LE CADRE\n"+S.filter(s=>s.apport&&st.path.includes(s.id)).map(s=>s.apport.map(x=>"- "+x).join("\n")).join("\n"),"",
   myProf&&S[IDX.temoins]?"MA QUESTION DE JURY\n"+S[IDX.temoins].jury[myProf].replace(/^§\d+ · /,'')+(jAns()?"\nMa réponse : "+jAns():""):"","",
-  rcs.length?"MES CARTES RESSOURCES\n"+rcs.map(r=>"- "+r).join("\n"):"",
+  (myCite?"LA RESSOURCE QUE JE CITE\n- "+myCite+"\n\n":"")+(rcs.length?"MES CARTES RESSOURCES\n"+bagCards().map(x=>"- "+x.t+(x.src?" Source : "+x.src+(x.url?" "+x.url:""):"")).join("\n")+"\n":""),
   Object.keys(myInv).filter(k=>ITEMS[k]).length?"\nMES ATOUTS\n"+Object.keys(myInv).filter(k=>ITEMS[k]).map(k=>"- "+ITEMS[k]).join("\n"):"",
   Object.keys(notes).length?"\nMES NOTES\n"+S.filter(s=>s.notes&&notes[s.notes.id]).map(s=>(s.notes.id==='n32'?"« Être et avoir », ce qu'ils apprennent : ":"")+notes[s.notes.id].trim()).join("\n"):"","","À FAIRE DANS LES JOURS QUI VIENNENT","Rejouer au memory du labo : "+absURL(MEMORY_URL),"",
   ...(bookOn()?["LE LIVRE DE JEANNE",...BOOK.map(resText),""]:[]),...RES.flatMap(([h,l])=>[h.toUpperCase(),...l.map(resText),""])].filter((x,i,arr)=>x!==""||arr[i-1]!=="").join("\n")}
@@ -3607,14 +3667,14 @@ async function copyRecap(){const t=recapText();let ok=false;try{await navigator.
   const m=$('#copied');if(m)m.textContent=ok?'Copié ! Collez-le dans vos notes ou un mail.':'Copie impossible ici : faites une capture d\'écran de cette page.'}
 function resHTML(){const st=game();const rcs=S.filter(s=>s.rc&&st.path.includes(s.id)).map(s=>s.rc);const L=allLinks();
   const mem=`<div class="rcard" style="border-style:solid"><small>Pour fixer ce que vous avez appris</small>Rejouez au memory du labo dans les jours qui suivent : se tester à distance de la formation renforce la mémoire.<div style="margin-top:10px"><a class="membtn" href="${esc(MEMORY_URL)}" target="_blank" rel="noopener">Jouer au memory</a></div></div>`;
-  const bag=bagHTML();const cp=`<div class="ctl2"><button class="main" id="bCopy">📋 Copier tous les liens et infos</button><p class="msg" id="copied"></p></div>`;
+  const bag=bagHTML();const cp=`<div class="ctl2"><button class="main" id="bCopy">📋 Copier tous les liens et infos</button><p class="msg" id="copied"></p></div>${ANIM?'':'<p class="bagwarn">⚠ Enregistrez votre sac avant de quitter (copie ou image) : il est gardé sur ce téléphone et sera effacé à la prochaine séance.</p>'}`;
   return `<section class="scene"><p class="kick">Pour aller plus loin</p><h1>Vos cartes ressources</h1>${bag}${cp}${mem}${rcs.length?rcs.map(r=>`<div class="rcard">${esc(r)}</div>`).join(''):'<p class="msg">Aucune carte pour l\'instant.</p>'}
   <div class="path">Votre chemin : ${st.path.map(p=>`<span>${esc(S[IDX[p]]?S[IDX[p]].nav:p)}</span>`).join('')}</div></section>
   <section class="mod"><p class="tag">Ressources</p><h2>Les sources</h2>${bookOn()?`<h3 class="resh">Le livre de Jeanne</h3><ul class="resl">${BOOK.map(resLine).join('')}</ul>`:''}${RES.map(([h,l])=>`<h3 class="resh">${esc(h)}</h3><ul class="resl">${l.map(resLine).join('')}</ul>`).join('')}
   ${ANIM?`<div class="ctl"><button id="bNew" class="${armed==='new'?'warn':''}">${armed==='new'?'Confirmer : remettre le jeu à zéro':'Nouvelle partie'}</button></div>`:''}</section>`}
 function waitHTML(){if(ANIM&&!revd('hello:accueil'))return `<section class="hero"><div class="herot"><p class="herok">Bienvenue dans le webinaire 3</p><h1>La formation dont vous êtes le héros</h1><p class="heros">Numérique raisonné : comment on fait, concrètement ?</p><div class="heroqr"><canvas id="qrbig" aria-label="QR code pour rejoindre l'appli"></canvas><span>Scannez pour rejoindre l'aventure</span></div><div class="ctl"><button class="main" id="bHello">Commencer</button><span class="note2">Touche →</span></div></div><figure class="herop"><img src="livre-heros.jpg" alt="Un livre ouvert d'où naît une plante, entre un profil humain et des circuits lumineux"><figcaption>Image générée par IA</figcaption></figure></section>`;
-  return ANIM?`<section class="welz"><div class="zh"><h1>Comment ça marche ?</h1></div><div class="wq"><p class="wqq">Moins d'écrans garantissent-ils plus d'attention, de motivation, d'engagement et de bien-être ?</p></div><figure class="pic zp"><img src="${esc(IMG_BUS)}" alt="Jeanne, élève de seconde, sur son téléphone dans le bus"><figcaption class="msg">Voici Jeanne. Vous allez vivre sa semaine et, avec vos votes, construire le lycée de demain, le sien. Les scènes de Jeanne sont illustrées par des images générées par IA.</figcaption></figure><div class="mod qrpage zq"><canvas id="qrbig" aria-label="QR code pour rejoindre l'appli"></canvas><strong class="qrt">Scannez-moi</strong></div><ol class="wsteps zs"><li><b>1</b><span><strong>Scannez le QR code</strong> avec votre téléphone.</span></li><li><b>2</b><span><strong>Choisissez votre profil</strong> : enseignant, professeur documentaliste, CPE ou personnel de direction.</span></li><li><b>3</b><span><strong>Votez à chaque embranchement</strong> : le groupe décide de la suite de l'histoire.</span></li></ol></section>`
-  :`<section class="solo"><div class="txtcard waitcard"><p class="kick">Webinaire 3 · Le labo de l'attention</p><div class="okc" aria-hidden="true">✓</div><h1>Bienvenue, vous êtes connecté·e !</h1><p>L'aventure commence bientôt : le premier paragraphe apparaîtra ici automatiquement. Gardez cette page ouverte. Avec vos votes, vous construisez le lycée de demain, celui de Jeanne. Les scènes de Jeanne sont illustrées par des images générées par IA.</p></div></section>`}
+  return ANIM?`<section class="welz"><div class="zh"><h1>Comment ça marche ?</h1></div><div class="wq"><p class="wqq">Moins d'écrans garantissent-ils plus d'attention, de motivation, d'engagement et de bien-être ?</p></div><figure class="pic zp"><img src="${esc(IMG_BUS)}" alt="Jeanne, élève de seconde, sur son téléphone dans le bus"><figcaption class="msg">Voici Jeanne. Vous allez vivre sa semaine et, avec vos votes, construire le lycée de demain, le sien. Les scènes de Jeanne sont illustrées par des images générées par IA.</figcaption></figure><div class="mod qrpage zq"><canvas id="qrbig" aria-label="QR code pour rejoindre l'appli"></canvas><strong class="qrt">Scannez-moi</strong></div><ol class="wsteps zs"><li><b>1</b><span><strong>Scannez le QR code</strong> avec votre téléphone.</span></li><li><b>2</b><span><strong>Choisissez votre profil.</strong></span></li><li><b>3</b><span><strong>Votez</strong> : le groupe décide de la suite de l'histoire.</span></li><li><b>⚡</b><span><strong>Pas d'accord ?</strong> « Je demande la parole » : 30 s pour convaincre, puis on revote. Une fois par profil, deux au plus.</span></li><li><b>🎒</b><span><strong>Votre sac</strong> garde les cartes ressources : vous en citerez une aux témoignages.</span></li></ol></section>`
+  :`<section class="solo"><div class="txtcard waitcard"><p class="kick">Webinaire 3 · Le labo de l'attention</p><div class="okc" aria-hidden="true">✓</div><h1>Bienvenue, vous êtes connecté·e !</h1><p>L'aventure commence bientôt : le premier paragraphe apparaîtra ici automatiquement. Gardez cette page ouverte. Avec vos votes, vous construisez le lycée de demain, celui de Jeanne. Les scènes de Jeanne sont illustrées par des images générées par IA.</p><p><b>⚡ Pas d'accord avec un vote ?</b> Touchez « Je demande la parole » : 30 secondes pour convaincre, puis on revote. Une fois par profil, deux fois au plus dans la séance.</p><p><b>🎒 Votre sac</b> (bouton en bas à gauche) range les cartes ressources gagnées : vous en citerez une aux témoignages, et vous repartez avec.</p></div></section>`}
 
 let lastKey='';
 let lastH='',rTimer=null,touching=0;
@@ -3633,7 +3693,7 @@ function render0(){clearTimeout(rTimer);rTimer=null;const s=S[cur];checkAward();
   $('#pos').textContent=ANIM?`${s.lieu}`:'';
   $('#pv').disabled=cur===0;$('#nx').hidden=!!s.end;
   /* garder la saisie en cours */
-  const ae=document.activeElement,keepId=ae&&(ae.id==='inp'||ae.id==='iname'||ae.id==='xnames'||ae.id==='ntxt')?ae.id:null,keepV=keepId?ae.value:null;
+  const ae=document.activeElement,keepId=ae&&(ae.id==='inp'||ae.id==='askn'||ae.id==='iname'||ae.id==='xnames'||ae.id==='ntxt')?ae.id:null,keepV=keepId?ae.value:null;
   let h;
   if(s.wait)h=waitHTML();
   else if(s.memory)h=sceneHTML(s)+memoryHTML(s);
@@ -3684,6 +3744,9 @@ function prev(){if(pgPrev())return;if(PREV){if(stageBack(S[cur]))return;if(cur>0
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tma){if(ANIM&&!PREV)tmAct(b.closest('.tmr').dataset.tm,b.dataset.tma);return}
   if(b.dataset.ans!==undefined){if(S[cur].vote&&b.dataset.pid==='v'+S[cur].id&&!canVote(S[cur]))return;answer(b.dataset.pid,+b.dataset.ans);setIn(['answers',b.dataset.pid,me],{v:+b.dataset.ans,at:Date.now()});render();return}
+  if(b.id==='bagbtn'){bagOpen=!bagOpen;bagNew=false;bagUI();return}
+  if(b.id==='bagx'){bagOpen=false;bagUI();return}
+  if(b.dataset.hidn){HIDN.has(b.dataset.hidn)?HIDN.delete(b.dataset.hidn):HIDN.add(b.dataset.hidn);render();return}
   if(b.dataset.poll!==undefined){animCount(b.dataset.pid,+b.dataset.poll,+b.dataset.d);return}
   if(b.dataset.choose!==undefined){choose(+b.dataset.choose);return}
   if(b.dataset.pts){addPts(b.dataset.pts,+b.dataset.d);return}
@@ -3699,8 +3762,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(id==='dlqr'){const c=document.createElement('canvas');drawQR(c,800);const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='qr-webinaire-3.png';document.body.appendChild(a);a.click();a.remove()}
 });
 document.addEventListener('submit',async e=>{e.preventDefault();if(e.target.id==='cntf'){const v=parseInt($('#cnt').value,10);if(!isNaN(v)){try{localStorage.setItem('w3-cnt',String(v))}catch(_){}render()}return}
+  if(e.target.id==='askf'){const v=$('#askn').value.trim().slice(0,30);if(!v){$('#askn').focus();return}myName=v;try{localStorage.setItem('w3-name',myName)}catch(x){}await req(`/people/${me}`,'PUT',{p:myProf||'',n:myName,at:{'.sv':'timestamp'}});setIn(['people',me],{p:myProf||'',n:myName,at:Date.now()});const s=S[cur];const pid='pw'+s.id,v2=PIDX.indexOf(myProf);answer(pid,v2);setIn(['answers',pid,me],{v:v2,at:Date.now()});render();return}
   if(e.target.id==='fname'){myName=$('#iname').value.trim().slice(0,30);try{localStorage.setItem('w3-name',myName)}catch(x){}req(`/people/${me}`,'PUT',{p:myProf||'',n:myName,at:{'.sv':'timestamp'}});$('#iname').blur();render();msg('Merci !');return}
   if(e.target.id==='add'){const v=$('#inp').value.trim();const m=S[cur].mod;if(!v||!m)return;if(m.id==='jury'){try{localStorage.setItem('w3-jury',v)}catch(x){}}const ok=await addItem(m.id,v.slice(0,280));if(ok){$('#inp').value='';$('#send').disabled=true;msg('Merci, c\'est envoyé !')}}});
+document.addEventListener('change',e=>{if(e.target.id==='cite'){myCite=e.target.value;try{localStorage.setItem('w3-cite',myCite)}catch(x){}msg(myCite?'Ressource rangée dans votre sac.':'')}});
 document.addEventListener('input',e=>{if(e.target.id==='inp')$('#send').disabled=!e.target.value.trim();if(e.target.id==='xnames'){try{localStorage.setItem('w3-names',e.target.value)}catch(x){}}if(e.target.id==='ntxt'){const k=e.target.dataset.nid,v=e.target.value;if(v.trim())notes[k]=v;else delete notes[k];try{localStorage.setItem('w3-notes',JSON.stringify(notes))}catch(x){}const m=$('#nmsg2');if(m)m.textContent='Enregistré sur ce téléphone.'}});
 /* le memory (dans l'iframe) signale la fin de la partie */
 window.addEventListener('message',e=>{const d=e.data;if(!d||d.type!=='labo-memory-done')return;req(`/memdone/${me}`,'PUT',{n:myName||'',tries:+d.tries||0,s:+d.s||0,at:{'.sv':'timestamp'}})});
@@ -3774,7 +3839,7 @@ function fitStage(){const st=$('#stage');if(!st)return;{const b=st.querySelector
  let lo=base,hi=Math.max(base,Math.min(40,innerHeight/21));for(let i=0;i<8;i++){const mid=(lo+hi)/2;sc.style.setProperty('--fs',mid+'px');if(need()<=H*0.96)lo=mid;else hi=mid}
  sc.style.setProperty('--fs',lo+'px')}
 function nbspFix(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode&&/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(n.parentNode.nodeName)?2:1});let n;while(n=w.nextNode()){const t=n.nodeValue;if(!/[:;?!»«]/.test(t))continue;const u=t.replace(/[ \u00A0]+([;?!])/g,'\u202F$1').replace(/[ ]+([:»])/g,'\u00A0$1').replace(/«[ ]+/g,'«\u00A0');if(u!==t)n.nodeValue=u}}
-{const _r=render;render=function(){try{const s=S[cur];if(s.defi&&s.defi.pre){const D=s.defi;if(!D._post)D._post={t:D.t,txt:D.txt,img:D.img,ph:D.ph,sub:D.sub,imgR:D.imgR};Object.assign(D,revd('cl:'+s.id)?D._post:D.pre)}}catch(e){}STCH=false;_r.apply(this,arguments);try{markDocs();nbspFix(document.body);const sk=cur+'|'+innerWidth+'x'+innerHeight;if(!STCH&&sk===STKEY)return;if(sk===STKEY&&[...document.querySelectorAll('#stage img')].some(i=>!i.complete))return;STKEY=sk;$('#stage')&&($('#stage').dataset.sid=S[cur].id,$('#stage').style.zoom='',$('#stage').classList.toggle('br3',!!(S[cur].breath&&revd('br2:'+S[cur].id))),$('#stage').classList.toggle('zw',!!$('#stage>.mod.waitwall')||!!(S[cur].wallFirst&&$('#stage .scene.zoomin')&&$('#stage #bRevW,#stage .wl'))));fitStage();paginate();autoZoom()}catch(e){console.error(e)}};addEventListener('resize',()=>{try{$('#stage')&&($('#stage').style.zoom='');fitStage();paginate(true);autoZoom()}catch(e){}})}
+{const _r=render;render=function(){try{const s=S[cur];if(s.defi&&s.defi.pre){const D=s.defi;if(!D._post)D._post={t:D.t,txt:D.txt,img:D.img,ph:D.ph,sub:D.sub,imgR:D.imgR};Object.assign(D,revd('cl:'+s.id)?D._post:D.pre)}}catch(e){}STCH=false;_r.apply(this,arguments);try{markDocs();nbspFix(document.body);const sk=cur+'|'+innerWidth+'x'+innerHeight;if(!STCH&&sk===STKEY)return;if(sk===STKEY&&[...document.querySelectorAll('#stage img')].some(i=>!i.complete))return;STKEY=sk;$('#stage')&&($('#stage').dataset.sid=S[cur].id,$('#stage').style.zoom='',$('#stage').classList.toggle('br3',!!(S[cur].breath&&revd('br2:'+S[cur].id))),$('#stage').classList.toggle('zw',!!$('#stage>.mod.waitwall')||!!(S[cur].wallFirst&&$('#stage .scene.zoomin')&&$('#stage #bRevW,#stage .wl'))));try{bagUI()}catch(e){}try{let ov=$('#pwov');if(!ov){ov=document.createElement('div');ov.id='pwov';document.body.appendChild(ov)}const p=$('#stage .pwc');if(p){ov.innerHTML='';ov.appendChild(p)}else if(!(ANIM&&S[cur].vote&&paroleReq(S[cur])&&!rvOn(S[cur])))ov.innerHTML=''}catch(e){}fitStage();paginate();autoZoom()}catch(e){console.error(e)}};addEventListener('resize',()=>{try{$('#stage')&&($('#stage').style.zoom='');fitStage();paginate(true);autoZoom()}catch(e){}})}
 {let t=0;document.addEventListener('load',e=>{if(e.target.tagName==='IMG'&&e.target.closest('#stage')){clearTimeout(t);t=setTimeout(()=>{try{fitStage();paginate();autoZoom()}catch(_){}},60)}},true)}
 
 const ZDOCS=['charte-art13.png','sketchnote-credulite.jpg','guilleray-comprehension.png','guilleray-cerveau-predictif.png','apprendre-a.png','sift-lecture-laterale.jpg','jfk-1973.jpg','jfk-defi.jpg'];
