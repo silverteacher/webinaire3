@@ -391,6 +391,14 @@ body:not(.part) #stage>.scene,body:not(.part) #stage>.mod{padding:14px 20px}
 body:not(.part) #stage .lks{gap:4px}
 body:not(.part) .g{grid-template-columns:auto 48px auto;gap:4px}body:not(.part) .gg{gap:10px;flex-wrap:nowrap}body:not(.part) .sheet{flex-wrap:nowrap;overflow:hidden}body:not(.part) #stage .bars{gap:4px}body:not(.part) #stage .mod h2{margin-bottom:0}
 }
+/* accueil plus compact : la barre du bas reste visible */
+#stage .welz .zh{align-self:center}
+#stage .welz .zp img{height:clamp(160px,calc(100vh - 480px),480px)!important}
+#stage .welz .zq canvas{width:clamp(150px,calc(100vh - 560px),300px)!important;height:auto!important}
+#stage .welz .zs{margin-right:60px}
+/* la barre de commandes reste toujours visible en bas de l'écran animatrice */
+body:not(.part) .foot{position:sticky;bottom:0;z-index:20}
+#stage.vd>.mod video{max-height:calc(100vh - 470px)!important}
 
 </style>
 </head>
@@ -3260,7 +3268,7 @@ function resHTML(){const st=game();const rcs=S.filter(s=>s.rc&&st.path.includes(
   <div class="path">Votre chemin : ${st.path.map(p=>`<span>${esc(S[IDX[p]]?S[IDX[p]].nav:p)}</span>`).join('')}</div></section>
   <section class="mod"><p class="tag">Ressources</p><h2>Les sources</h2>${bookOn()?`<h3 class="resh">Le livre de Jeanne</h3><ul class="resl">${BOOK.map(resLine).join('')}</ul>`:''}${RES.map(([h,l])=>`<h3 class="resh">${esc(h)}</h3><ul class="resl">${l.map(resLine).join('')}</ul>`).join('')}
   ${ANIM?`<div class="ctl"><button id="bNew" class="${armed==='new'?'warn':''}">${armed==='new'?'Confirmer : remettre le jeu à zéro':'Nouvelle partie'}</button></div>`:''}</section>`}
-function waitHTML(){return ANIM?`<section class="welz"><div class="zh"><h1>Bienvenue !</h1></div><div class="wq"><p class="wqq">Moins d'écrans garantissent-ils plus d'attention, de motivation, d'engagement et de bien-être ?</p><p class="wqs">Une formation dont vous êtes le héros.</p></div><figure class="pic zp"><img src="${esc(IMG_BUS)}" alt="Jeanne, élève de seconde, sur son téléphone dans le bus"><figcaption class="msg">Voici Jeanne. Vous allez vivre sa journée et, avec vos votes, construire le lycée de demain, le sien. Les scènes de Jeanne sont illustrées par des images générées par IA.</figcaption></figure><div class="mod qrpage zq"><canvas id="qrbig" aria-label="QR code pour rejoindre l'appli"></canvas><strong class="qrt">Scannez-moi</strong></div><ol class="wsteps zs"><li><b>1</b><span><strong>Scannez le QR code</strong> avec votre téléphone.</span></li><li><b>2</b><span><strong>Choisissez votre profil</strong> : enseignant, professeur documentaliste, CPE ou personnel de direction.</span></li><li><b>3</b><span><strong>Votez à chaque embranchement</strong> : le groupe décide de la suite de l'histoire.</span></li></ol></section>`
+function waitHTML(){return ANIM?`<section class="welz"><div class="zh"><h1>Bienvenue !</h1></div><div class="wq"><p class="wqq">Moins d'écrans garantissent-ils plus d'attention, de motivation, d'engagement et de bien-être ?</p><p class="wqs">Une formation dont vous êtes le héros.</p></div><figure class="pic zp"><img src="${esc(IMG_BUS)}" alt="Jeanne, élève de seconde, sur son téléphone dans le bus"><figcaption class="msg">Voici Jeanne. Vous allez vivre sa semaine et, avec vos votes, construire le lycée de demain, le sien. Les scènes de Jeanne sont illustrées par des images générées par IA.</figcaption></figure><div class="mod qrpage zq"><canvas id="qrbig" aria-label="QR code pour rejoindre l'appli"></canvas><strong class="qrt">Scannez-moi</strong></div><ol class="wsteps zs"><li><b>1</b><span><strong>Scannez le QR code</strong> avec votre téléphone.</span></li><li><b>2</b><span><strong>Choisissez votre profil</strong> : enseignant, professeur documentaliste, CPE ou personnel de direction.</span></li><li><b>3</b><span><strong>Votez à chaque embranchement</strong> : le groupe décide de la suite de l'histoire.</span></li></ol></section>`
   :`<section class="solo"><div class="txtcard waitcard"><p class="kick">Webinaire 3 · Le labo de l'attention</p><div class="okc" aria-hidden="true">✓</div><h1>Bienvenue, vous êtes connecté·e !</h1><p>L'aventure commence bientôt : le premier paragraphe apparaîtra ici automatiquement. Gardez cette page ouverte. Avec vos votes, vous construisez le lycée de demain, celui de Jeanne. Les scènes de Jeanne sont illustrées par des images générées par IA.</p></div></section>`}
 
 let lastKey='';
