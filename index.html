@@ -330,6 +330,35 @@ main:has(.welz){padding-right:max(3vw,16px)}
 #stage .welz .wqs{margin:8px 0 0;font-size:clamp(15px,1.2vw,19px);color:var(--mut)}
 #stage .welz .wq{align-self:center}
 #stage .welz .zp img{width:100%!important;max-width:none!important;max-height:none!important;height:clamp(180px,calc(100vh - 500px),520px)!important;object-fit:cover;margin:0!important}
+/* écran de scène : récit et image de même hauteur, bouton en bas à droite, sans consigne */
+#stage.sc{align-items:stretch}
+#stage.sc>.mod{justify-content:space-between}
+#stage.sc>.mod .pic{margin:0}
+#stage.sc>.mod .ctl{margin-top:auto}
+/* écran de vote après la scène : le récit n'est pas répété ; bandeau de titre puis vote sur toute la largeur */
+#stage.vt{grid-template-columns:minmax(0,1fr);gap:16px}
+#stage.vt>.scene{padding:14px 26px;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
+#stage.vt>.scene h1{font-size:clamp(24px,2.2vw,36px);margin:0}
+#stage.vt>.scene .kick{flex-basis:100%;margin:0}
+#stage.vt>.mod .profs,#stage.vt>.mod .pcounts{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#stage.vt>.mod .pts{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#stage.sc>.mod .pic{flex:1;display:flex;flex-direction:column;min-height:0}
+#stage.sc>.mod .pic img{flex:1;width:100%!important;max-width:none!important;max-height:calc(100vh - 330px)!important;height:100%;object-fit:cover}
+#stage.sc>.mod .pic figcaption,.pic figcaption{padding:4px 10px 6px}
+#stage.vt>.mod{gap:10px;padding-block:18px}
+#stage.vt .bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px}
+#stage.vt>.mod h2{font-size:clamp(22px,2vw,32px);margin:0}
+/* bande-annonce : titre en bandeau, vidéo en grand au centre, bouton dessous, sans consigne */
+#stage.vd{grid-template-columns:minmax(0,1fr);gap:14px}
+#stage.vd>.scene{padding:14px 26px;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
+#stage.vd>.scene h1{font-size:clamp(24px,2.2vw,36px);margin:0}
+#stage.vd>.scene .kick{flex-basis:100%;margin:0}
+#stage.vd>.scene p{margin:0}
+#stage.vd>.scene .lks a{font-size:13px;padding:4px 10px}
+#stage.vd>.mod{align-items:center;padding:16px}
+#stage.vd>.mod>.tag,#stage.vd>.mod>h2{display:none}
+#stage.vd>.mod video{display:block;max-height:calc(100vh - 420px)!important;max-width:100%;width:auto!important;margin:0 auto;border-radius:12px}
+#stage.vd>.mod .ctl{justify-content:center}
 
 </style>
 </head>
@@ -2681,7 +2710,7 @@ const ENIGME={q:"Moins d'écrans garantissent-ils plus d'attention, de motivatio
 const S=[
 {id:"accueil",wait:true,nav:"Accueil",lieu:"Accueil"},
 {id:"teaser",nav:"Bande-annonce",lieu:"Accueil",t:"Bande-annonce",dur:1,video:"Teaser webinaire 3.mp4",links:[["Ouvrir la bande-annonce dans un nouvel onglet","Teaser%20webinaire%203.mp4"]],short:"Regardez l'écran partagé : la bande-annonce de l'aventure.",txt:["Avant de commencer, la bande-annonce de l'aventure (50 secondes)."],go:"brise"},
-{id:"brise",nav:"Brise-glace",lieu:"Accueil",t:"Brise-glace",dur:2,keepPic:true,pics:[["bulle.jpg","Une bulle de savon gelée posée sur la neige",""]],txt:["Avant de rencontrer Jeanne, un mot sur vous."],mod:{type:"wall",cloud:true,id:"brise",q:"Comment vous sentez-vous, en un mot ?"},go:"p1"},
+{id:"brise",noSc:true,nav:"Brise-glace",lieu:"Accueil",t:"Brise-glace",dur:2,keepPic:true,pics:[["bulle.jpg","Une bulle de savon gelée posée sur la neige",""]],txt:["Avant de rencontrer Jeanne, un mot sur vous."],mod:{type:"wall",cloud:true,id:"brise",q:"Comment vous sentez-vous, en un mot ?"},go:"p1"},
 {id:"p1",n:1,nav:"§1",lieu:L0,t:"Le portail",
  txt:["Lundi, 6 h 30. Le réveil de Jeanne, élève de seconde et interne au lycée Jean-Moulin, sonne : elle a déjà son téléphone en main. Vous la suivrez toute la journée. Vous êtes affecté dans son lycée : choisissez votre profil.","Les quatre jauges de la classe commencent à 5 sur 10. Chaque choix du groupe les fera bouger.","Avant d'entrer, l'énigme du jour : votre réponse sera comparée à celle de la fin."],
  ph:PH("jeanne-reveil.jpg","Jeanne au lit, son téléphone en main, au moment où son réveil sonne"),profil:true,mod:{type:"poll",id:"enigme1",q:ENIGME.q,o:ENIGME.o},go:"p2"},
@@ -2952,7 +2981,7 @@ const r2On=s=>!!s.reveal2&&revd('r2:'+s.id);
 const r2HTML=s=>r2On(s)?`<div class="rcard" style="border-style:solid"><small>${esc(s.reveal2.t)}</small>${esc(s.reveal2.txt)}</div>`+phHTML({pics:s.reveal2.pics}):'';
 const ansOn=s=>!s.after||revd('ans:'+s.id);
 function setRev(k,v){const st=game();st.rev=Object.assign({},st.rev||{});if(v)st.rev[k]=true;else delete st.rev[k];saveGame(st)}
-const needSc=s=>!!((s.ph||s.img||s.pics)&&(s.vote||s.mod||s.q)&&!s.defi);
+const needSc=s=>!!(!s.noSc&&(s.ph||s.img||s.pics)&&(s.vote||s.mod||s.q)&&!s.defi);
 const scOn=s=>!needSc(s)||revd('sc:'+s.id);
 const stageKeys=s=>[needSc(s)?'sc:'+s.id:null,s.defi&&s.defi.zoom?'zoom:'+s.id:null,s.defi&&s.defi.clues?'cl:'+s.id:null,s.defi&&!s.defiOnly?'open:'+s.id:null,s.mod&&s.mod.type==='wall'&&s.vote&&!s.wallFirst?'wall:'+s.mod.id:null,s.opt?'opt:'+s.id:null,s.after?'ans:'+s.id:null,s.reveal2?'r2:'+s.id:null].filter(Boolean);
 function resetStages(s){if(!ANIM)return;const ks=stageKeys(s);const st=game();if(!ks.some(k=>(st.rev||{})[k]))return;st.rev=Object.assign({},st.rev);ks.forEach(k=>delete st.rev[k]);saveGame(st)}
@@ -2987,7 +3016,7 @@ function sceneHTML(s){const st=game();
     if(s.after)h+=ansOn(s)?`<div class="rcard" style="border-style:solid"><small>La réponse</small>${esc(ENIGME.o[ENIGME.ok])}</div><p>${esc(s.txt[0])}</p>`:'';if(s.opt&&optOn(s))h+=`<p><b>${esc(s.opt.label)} :</b> ${esc(s.opt.txt)}</p>`;return h+`</section>`}
   if(s.after&&!ansOn(s)){h+=`<p>${esc(s.short)}</p>`;return h+`</section>`}
   if(s.after)h+=`<div class="rcard" style="border-style:solid"><small>La réponse</small>${esc(ENIGME.o[ENIGME.ok])}</div>`;
-  (s.txt||[]).forEach(p=>h+=`<p>${esc(p)}</p>`);h+=picsL(s);
+  if(!(noPic&&(s.vote||s.mod)))(s.txt||[]).forEach(p=>h+=`<p>${esc(p)}</p>`);h+=picsL(s);
   if(s.opt&&optOn(s))h+=`<p><b>${esc(s.opt.label)} :</b> ${esc(s.opt.txt)}</p>`;
   h+=(s.defi&&s.defi.zoom&&s.vote&&(s.wallFirst||wallRev(s.mod)))?zoomPic(s):noPic?picLink(s):PR?"":imgHTML(s)+phHTML(s);h+=r2HTML(s);
   h+=qHTML(s)+lycHTML(s);
@@ -3225,7 +3254,7 @@ function render0(){clearTimeout(rTimer);rTimer=null;const s=S[cur];checkAward();
   else if(s.memory)h=sceneHTML(s)+memoryHTML(s);
   else if(s.res)h=resHTML();
   else{h=sceneHTML(s)+(scOn(s)?useHTML(s):'');
-    if(!scOn(s))h+=ANIM?`<section class="mod picr">${PR?imgHTML(s)+phHTML(s):''}<p class="tag">La scène</p><h2>Laissez découvrir la scène.</h2><div class="ctl"><button class="main" id="bSc">${s.vote?'Passer au vote':s.mod?(s.mod.type==='wall'?(s.mod.cloud?'Passer au nuage de mots':'Passer au mur'):'Passer au sondage'):'Passer à la question'}</button><span class="note2">Touche →</span></div></section>`:'';
+    if(!scOn(s))h+=ANIM?`<section class="mod picr">${PR?imgHTML(s)+phHTML(s):''}<div class="ctl"><button class="main" id="bSc">${s.vote?'Passer au vote':s.mod?(s.mod.type==='wall'?(s.mod.cloud?'Passer au nuage de mots':'Passer au mur'):'Passer au sondage'):'Passer à la question'}</button><span class="note2">Touche →</span></div></section>`:'';
     else if(!zoomed(s))h+=ANIM?`<section class="mod"><p class="tag">La scène</p><h2>${esc(s.defi.zoom.an)}</h2><div class="ctl"><button class="main" id="bZoom">${esc(s.defi.zoom.btn)}</button><span class="note2">Touche →</span></div></section>`:`<section class="mod"><p class="tag">La scène</p><h2>Regardez l'écran partagé.</h2></section>`;
     else if(!opened(s))h+=(s.defi.showMod&&s.mod?modHTML(s):'')+(ANIM?`<section class="mod${PR?' picr':''}">${PR?imgHTML(s)+phHTML(s):''}${s.defi.clues&&revd('cl:'+s.id)?boxesD(s.defi):`<p class="tag">${s.defi.showMod||s.defi.clues?'Enquête':'Défi en cours'}</p><h2>${esc(s.defi.an)}</h2>`}<div class="ctl">${s.defi.clues&&!revd('cl:'+s.id)?`<button class="main" id="bClue">Révéler les indices du faux</button>`:`<button class="main" id="bOpen">${esc(s.defi.btn)}</button>`}<span class="note2">Touche →</span></div></section>`:`<section class="mod"><p class="tag">À vous</p><h2>${esc(s.defi.ph)}</h2>${s.defi.count?cntHTML(s):""}</section>`);
     else if(s.vote){if(s.mod&&!s.wallFirst){h+=wallRev(s.mod)?voteHTML(s)+modHTML(s):modHTML(s)}else h+=voteHTML(s)}else if(s.qcm){h+=qcmHTML(s);if(s.mod)h+=modHTML(s)}else if(s.dice)h+=diceHTML(s);else if(s.opt&&!optOn(s)){if(ANIM)h+=`<section class="mod"><p class="tag">Activité facultative</p><h2>${esc(s.opt.label)} · ≈ ${s.opt.min} min</h2><p>${esc(s.opt.txt)}</p><div class="ctl"><button id="bOpt">Lancer l'activité</button></div>${nextHTML(s)}<p class="msg" id="msg"></p></section>`}else if(s.mod||s.jury)h+=modHTML(s);
@@ -3239,7 +3268,7 @@ function render0(){clearTimeout(rTimer);rTimer=null;const s=S[cur];checkAward();
     if(same&&nk.length===ok.length){nk.forEach((n,i)=>{if(n.outerHTML!==ok[i].outerHTML)ok[i].replaceWith(n)})}else $('#stage').innerHTML=h;
     if(lastKey===(s.memory&&!ANIM?'memory':s.id)){document.querySelectorAll('#stage .wall').forEach((w,i)=>{if(wsc[i])w.scrollTop=wsc[i]});if(Math.abs(scrollY-wy)>2)window.scrollTo(0,wy)}}
   lastKey=s.memory&&!ANIM?'memory':s.id;
-  $('#stage').classList.toggle('one',!!(s.res===undefined&&!s.vote&&!s.qcm&&!s.dice&&!s.mod&&!s.jury&&!s.memory&&!s.wait&&!ANIM)||(!ANIM&&!scOn(s)));
+  $('#stage').classList.toggle('vd',ANIM&&!!s.video);$('#stage').classList.toggle('sc',ANIM&&!s.wait&&!s.res&&!s.memory&&needSc(s)&&!scOn(s));$('#stage').classList.toggle('vt',ANIM&&!s.wait&&!s.res&&!s.memory&&needSc(s)&&scOn(s)&&!s.keepPic&&!!(s.vote||s.mod));$('#stage').classList.toggle('one',!!(s.res===undefined&&!s.vote&&!s.qcm&&!s.dice&&!s.mod&&!s.jury&&!s.memory&&!s.wait&&!ANIM)||(!ANIM&&!scOn(s)));
   if(s.wait&&ANIM)drawQR($('#qrbig'),340);
   if(keepId&&$('#'+keepId)){const el=$('#'+keepId);el.value=keepV;el.focus({preventScroll:true})}
   if($('#send'))$('#send').disabled=!$('#inp').value.trim();
