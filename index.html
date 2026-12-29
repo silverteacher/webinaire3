@@ -657,6 +657,9 @@ body:not(.part) #stage .r2row .pic img{width:100%;height:auto;max-height:none;ma
 .bzlist li{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--soft,#eef4fa);border-radius:10px;padding:6px 12px}
 .bzlist li .x{font-size:.75em}
 .bzlist ul{max-height:24vh;overflow:auto}
+/* carte ressource alignée sur le texte, puces régulières */
+#stage .scene .rcard{margin-left:0;margin-right:0}
+body:not(.part) #stage .apport ul{padding-left:1.15em}
 
 </style>
 </head>
@@ -3122,6 +3125,7 @@ const S=[
 {id:"ressources",nav:"Ressources",lieu:"Pour aller plus loin",t:"Ressources",res:true,end:true}
 ];
 
+let STCH=true,STKEY='';
 const PREV=new URLSearchParams(location.search).has('relecture');
 const ANIM=PREV||new URLSearchParams(location.search).has('anim');
 const $=s=>document.querySelector(s);
@@ -3609,8 +3613,8 @@ function render0(){clearTimeout(rTimer);rTimer=null;const s=S[cur];checkAward();
   const wsc=[...document.querySelectorAll('#stage .wall')].map(w=>w.scrollTop);const wy=scrollY;
   if(s.memory&&!ANIM&&lastKey==='memory'&&$('#stage iframe')){}else if(h!==lastH){const same=lastKey===(s.memory&&!ANIM?'memory':s.id);lastH=h;
     /* ne remplacer que les blocs qui ont changé : l'image ou la vidéo ne sont pas redessinées */
-    const tp=document.createElement('template');tp.innerHTML=h;const nk=[...tp.content.children],ok=[...$('#stage').children];
-    if(same&&nk.length===ok.length){nk.forEach((n,i)=>{if(n.outerHTML!==ok[i].outerHTML)ok[i].replaceWith(n)})}else $('#stage').innerHTML=h;
+    const tp=document.createElement('template');tp.innerHTML=h;const nk=[...tp.content.children],ok=[...$('#stage').children];nk.forEach(n=>n._src=n.outerHTML);
+    if(same&&nk.length===ok.length){nk.forEach((n,i)=>{if(n._src!==ok[i]._src){ok[i].replaceWith(n);STCH=true}})}else{$('#stage').replaceChildren(...nk);STCH=true}
     if(lastKey===(s.memory&&!ANIM?'memory':s.id)){document.querySelectorAll('#stage .wall').forEach((w,i)=>{if(wsc[i])w.scrollTop=wsc[i]});if(Math.abs(scrollY-wy)>2)window.scrollTo(0,wy)}}
   lastKey=s.memory&&!ANIM?'memory':s.id;
   $('#stage').classList.toggle('vd',ANIM&&!!s.video);$('#stage').classList.toggle('sc',ANIM&&!s.wait&&!s.res&&!s.memory&&needSc(s)&&!scOn(s));$('#stage').classList.toggle('vt',ANIM&&!s.wait&&!s.res&&!s.memory&&needSc(s)&&scOn(s)&&!s.keepPic&&!!(s.vote||s.mod));$('#stage').classList.toggle('one',!!(s.res===undefined&&!s.vote&&!s.qcm&&!s.dice&&!s.mod&&!s.jury&&!s.memory&&!s.wait&&!ANIM)||(!ANIM&&!scOn(s)));
@@ -3719,7 +3723,7 @@ function autoZoom(){const st=$('#stage');if(!ANIM||!st)return;st.style.zoom='';c
  const need=()=>Math.max(...cols.map(c=>{const k=[...c.children].filter(e=>e.offsetParent);return (k.length?Math.max(...k.map(e=>e.getBoundingClientRect().bottom)):c.getBoundingClientRect().top)+24}))-top;const avail=bot-top-14;
  const h0=need();if(h0<=0||h0>=avail*0.82||document.documentElement.scrollHeight>innerHeight+2)return;
  let lo=1,hi=Math.min(1.45,avail/h0*1.1);for(let i=0;i<7;i++){const m=(lo+hi)/2;st.style.zoom=m;if(need()*1<=avail&&document.documentElement.scrollHeight<=innerHeight+2)lo=m;else hi=m}
- st.style.zoom=lo>1.03?lo:''}
+ st.style.zoom=lo>1.03?lo:'';for(let i=0;i<6&&lo>1.03&&document.documentElement.scrollHeight>innerHeight;i++){lo-=.015;st.style.zoom=lo>1.03?lo:''}}
 function pgNext(){if(ANIM&&PG.k===pgKey()&&PG.i<PG.n-1){PG.i++;paginate(true);autoZoom();return true}return false}
 function pgPrev(){if(ANIM&&PG.k===pgKey()&&PG.i>0){PG.i--;paginate(true);autoZoom();return true}return false}
 
@@ -3734,7 +3738,7 @@ function fitStage(){const st=$('#stage');if(!st)return;{const b=st.querySelector
  let lo=base,hi=Math.max(base,Math.min(40,innerHeight/21));for(let i=0;i<8;i++){const mid=(lo+hi)/2;sc.style.setProperty('--fs',mid+'px');if(need()<=H*0.96)lo=mid;else hi=mid}
  sc.style.setProperty('--fs',lo+'px')}
 function nbspFix(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode&&/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(n.parentNode.nodeName)?2:1});let n;while(n=w.nextNode()){const t=n.nodeValue;if(!/[:;?!»«]/.test(t))continue;const u=t.replace(/[ \u00A0]+([;?!])/g,'\u202F$1').replace(/[ ]+([:»])/g,'\u00A0$1').replace(/«[ ]+/g,'«\u00A0');if(u!==t)n.nodeValue=u}}
-{const _r=render;render=function(){try{const s=S[cur];if(s.defi&&s.defi.pre){const D=s.defi;if(!D._post)D._post={t:D.t,txt:D.txt,img:D.img,ph:D.ph,sub:D.sub,imgR:D.imgR};Object.assign(D,revd('cl:'+s.id)?D._post:D.pre)}}catch(e){}_r.apply(this,arguments);try{markDocs();nbspFix(document.body);$('#stage')&&($('#stage').dataset.sid=S[cur].id,$('#stage').style.zoom='',$('#stage').classList.toggle('br3',!!(S[cur].breath&&revd('br2:'+S[cur].id))),$('#stage').classList.toggle('zw',!!$('#stage>.mod.waitwall')||!!(S[cur].wallFirst&&$('#stage .scene.zoomin')&&$('#stage #bRevW,#stage .wl'))));fitStage();paginate();autoZoom()}catch(e){console.error(e)}};addEventListener('resize',()=>{try{$('#stage')&&($('#stage').style.zoom='');fitStage();paginate(true);autoZoom()}catch(e){}})}
+{const _r=render;render=function(){try{const s=S[cur];if(s.defi&&s.defi.pre){const D=s.defi;if(!D._post)D._post={t:D.t,txt:D.txt,img:D.img,ph:D.ph,sub:D.sub,imgR:D.imgR};Object.assign(D,revd('cl:'+s.id)?D._post:D.pre)}}catch(e){}STCH=false;_r.apply(this,arguments);try{markDocs();nbspFix(document.body);const sk=cur+'|'+innerWidth+'x'+innerHeight;if(!STCH&&sk===STKEY)return;if(sk===STKEY&&[...document.querySelectorAll('#stage img')].some(i=>!i.complete))return;STKEY=sk;$('#stage')&&($('#stage').dataset.sid=S[cur].id,$('#stage').style.zoom='',$('#stage').classList.toggle('br3',!!(S[cur].breath&&revd('br2:'+S[cur].id))),$('#stage').classList.toggle('zw',!!$('#stage>.mod.waitwall')||!!(S[cur].wallFirst&&$('#stage .scene.zoomin')&&$('#stage #bRevW,#stage .wl'))));fitStage();paginate();autoZoom()}catch(e){console.error(e)}};addEventListener('resize',()=>{try{$('#stage')&&($('#stage').style.zoom='');fitStage();paginate(true);autoZoom()}catch(e){}})}
 {let t=0;document.addEventListener('load',e=>{if(e.target.tagName==='IMG'&&e.target.closest('#stage')){clearTimeout(t);t=setTimeout(()=>{try{fitStage();paginate();autoZoom()}catch(_){}},60)}},true)}
 
 const ZDOCS=['charte-art13.png','sketchnote-credulite.jpg','guilleray-comprehension.png','guilleray-cerveau-predictif.png','apprendre-a.png','sift-lecture-laterale.jpg','jfk-1973.jpg','jfk-defi.jpg'];
