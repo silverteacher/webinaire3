@@ -377,6 +377,20 @@ body:not(.part) #stage .bar{gap:2px 10px}
 body:not(.part) #stage .bar button{padding:4px 8px;font-size:14px}
 @media (max-height:820px){body:not(.part) #stage .mod .wall-empty,body:not(.part) #stage .mod .empty{padding:10px}}
 body:not(.part) #stage.sc .scene p{font-size:clamp(19px,min(1.75vw,3vh),30px)}
+/* petits écrans (≤ 760 px de haut) : bandeaux compacts pour laisser la place au contenu */
+@media (max-height:760px){
+body:not(.part) header{padding:5px max(3vw,14px)}
+body:not(.part) .sheet{padding:4px max(3vw,14px);gap:4px 14px;font-size:13px}
+body:not(.part) .sheet button{padding:2px 9px;font-size:12px}
+body:not(.part) .steps{padding:4px max(3vw,14px)}
+body:not(.part) .steps a{padding:4px 10px;font-size:13px}
+body:not(.part) .foot{padding:5px max(3vw,14px)}
+body:not(.part) .foot button{min-height:32px;font-size:13px}
+body:not(.part) main{padding-top:10px!important;padding-bottom:10px!important}
+body:not(.part) #stage>.scene,body:not(.part) #stage>.mod{padding:14px 20px}
+body:not(.part) #stage .lks{gap:4px}
+body:not(.part) .g{grid-template-columns:auto 48px auto;gap:4px}body:not(.part) .gg{gap:10px;flex-wrap:nowrap}body:not(.part) .sheet{flex-wrap:nowrap;overflow:hidden}body:not(.part) #stage .bars{gap:4px}body:not(.part) #stage .mod h2{margin-bottom:0}
+}
 
 </style>
 </head>
