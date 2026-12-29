@@ -434,6 +434,13 @@ body:not(.part) .g{white-space:nowrap}
 #stage>.mod>.ill{margin:0 0 6px}
 #stage>.mod>.ill img{max-height:calc(100vh - 470px);object-fit:cover}
 #stage .rcard.jn{max-width:none;margin:0 0 12px;box-sizing:border-box;width:100%}
+#stage:has(.ill.below)>.scene{display:flex;flex-direction:column;align-self:stretch;min-height:0}
+#stage .ill.below{flex:1;display:flex;flex-direction:column;min-height:0;margin:12px 0 0}
+#stage .ill.below img{flex:1;min-height:0;width:100%;height:100%;object-fit:cover;border-radius:12px}
+body:not(.part) #stage .ill.below img{max-height:none!important;height:0!important;flex:1 1 0}
+#stage .ill.below{padding:0!important;border:0!important;background:none!important}
+#stage:has(.ill.below)>.mod li{font-size:clamp(14px,1.2vw,18px);line-height:1.35;margin:2px 0}
+#stage:has(.ill.below)>.mod{padding-top:14px;padding-bottom:14px}
 
 </style>
 </head>
@@ -2869,7 +2876,7 @@ const S=[
 {id:"p38",sidePic:["fin-raisonne.jpg","La cour du lycée Jean-Moulin : des élèves lisent sur un banc, d'autres travaillent au CDI derrière les vitres"],n:38,nav:"§38",lieu:LE,t:"Fin : le lycée raisonné",fin:true,jeanne:"Jeanne dort mieux, vérifie plus souvent ses sources et ose se tromper en classe. Certains soirs, le téléphone gagne encore.",gain:"Des choix guidés par les objectifs, des élèves associés aux règles, un numérique enseigné et pas seulement utilisé.",perte:"Former les équipes, se coordonner et vérifier régulièrement que les mesures fonctionnent.",go:"temoins"},
 {id:"p39",sidePic:["fin-silencieux.jpg","La cour du lycée vide et silencieuse, quelques élèves seulement derrière les vitres du CDI"],n:39,nav:"§39",lieu:LE,t:"Fin : le lycée silencieux",fin:true,jeanne:"Jeanne suit mieux en classe. Le soir, face à son téléphone, elle se débrouille seule.",gain:"Moins d'interruptions, un cadre clair et le même pour tous.",perte:"Accompagner les usages hors du lycée, travailler l'esprit critique et garder les outils qui aident vraiment à apprendre.",go:"temoins"},
 {id:"p40",sidePic:["fin-connecte.jpg","La cour du lycée : vélos électriques, écrans dans le CDI, élèves sur leurs ordinateurs portables"],n:40,nav:"§40",lieu:LE,t:"Fin : le lycée connecté",fin:true,jeanne:"Jeanne participe davantage en classe. Elle ne sait pas toujours quand poser son téléphone.",gain:"Un retour immédiat sur l'erreur, des outils variés pour créer et coopérer.",perte:"Des repères communs : quand l'écran aide à apprendre, quand il distrait, et quand on déconnecte.",go:"temoins"},
-{id:"temoins",nav:"§34-37",lieu:LE,t:"Les témoignages",
+{id:"temoins",illBelow:true,ill:["temoins.jpg","Au CDI, des enseignants, une CPE, une cheffe d'établissement et un professeur documentaliste échangent autour d'une table"],nav:"§34-37",lieu:LE,t:"Les témoignages",
  txt:["Chaque profil répond à sa question de jury en trois phrases : l'objectif, le mécanisme, une référence.","Tout le monde écrit sa réponse ; deux volontaires la lisent ensuite à l'oral."],dur:5,
  jury:{ens:"§34 · Faut-il du numérique pour capter l'attention de vos élèves ?",doc:"§35 · Vous trouvez Jeanne endormie au CDI. Que faites-vous ?",cpe:"§36 · Un parent conteste le ramassage des téléphones à l'internat. Que lui répondez-vous ?",dir:"§37 · Comment appliquez-vous le portable en pause sans renoncer au numérique pédagogique ?"},
  mod:{type:"wall",id:"jury",q:"Votre réponse au jury, en trois phrases"},go:"enigme"},
@@ -3100,7 +3107,7 @@ function sceneHTML(s){const st=game();
     if(s.after)h+=ansOn(s)?`<div class="rcard" style="border-style:solid"><small>La réponse</small>${esc(ENIGME.o[ENIGME.ok])}</div><p>${esc(s.txt[0])}</p>`:'';if(s.opt&&optOn(s))h+=`<p><b>${esc(s.opt.label)} :</b> ${esc(s.opt.txt)}</p>`;return h+`</section>`}
   if(s.after&&!ansOn(s)){h+=`<p>${esc(s.short)}</p>`;return h+`</section>`}
   if(s.after)h+=`<div class="rcard" style="border-style:solid"><small>La réponse</small>${esc(ENIGME.o[ENIGME.ok])}</div>`;
-  if(s.sheet)h+=illHTML(s);if(s.ines)h+=`<p>${esc(inesTxt())}</p>`;if(!(noPic&&(s.vote||s.mod)))(s.txt||[]).forEach(p=>h+=`<p>${esc(p)}</p>`);if(s.ines19&&!(noPic&&(s.vote||s.mod)))h+=`<p>${esc(ines19Txt())}</p>`;h+=picsL(s);
+  if(s.sheet)h+=illHTML(s);if(s.ines)h+=`<p>${esc(inesTxt())}</p>`;if(!(noPic&&(s.vote||s.mod)))(s.txt||[]).forEach(p=>h+=`<p>${esc(p)}</p>`);if(s.illBelow&&ANIM)h+=illHTML(s).replace('pic ill','pic ill below');if(s.ines19&&!(noPic&&(s.vote||s.mod)))h+=`<p>${esc(ines19Txt())}</p>`;h+=picsL(s);
   if(s.opt&&optOn(s))h+=`<p><b>${esc(s.opt.label)} :</b> ${esc(s.opt.txt)}</p>`;
   h+=(s.defi&&s.defi.zoom&&s.vote&&(s.wallFirst||wallRev(s.mod)))?zoomPic(s):noPic?picLink(s):PR?"":imgHTML(s)+phHTML(s);h+=r2HTML(s);
   h+=(s.sheet?'':qHTML(s)+lycHTML(s));
