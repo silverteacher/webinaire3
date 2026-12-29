@@ -305,6 +305,13 @@ body:not(.part) #stage .picr .pics2 .pic img{max-height:max(160px,calc((100vh - 
 .bag li{display:flex;gap:12px;align-items:flex-start;line-height:1.35}
 .bag li.miss{opacity:.45;filter:grayscale(1)}
 .bag li small{font-weight:400}
+/* accueil : question dans un cadre gris clair, même largeur que le QR, alignée sur la photo */
+.welr{align-self:start;margin-top:clamp(86px,9.5vw,150px);gap:18px}
+.welr .wq{width:min(100%,420px);background:light-dark(#eef2f6,#16314f);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+.welr .wqq{margin:0;font-size:clamp(18px,1.5vw,23px);line-height:1.35;font-weight:700;color:var(--navy)}
+.welr .wqs{margin:8px 0 0;font-size:clamp(15px,1.15vw,18px);color:var(--mut)}
+.welr .waitqr{width:min(100%,420px)}
+.welc figcaption{padding:6px 12px 8px}
 
 </style>
 </head>
@@ -3176,7 +3183,7 @@ function resHTML(){const st=game();const rcs=S.filter(s=>s.rc&&st.path.includes(
   ${ANIM?`<div class="ctl"><button id="bNew" class="${armed==='new'?'warn':''}">${armed==='new'?'Confirmer : remettre le jeu à zéro':'Nouvelle partie'}</button></div>`:''}</section>`}
 function waitHTML(){return ANIM?`<section class="welc"><p class="kick">Webinaire 3 · Le labo de l'attention</p><h1>Bienvenue !</h1><figure class="pic" style="max-width:560px;margin:10px auto"><img src="${esc(IMG_BUS)}" alt="Jeanne, élève de seconde, sur son téléphone dans le bus"><figcaption class="msg">Voici Jeanne. Vous allez vivre sa journée et, avec vos votes, construire le lycée de demain, le sien. Les scènes de Jeanne sont illustrées par des images générées par IA.</figcaption></figure>
   <ol class="wsteps"><li><b>1</b><span><strong>Scannez le QR code</strong> avec votre téléphone.</span></li><li><b>2</b><span><strong>Choisissez votre profil</strong> : enseignant, professeur documentaliste, CPE ou personnel de direction.</span></li><li><b>3</b><span><strong>Votez à chaque embranchement</strong> : le groupe décide de la suite de l'histoire.</span></li></ol></section>
-  <section class="welr"><p class="wlead">Moins d'écrans garantissent-ils plus d'attention, de motivation, d'engagement et de bien-être ? Une formation dont vous êtes le héros.</p><div class="mod qrpage waitqr"><canvas id="qrbig" aria-label="QR code pour rejoindre l'appli"></canvas><strong class="qrt">Scannez-moi</strong></div></section>`
+  <section class="welr"><div class="wq"><p class="wqq">Moins d'écrans garantissent-ils plus d'attention, de motivation, d'engagement et de bien-être ?</p><p class="wqs">Une formation dont vous êtes le héros.</p></div><div class="mod qrpage waitqr"><canvas id="qrbig" aria-label="QR code pour rejoindre l'appli"></canvas><strong class="qrt">Scannez-moi</strong></div></section>`
   :`<section class="solo"><div class="txtcard waitcard"><p class="kick">Webinaire 3 · Le labo de l'attention</p><div class="okc" aria-hidden="true">✓</div><h1>Bienvenue, vous êtes connecté·e !</h1><p>L'aventure commence bientôt : le premier paragraphe apparaîtra ici automatiquement. Gardez cette page ouverte. Avec vos votes, vous construisez le lycée de demain, celui de Jeanne. Les scènes de Jeanne sont illustrées par des images générées par IA.</p></div></section>`}
 
 let lastKey='';
