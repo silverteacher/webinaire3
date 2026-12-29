@@ -3039,7 +3039,7 @@ var qrcode = function() {
 </script>
 <script>
 {
-const APPV="1798563346";
+const APPV="1798564117";
 /* ===================== RÉGLAGES ===================== */
 const LIEN_COURT="";
 /* Laisser vide : le QR code reprend automatiquement l'adresse où la page est publiée (GitHub, Forge…) */
@@ -3220,15 +3220,31 @@ function setIn(k,v){if(!T||typeof T!=='object')T={};let o=T;for(let i=0;i<k.leng
 const get=(...k)=>k.reduce((o,x)=>o&&typeof o==='object'?o[x]:undefined,T);
 const msg=t=>{const m=$('#msg');if(m)m.textContent=t};
 let poll=null,nowFail=false,es=null,lastUp=0;
-async function req(path,method,body){if(PREV)return true;try{const r=await fetch(BASE+path+'.json',{method,headers:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)});
-  if(!r.ok)throw new Error(r.status);if(ANIM&&(path==='/now'||path==='/game'))nowFail=false;return true}catch(e){if(ANIM&&(path==='/now'||path==='/game')){nowFail=true;setMode(false,"Non diffusé : vérifiez les règles Firebase")}msg("L'envoi n'a pas abouti. Vérifiez la connexion et réessayez.");return false}}
-function connect(){try{if(es)es.close();es=new EventSource(BASE+'.json')}catch(e){startPoll();return}
+async function req(path,method,body,tr){if(PREV)return true;try{const r=await fetch(BASE+path+'.json',{method,headers:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)});
+  if(!r.ok)throw new Error(r.status);if(ANIM&&(path==='/now'||path==='/game'))nowFail=false;return true}catch(e){if(ANIM&&(path==='/now'||path==='/game')){nowFail=true;setMode(false,"Non diffusé : vérifiez les règles Firebase")}if(!tr){await new Promise(r=>setTimeout(r,1500));return req(path,method,body,1)}msg("L'envoi n'a pas abouti. Vérifiez la connexion et réessayez.");return false}}
+function connect(){if(!ANIM&&!PREV){if(es){es.close();es=null}phonePoll();return}try{if(es)es.close();es=new EventSource(BASE+'.json')}catch(e){startPoll();return}
   const tm=setTimeout(()=>{if(!live)setMode(false,'Connexion lente…')},10000);
   const on=ev=>{try{const d=JSON.parse(ev.data);applyAt(d.path,d.data,ev.type==='patch');keepMine();live=true;lastUp=Date.now();clearTimeout(tm);status();if(followNow()===true)render();else soon()}catch(e){}};
   es.addEventListener('put',on);es.addEventListener('patch',on);es.addEventListener('keep-alive',()=>{lastUp=Date.now();status()});es.onopen=()=>{lastUp=Date.now()};
   es.addEventListener('cancel',()=>{es.close();setMode(false,'Accès refusé par les règles de la base')});
   es.onerror=()=>{if(es.readyState===2){setMode(false,'Connexion perdue : nouvel essai…');startPoll()}}}
 function startPoll(){if(poll)return;lightPoll();poll=setInterval(lightPoll,4000)}
+/* téléphones : interrogation légère toutes les 3 à 4 s (formule gratuite : 100 connexions permanentes au plus) */
+let ppT=null,ppErr=0,ppU=null,ppPw='',ppIt=0,ppBusy=false;
+async function phonePoll(){clearTimeout(ppT);if(document.hidden){return}if(ppBusy){ppT=setTimeout(phonePoll,1000);return}ppBusy=true;
+  try{const[n,u]=await Promise.all([getJ('/now'),getJ('/game/u')]);
+    let ch=false;
+    if(u!==ppU||u==null){const g=await getJ('/game');setIn(['game'],g);ppU=u;ch=true;const rs=await getJ('/resets');setIn(['resets'],rs)}
+    if(get('now')!==n){setIn(['now'],n);ch=true}
+    const s=S[cur];
+    if(s.vote){const p=await getJ('/answers/pw'+s.id),k=JSON.stringify(p||{});if(k!==ppPw){ppPw=k;setIn(['answers','pw'+s.id],p);if(p){const pe=await getJ('/people');setIn(['people'],pe)}ch=true}}
+    if(s.profil||s.memory){const[p,md,pk]=await Promise.all([getJ('/people'),getJ('/memdone'),getJ('/pick')]);setIn(['people'],p);setIn(['memdone'],md);setIn(['pick'],pk);ch=true}
+    const id=s.mod?s.mod.id:s.qcm?s.qcm.id:null;if(id&&ch){setIn(['answers',id],await getJ('/answers/'+id))}
+    if(s.mod&&s.mod.type==='wall'&&Date.now()-ppIt>8000){ppIt=Date.now();const[it,hd]=await Promise.all([getJ('/items'),getJ('/hidden')]);setIn(['items'],it);setIn(['hidden'],hd);ch=true}
+    keepMine();live=true;lastUp=Date.now();ppErr=0;if(followNow()===true||ch)render();status()}
+  catch(e){ppErr=Math.min(ppErr+1,4)}finally{ppBusy=false}
+  ppT=setTimeout(phonePoll,(ppErr?4000*(1+ppErr):3000)+Math.random()*1000)}
+window.__pp=phonePoll;
 let lpBusy=false,lpItems=0;
 const getJ=async p=>{const r=await fetch(BASE+p+'.json',{cache:'no-store'});if(r.status===401||r.status===403){setMode(false,'Accès refusé par Firebase : les règles webinaire-3 ne sont pas publiées');throw 0}if(!r.ok)throw 0;return r.json()};
 async function lightPoll(){if(lpBusy||document.hidden)return;lpBusy=true;try{
@@ -3264,7 +3280,7 @@ function tmAct(id,act){const s=S[cur],m=s.mod;if(!m||m.id!==id)return;const st=g
 setInterval(()=>{document.querySelectorAll('.tmr[data-tm]').forEach(e=>{const m=(S[cur].mod||{});if(m.id!==e.dataset.tm)return;const l=tmLeft(tmOf(m),m);const b=e.querySelector('b');const f=fmt(l);if(b.textContent!==f)b.textContent=f;e.classList.toggle('done',l<=0)})},250);
 /* l'écran animatrice fait foi pour l'état du jeu : une fois qu'il a écrit, il ignore les copies plus anciennes qui reviennent de la base */
 let myGame=null;const keepMine=()=>{if(ANIM&&myGame)setIn(['game'],myGame)};
-function saveGame(st){if(ANIM){st.v=APPV}if(ANIM)myGame=JSON.parse(JSON.stringify(st));setIn(['game'],st);render();return req('/game','PUT',st)}
+function saveGame(st){if(ANIM){st.v=APPV;st.u=Date.now()}if(ANIM)myGame=JSON.parse(JSON.stringify(st));setIn(['game'],st);render();return req('/game','PUT',st)}
 /* entrer dans un paragraphe : on applique ses effets (jauges, objet) une seule fois */
 function enter(st,id,extra){const t=S[IDX[id]];const before={...st.g};addFx(st,extra);if(t.fx)addFx(st,t.fx);if(t.inv)st.inv[t.inv]=true;
   st.path=(st.path||[]).concat(id);st.dice=null;st.last={from:S[cur].id,to:id,before};return t}
@@ -3762,7 +3778,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(id==='dlqr'){const c=document.createElement('canvas');drawQR(c,800);const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='qr-webinaire-3.png';document.body.appendChild(a);a.click();a.remove()}
 });
 document.addEventListener('submit',async e=>{e.preventDefault();if(e.target.id==='cntf'){const v=parseInt($('#cnt').value,10);if(!isNaN(v)){try{localStorage.setItem('w3-cnt',String(v))}catch(_){}render()}return}
-  if(e.target.id==='askf'){const v=$('#askn').value.trim().slice(0,30);if(!v){$('#askn').focus();return}myName=v;try{localStorage.setItem('w3-name',myName)}catch(x){}await req(`/people/${me}`,'PUT',{p:myProf||'',n:myName,at:{'.sv':'timestamp'}});setIn(['people',me],{p:myProf||'',n:myName,at:Date.now()});const s=S[cur];const pid='pw'+s.id,v2=PIDX.indexOf(myProf);answer(pid,v2);setIn(['answers',pid,me],{v:v2,at:Date.now()});render();return}
+  if(e.target.id==='askf'){const v=$('#askn').value.trim().slice(0,30);if(!v){$('#askn').focus();return}myName=v;try{localStorage.setItem('w3-name',myName)}catch(x){}req(`/people/${me}`,'PUT',{p:myProf||'',n:myName,at:{'.sv':'timestamp'}});setIn(['people',me],{p:myProf||'',n:myName,at:Date.now()});const s=S[cur];const pid='pw'+s.id,v2=PIDX.indexOf(myProf);answer(pid,v2);setIn(['answers',pid,me],{v:v2,at:Date.now()});render();return}
   if(e.target.id==='fname'){myName=$('#iname').value.trim().slice(0,30);try{localStorage.setItem('w3-name',myName)}catch(x){}req(`/people/${me}`,'PUT',{p:myProf||'',n:myName,at:{'.sv':'timestamp'}});$('#iname').blur();render();msg('Merci !');return}
   if(e.target.id==='add'){const v=$('#inp').value.trim();const m=S[cur].mod;if(!v||!m)return;if(m.id==='jury'){try{localStorage.setItem('w3-jury',v)}catch(x){}}const ok=await addItem(m.id,v.slice(0,280));if(ok){$('#inp').value='';$('#send').disabled=true;msg('Merci, c\'est envoyé !')}}});
 document.addEventListener('change',e=>{if(e.target.id==='cite'){myCite=e.target.value;try{localStorage.setItem('w3-cite',myCite)}catch(x){}msg(myCite?'Ressource rangée dans votre sac.':'')}});
@@ -3792,8 +3808,8 @@ if(PREV){cur=fromHash();const gate=document.createElement('div');gate.id='gate';
     if(h==='8aa3ea59df4437f325a1a4f29bf79cff74395ffa136e2bd46376b96291e595bc'){try{sessionStorage.setItem('w3-relecture','1')}catch(x){}okGate()}else $('#gmsg').textContent='Code incorrect.'},true)}
 else if(ANIM&&new URLSearchParams(location.search).has('carte'))drawCarte();else{cur=ANIM?fromHash():0;render();setMode(false,'Connexion…');connect();}
 setInterval(()=>{if(document.hidden)return;status();if(es&&es.readyState===1&&live)return;if(Date.now()-lastUp<3500)return;lightPoll()},4000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!poll&&(!es||es.readyState===2))connect()});
-window.__w3={S,keepMine,resetStages,applyAt,finFor,cur:()=>cur,render:()=>render(),me:()=>me,IDX,follow:()=>followNow()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(!ANIM&&!PREV){phonePoll();return}if(!poll&&(!es||es.readyState===2))connect()});
+window.__w3={S,keepMine,resetStages,applyAt,finFor,cur:()=>cur,render:()=>render(),me:()=>me,IDX,follow:()=>followNow(),go:i=>go(i),saveGame:st=>saveGame(st),game:()=>game()};
 
 /* pagination automatique : un écran trop long se lit en deux temps (touche →) */
 let PG={k:'',i:0,n:1};
