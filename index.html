@@ -599,6 +599,9 @@ body.part #stage figure img{cursor:zoom-in}
 #stage[data-sid=p12].zw>.scene figure img{max-height:calc(100vh - 330px)!important;width:auto;margin:auto}
 #stage[data-sid=p12].zw>.mod.waitwall{display:none}
 #stage[data-sid=p12].zw:has(>.mod.waitwall)>.mod:not(.waitwall){min-height:calc(100vh - 232px)}
+.foot .credit{font-size:10px;line-height:1.25;color:#6b7a90;text-align:right;white-space:nowrap}
+.credit.cph{font-size:11px;color:#6b7a90;text-align:center;margin:18px max(3vw,14px) 14px;position:relative;z-index:2;padding-right:70px;padding-left:70px}
+.credit.cph{display:none}body.part .credit.cph{display:block}
 
 </style>
 </head>
@@ -620,7 +623,9 @@ body.part #stage figure img{cursor:zoom-in}
   <button id="rstall" hidden>Réinitialiser</button>
   <button id="share" hidden title="Touche M">Mode partage</button>
   <button id="fs">Plein écran</button>
+  <span class="credit">Application conçue par Amélie Silvert<br>avec l'aide de l'IA</span>
 </div>
+<p class="credit cph">Application conçue par Amélie Silvert avec l'aide de l'IA</p>
 <div class="sharetip" id="sharetip" hidden></div>
 <div class="keyhelp" id="keyhelp" hidden><div class="khc"><p id="khnote" class="khnote" hidden></p><b>Raccourcis clavier (écran animatrice)</b><dl>
 <dt>→ ou espace</dt><dd>suivant : ouvre un défi, affiche la correction, applique le vote majoritaire ou continue (les activités facultatives sont sautées)</dd><dt>←</dt><dd>étape précédente du paragraphe (scène, gros plan, réponses…), puis paragraphe précédent</dd>
