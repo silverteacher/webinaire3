@@ -484,6 +484,16 @@ body:not(.part) #stage .ill.below img{max-height:none!important;height:0!importa
 #stage[data-sid=ouv6]>.mod .ill{flex:1;display:flex;flex-direction:column;min-height:0}
 #stage[data-sid=ouv6]>.mod .ill img{flex:1 1 0;height:0;max-height:none!important;width:100%;object-fit:cover}
 
+#stage[data-sid=ouv6b] .scene h1{font-size:clamp(30px,3vw,48px)}#stage[data-sid=ouv6b] .scene>p:not([class]){font-size:clamp(24px,2.2vw,36px);font-weight:700;color:var(--or)}#stage[data-sid=ouv6b] .ill.below img{max-height:none!important;height:0!important;flex:1 1 0;width:100%;object-fit:cover}
+#stage[data-sid=ouv6b]{align-items:stretch}
+#stage[data-sid=ouv6b]>.scene{display:flex;flex-direction:column;justify-content:center}
+#stage[data-sid=ouv6b]>.scene h1{font-size:clamp(34px,3.4vw,56px)!important;line-height:1.15}
+#stage[data-sid=ouv6b]>.scene>p:not([class]){font-size:clamp(28px,2.6vw,42px)!important}
+#stage[data-sid=ouv6b]>.mod{display:flex;flex-direction:column}
+#stage[data-sid=ouv6b]>.mod .ill{flex:1;display:flex;flex-direction:column;min-height:0}
+#stage[data-sid=ouv6b]>.mod .ill img{flex:1 1 0;height:0;max-height:none!important;width:100%;object-fit:cover}
+#stage[data-sid=ouv6b]>.mod .ill img{object-position:15% center}
+
 </style>
 </head>
 <body>
@@ -2853,7 +2863,8 @@ const S=[
  txt:["Premier test. En salle 112, Mme Lefèvre commence par un défi : comptez les passes entre les joueurs en blanc."],
  apport:["La cécité attentionnelle (Simons et Chabris, 1999) : dans l'expérience d'origine, qui utilisait un gorille, environ la moitié des observateurs ne le voient pas. Ici, c'est un ours qui fait du moonwalk.","L'attention sélectionne, donc elle exclut.","Extraits choisis de la conférence de Frédéric Guilleray."],
  links:[["Conférence de Frédéric Guilleray (Podeduc)","https://podeduc.apps.education.fr/video/171336-conference-de-frederic-guilleray-les-sciences-cognitives-au-service-de-laccessibilite-des-apprentissages/"]],
- mod:{type:"poll",id:"gorille",q:"Avez-vous vu l'ours qui fait du moonwalk ?",o:["Oui, je l'ai vu","Non, je ne l'ai pas vu","Je connaissais déjà la vidéo"]},go:"p6b"},
+ mod:{type:"poll",id:"gorille",q:"Avez-vous vu l'ours qui fait du moonwalk ?",o:["Oui, je l'ai vu","Non, je ne l'ai pas vu","Je connaissais déjà la vidéo"]},go:"ouv6b"},
+{id:"ouv6b",nav:"Focus",lieu:L1,t:"Focus : l'attention en classe",dur:0,noDisc:true,sidePic:["focus-classe.jpg","Une enseignante fait cours à une classe de lycéens attentifs qui prennent des notes"],txt:[],short:"Focus : l'attention en classe.",go:"p6b"},
 {id:"p6b",ph:["crepes.jpg","Dans une classe unique de village, des enfants font des crêpes avec leur institutrice"],phCap:"Illustration, pas une image du film",nav:"§6 bis",lieu:L1,t:"L'épreuve des crêpes",dur:5,
  txt:["Deuxième test. Autre idée de la conférence : le cerveau apprend aussi en se trompant, à condition que l'erreur soit repérée et reprise. Voyons-le en classe.","Dans « Être et avoir » (Nicolas Philibert, 2002), le maître fait préparer des crêpes, puis fait expliquer aux enfants ce qu'ils ont fait.","Pendant l'extrait, repérez la place des erreurs : où surviennent-elles, et qu'en fait le maître ?"],
  links:[["« Être et avoir » : la scène des crêpes (à 22 min 12 s)","https://youtu.be/4U32HimPOMI?t=1332"],["Bonus : l'échec, un bonus (vidéo, première partie)","https://youtube.com/shorts/OmAuHA67V4g"]],
