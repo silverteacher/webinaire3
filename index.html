@@ -2657,7 +2657,7 @@ const ITEMS={sommeil:"Argument sommeil",loupe:"Loupe",lecture:"Lecture latérale
 const VOTE_CROISE=true;
 const PROFILS={ens:"Enseignant",doc:"Professeur documentaliste",cpe:"CPE",dir:"Personnel de direction"};
 const POWERS={ens:"Demander la parole (une fois)",doc:"Demander la parole (une fois)",cpe:"Demander la parole (une fois)",dir:"Demander la parole (une fois)"};
-const L0="Prologue · Lundi matin",L1="Lieu 1 · La classe : l'attention",L2="Lieu 2 · Le CDI : s'informer",L3="Lieu 3 · L'internat : déconnecter",LCA="18 h 30 · Le conseil d'administration",L4="Lieu 4 · L'atelier : jouer pour apprendre",LE="Épilogue · Le jury";
+const L0="Prologue · Lundi matin",L1="Lieu 1 · La classe : l'attention",L2="Lieu 2 · Le CDI : s'informer",L3="Lieu 3 · L'internat : déconnecter",LCA="Le lendemain, 18 h 30 · Le conseil d'administration",L4="Lieu 4 · L'atelier : jouer pour apprendre",LE="Épilogue · Le jury";
 const ENIGME={q:"Moins d'écrans garantissent-ils plus d'attention, de motivation, d'engagement et de bien-être chez les élèves ?",o:["Oui, sur les quatre plans","Oui, mais sur certains plans seulement","Non, rien n'est garanti : tout dépend des conditions","Non, réduire les écrans n'a aucun effet"],ok:2};
 
 const S=[
@@ -3092,7 +3092,7 @@ function wallHTML(m){const its=items(m).sort((a,b)=>nVotes(b[0])-nVotes(a[0])||(
 function modHTML(s){const m=s.mod;let h=`<section class="mod" aria-live="polite">`;
   if(s.profil)h+=profilHTML();
   if(s.jury){h+=ANIM?`<div class="apport" style="background:var(--soft);border-radius:14px;padding:12px 16px"><ul style="margin:0;padding-left:18px">${Object.keys(PROFILS).map(k=>`<li><b>${esc(PROFILS[k])}</b> ${esc(s.jury[k])}</li>`).join('')}</ul></div>`
-    :`<p class="tag">Votre question de jury</p><h2>${esc(myProf?s.jury[myProf]:'Choisissez votre profil au §1 pour voir votre question.')}</h2>`}
+    :`<p class="tag">Votre question de jury</p><h2>${esc(myProf?s.jury[myProf]:'Choisissez votre profil en haut de l\'écran pour voir votre question.')}</h2>`}
   if(m.type==='poll'){const{a}=counts(m.id,m.o.length),my=a[me];h+=`<p class="tag">${s.profil?'L\'énigme':'Sondage'}</p><h2>${esc(m.q)}</h2>`;
     if(!ANIM)h+=`<div class="choice">${m.o.map((o,i)=>`<button data-ans="${i}" data-pid="${m.id}" aria-pressed="${my===i}">${esc(o)}</button>`).join('')}</div>`;
     if(!ANIM)h+=`<p class="msg">${Number.isInteger(my)?'Réponse enregistrée. Vous pouvez la changer. Les résultats s\'affichent sur l\'écran partagé.':'Touchez votre réponse.'}</p>`;
