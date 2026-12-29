@@ -2823,6 +2823,12 @@ function saveGame(st){if(ANIM)myGame=JSON.parse(JSON.stringify(st));setIn(['game
 /* entrer dans un paragraphe : on applique ses effets (jauges, objet) une seule fois */
 function enter(st,id,extra){const t=S[IDX[id]];const before={...st.g};addFx(st,extra);if(t.fx)addFx(st,t.fx);if(t.inv)st.inv[t.inv]=true;
   st.path=(st.path||[]).concat(id);st.dice=null;st.last={from:S[cur].id,to:id,before};return t}
+/* fin : « raisonné » exige Bien-être + Engagement ≥ 14, au plus un choix sévère et aucun laisser-faire.
+   Pour chaque vote, seul le dernier choix retenu compte (second vote après « Je demande la parole », annulation). */
+const STRICT=['p3','p20','p42'],LAXIST=['p5','p22','p44'];
+function finFor(st){const g=st.g,p=st.path||[];let ns=0,nl=0;
+  S.filter(s=>s.vote).forEach(v=>{const gos=v.vote.o.map(o=>o.go);let last=null;p.forEach(id=>{if(gos.includes(id))last=id});if(STRICT.includes(last))ns++;if(LAXIST.includes(last))nl++});
+  if(g.b+g.e>=14&&ns<=1&&nl===0)return 'p38';if(ns>=2)return 'p39';return g.a>g.m&&ns>=1?'p39':g.a>g.m&&nl===0?'p39':'p40'}
 function choose(i){const s=S[cur];if(!ANIM||!s.vote)return;const o=s.vote.o[i];const st=game();
   if(o.pw&&st.pw[o.pw])return msg('Ce pouvoir a déjà été utilisé.');if(o.need&&!needOk(st,o))return msg(`Il faut l'atout « ${ITEMS[o.need]} ».`);
   pushHist(st);if(o.pw)st.pw[o.pw]=true;const ex={...(o.fx||{})};
@@ -2837,7 +2843,7 @@ function roll(){const s=S[cur];if(!ANIM||!s.dice)return;const st=game();if(st.di
   pushHist(st);const v=1+Math.floor(Math.random()*20);const r=s.dice.r.find(x=>v>=x[0]&&v<=x[1]);addFx(st,r[2]);st.dice={s:s.id,v,txt:r[3],go:r[4]||null,at:Date.now()};saveGame(st)}
 function cont(doOpt){const s=S[cur];const st=game();
   if(s.dice){const d=st.dice&&st.dice.s===s.id?st.dice:null;if(!d)return msg("Lancez d'abord le dé.");if(d.go){pushHist(st);enter(st,d.go);saveGame(st);return go(IDX[d.go])}}
-  if(s.comptes||s.toFin){const g=st.g,to=g.b+g.e>=14?'p38':g.a>g.m?'p39':'p40';pushHist(st);enter(st,to);saveGame(st);return go(IDX[to])}
+  if(s.comptes||s.toFin){const to=finFor(st);pushHist(st);enter(st,to);saveGame(st);return go(IDX[to])}
   if(s.go){let g=s.go;if(S[IDX[g]].optional&&doOpt!==true)g=S[IDX[g]].go;const t=S[IDX[g]];if(t.fx||t.inv){pushHist(st);enter(st,g);saveGame(st)}else if(st.path[st.path.length-1]!==g){st.path=st.path.concat(g);saveGame(st)}
     return go(IDX[g])}
   go(cur+1)}
@@ -3029,7 +3035,7 @@ function drawCarte(){document.title='Carte des choix · Webinaire 3';
     let suites='';
     if(s.vote)suites=s.vote.o.map(o=>`<li>${esc(o.t)}${o.need?` <i>(atout « ${esc(ITEMS[o.need])} »)</i>`:''}${o.pw?` <i>(pouvoir ${esc(PROFILS[o.pw])})</i>`:''} → <b>${esc(lab(o.go))}</b></li>`).join('');
     else if(s.dice)suites=s.dice.r.map(r=>`<li>Dé ${r[0]}-${r[1]} : ${esc(r[3])}${r[4]?` → <b>${esc(lab(r[4]))}</b>`:''}</li>`).join('')+(s.go?`<li>Sinon → <b>${esc(lab(s.go))}</b></li>`:'');
-    else if(s.comptes||s.toFin)suites='<li>Selon les jauges → §38, §39 ou §40</li>';
+    else if(s.comptes||s.toFin)suites='<li>§38 raisonné : Bien-être + Engagement ≥ 14, au plus un choix sévère (confisquer, ramasser, papier), aucun laisser-faire (laisser filer, rien, Pronote tel quel)</li><li>§39 silencieux : au moins deux choix sévères, ou Attention > Motivation</li><li>§40 connecté : sinon</li>';
     else if(s.go)suites=`<li>→ <b>${esc(lab(s.go))}</b></li>`;
     if(s.pwAct&&s.pwAct.go)suites+=`<li>Pouvoir ${esc(PROFILS[s.pwAct.k])} → <b>${esc(lab(s.pwAct.go))}</b></li>`;
     const extra=[s.qcm?`QCM : ${esc(s.qcm.q)}`:'',s.mod&&s.mod.q?`${s.mod.type==='wall'?'Mur':'Sondage'} : ${esc(s.mod.q)}`:'',s.vote?`Vote : ${esc(s.vote.q)}`:'',s.inv?`Atout : ${esc(ITEMS[s.inv]||s.inv)}`:''].filter(Boolean).join('<br>');
@@ -3285,7 +3291,7 @@ if(PREV){cur=fromHash();const gate=document.createElement('div');gate.id='gate';
 else if(ANIM&&new URLSearchParams(location.search).has('carte'))drawCarte();else{cur=ANIM?fromHash():0;render();setMode(false,'Connexion…');connect();}
 setInterval(()=>{if(document.hidden)return;status();if(es&&es.readyState===1&&live)return;if(Date.now()-lastUp<3500)return;lightPoll()},4000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!poll&&(!es||es.readyState===2))connect()});
-window.__w3={S,keepMine,resetStages,applyAt,cur:()=>cur};
+window.__w3={S,keepMine,resetStages,applyAt,finFor,cur:()=>cur};
 
 }
 </script>
