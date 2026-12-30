@@ -823,6 +823,8 @@ body:not(.part) .chstat span{font-size:clamp(17px,1.4vw,22px)}
 #stage .herop img{object-position:55% 50%}
 #stage .hero::after{content:"";position:absolute;right:0;bottom:0;width:clamp(80px,9vw,150px);aspect-ratio:1;background:var(--blue);clip-path:polygon(100% 0,100% 100%,0 100%);opacity:.9;pointer-events:none;z-index:2}
 #stage .herop figcaption{right:auto;left:12px}
+#stage[data-sid=brise]>.scene .pic img,#stage[data-sid=brise]>.scene img{max-height:calc(100vh - 330px);object-fit:contain}
+#stage[data-sid=brise] .cloud{max-height:calc(100vh - 420px);overflow:hidden}
 
 </style>
 </head>
@@ -3148,7 +3150,7 @@ var qrcode = function() {
 </script>
 <script>
 {
-const APPV="1798648845";
+const APPV="1798649088";
 /* ===================== RÉGLAGES ===================== */
 const LIEN_COURT="";
 /* Laisser vide : le QR code reprend automatiquement l'adresse où la page est publiée (GitHub, Forge…) */
@@ -3180,7 +3182,7 @@ const S=[
 {id:"accueil",wait:true,nav:"Accueil",lieu:"Accueil"},
 {id:"teaser",nav:"Bande-annonce",lieu:"Accueil",t:"Bande-annonce",dur:1,video:"Teaser webinaire 3.mp4?v=20261230",links:[["Ouvrir la bande-annonce dans un nouvel onglet","Teaser%20webinaire%203.mp4?v=20261230"]],short:"Regardez l'écran partagé : la bande-annonce de l'aventure.",txt:["Avant de commencer, la bande-annonce de l'aventure (moins d'une minute)."],go:"quiest"},
 {id:"quiest",noSc:true,noPg:true,nav:"Qui est là ?",lieu:"Accueil",t:"Qui est là ?",dur:1,txt:["Choisissez votre profil sur votre téléphone : le nuage montre qui compose le groupe."],short:"Choisissez votre profil : vous apparaîtrez dans le nuage.",mod:{type:"who",id:"who"},go:"brise"},
-{id:"brise",noSc:true,nav:"Brise-glace",lieu:"Accueil",t:"Brise-glace",dur:2,keepPic:true,pics:[["bulle.jpg","Une bulle de savon gelée posée sur la neige",""]],txt:["Avant de rencontrer Jeanne, un mot sur vous."],mod:{type:"wall",cloud:true,id:"brise",q:"Comment vous sentez-vous, en un mot ?"},go:"p1"},
+{id:"brise",noSc:true,noPg:true,nav:"Brise-glace",lieu:"Accueil",t:"Brise-glace",dur:2,keepPic:true,pics:[["bulle.jpg","Une bulle de savon gelée posée sur la neige",""]],txt:["Avant de rencontrer Jeanne, un mot sur vous."],mod:{type:"wall",cloud:true,id:"brise",q:"Comment vous sentez-vous, en un mot ?"},go:"p1"},
 {id:"p1",n:1,nav:"§1",lieu:L0,t:"Le réveil",
  txt:["Lundi, 6 h 30. Le réveil sonne, mais Jeanne a déjà son téléphone en main : hier soir, elle a écrit à Inès, sa meilleure amie partie dans un autre lycée, et attend sa réponse. Jeanne est en seconde au lycée Jean-Moulin, où elle est interne du lundi au vendredi. Vous allez la suivre toute la semaine, car vous êtes affecté dans son lycée : choisissez votre profil.","Les quatre jauges de la classe commencent à 5 sur 10. Chaque choix du groupe les fera bouger.","Avant d'entrer, la grande question du jour : votre réponse sera comparée à celle de la fin."],
  ph:PH("jeanne-reveil.jpg","Jeanne au lit, son téléphone en main, au moment où son réveil sonne"),profil:true,mod:{type:"poll",id:"enigme1",q:ENIGME.q,o:ENIGME.o},go:"p2"},
