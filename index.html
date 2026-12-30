@@ -804,6 +804,10 @@ body.part .whoc{min-height:0}
 body:not(.part) #stage[data-sid=quiest]{grid-template-columns:minmax(0,1fr)!important}
 body:not(.part) #stage[data-sid=quiest]>*{grid-column:1/-1!important;grid-row:auto!important}
 body:not(.part) #stage[data-sid=quiest] .whoc{min-height:40vh;font-size:clamp(18px,1.7vw,26px)}
+.welz .zs{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px 10px}
+.welz .zs li{padding:8px 12px}
+.refb{font:inherit;font-size:13px;font-weight:700;background:var(--soft,#eef4fb);color:var(--ink);border:1px solid var(--line,#d6dde8);border-radius:999px;padding:6px 14px;margin:0 0 6px;cursor:pointer}
+body:not(.part) .refb{display:none}
 
 </style>
 </head>
@@ -829,7 +833,7 @@ body:not(.part) #stage[data-sid=quiest] .whoc{min-height:40vh;font-size:clamp(18
 </div>
 <button id="bagbtn" class="bagbtn" hidden aria-label="Ouvrir mon sac">🎒 Mon sac <b id="bagn"></b></button>
 <div id="bagov" class="bagov" hidden></div>
-<p class="credit cph">Application construite par Amélie Silvert et conçue à l'aide de l'IA</p>
+<p class="credit cph"><button type="button" id="bRef" class="refb">🔄 Rafraîchir</button><br>Application construite par Amélie Silvert et conçue à l'aide de l'IA</p>
 <div class="sharetip" id="sharetip" hidden></div>
 <div class="keyhelp" id="keyhelp" hidden><div class="khc"><p id="khnote" class="khnote" hidden></p><b>Raccourcis clavier (écran animatrice)</b><dl>
 <dt>→ ou espace</dt><dd>suivant : ouvre un défi, affiche la correction, applique le vote majoritaire ou continue (les activités facultatives sont sautées)</dd><dt>←</dt><dd>étape précédente du paragraphe (scène, gros plan, réponses…), puis paragraphe précédent</dd>
@@ -3129,7 +3133,7 @@ var qrcode = function() {
 </script>
 <script>
 {
-const APPV="1798620253";
+const APPV="1798620765";
 /* ===================== RÉGLAGES ===================== */
 const LIEN_COURT="";
 /* Laisser vide : le QR code reprend automatiquement l'adresse où la page est publiée (GitHub, Forge…) */
@@ -3857,8 +3861,8 @@ function resHTML(){const st=game();const rcs=S.filter(s=>s.rc&&st.path.includes(
   <section class="mod"><p class="tag">Ressources</p><h2>Les sources</h2>${bookOn()?`<h3 class="resh">Le livre de Jeanne</h3><ul class="resl">${BOOK.map(resLine).join('')}</ul>`:''}${RES.map(([h,l])=>`<h3 class="resh">${esc(h)}</h3><ul class="resl">${l.map(resLine).join('')}</ul>`).join('')}
   ${ANIM?`<div class="ctl"><button id="bNew" class="${armed==='new'?'warn':''}">${armed==='new'?'Confirmer : remettre le jeu à zéro':'Nouvelle partie'}</button></div>`:''}</section>`}
 function waitHTML(){if(ANIM&&!revd('hello:accueil'))return `<section class="hero"><div class="herot"><p class="herok">Bienvenue dans le webinaire 3</p><h1>La formation dont vous êtes le héros</h1><p class="heros">Numérique raisonné : comment on fait, concrètement ?</p><div class="heroqr"><canvas id="qrbig" aria-label="QR code pour rejoindre l'appli"></canvas><span>Scannez pour rejoindre l'aventure</span></div><div class="ctl"><button class="main" id="bHello">Commencer</button><span class="note2">Touche →</span></div></div><figure class="herop"><img src="livre-heros.jpg" alt="Un livre ouvert d'où naît une plante, entre un profil humain et des circuits lumineux"><figcaption>Image générée par IA</figcaption></figure></section>`;
-  return ANIM?`<section class="welz"><div class="zh"><h1>Comment ça marche ?</h1></div><div class="wq"><p class="wqq">Moins d'écrans garantissent-ils plus d'attention, de motivation, d'engagement et de bien-être ?</p></div><figure class="pic zp"><img src="${esc(IMG_BUS)}" alt="Jeanne, élève de seconde, sur son téléphone dans le bus"><figcaption class="msg">Voici Jeanne. Vous allez vivre sa semaine et, avec vos votes, construire le lycée de demain, le sien. Les scènes de Jeanne sont illustrées par des images générées par IA.</figcaption></figure><div class="mod qrpage zq"><canvas id="qrbig" aria-label="QR code pour rejoindre l'appli"></canvas><strong class="qrt">Scannez-moi</strong></div><ol class="wsteps zs"><li><b>1</b><span><strong>Scannez le QR code</strong> avec votre téléphone.</span></li><li><b>2</b><span><strong>Choisissez votre profil.</strong></span></li><li><b>3</b><span><strong>Votez</strong> : le groupe décide de la suite de l'histoire.</span></li><li><b>⚡</b><span><strong>Pas d'accord ?</strong> « Je demande la parole » : 30 s pour convaincre, puis on revote. Une fois par profil, deux au plus.</span></li><li><b>🎒</b><span><strong>Votre sac</strong> garde les cartes ressources : vous en citerez une aux témoignages.</span></li></ol></section>`
-  :`<section class="solo"><div class="txtcard waitcard"><p class="kick">Webinaire 3 · Le labo de l'attention</p><div class="okc" aria-hidden="true">✓</div><h1>Bienvenue, vous êtes connecté·e !</h1><p>Gardez cette page ouverte : l'histoire s'affichera ici. Vos votes construisent le lycée de Jeanne.</p><p><b>⚡ Pas d'accord avec un vote ?</b> « Je demande la parole » : 30 secondes pour convaincre.</p><p><b>🎒 Votre sac</b> garde les cartes que vous gagnez.</p><p class="msg">Images des scènes générées par IA.</p></div></section>`}
+  return ANIM?`<section class="welz"><div class="zh"><h1>Comment ça marche ?</h1></div><div class="wq"><p class="wqq">Moins d'écrans garantissent-ils plus d'attention, de motivation, d'engagement et de bien-être ?</p></div><figure class="pic zp"><img src="${esc(IMG_BUS)}" alt="Jeanne, élève de seconde, sur son téléphone dans le bus"><figcaption class="msg">Voici Jeanne. Vous allez vivre sa semaine et, avec vos votes, construire le lycée de demain, le sien. Les scènes de Jeanne sont illustrées par des images générées par IA.</figcaption></figure><div class="mod qrpage zq"><canvas id="qrbig" aria-label="QR code pour rejoindre l'appli"></canvas><strong class="qrt">Scannez-moi</strong></div><ol class="wsteps zs"><li><b>1</b><span><strong>Scannez le QR code</strong> avec votre téléphone.</span></li><li><b>2</b><span><strong>Choisissez votre profil.</strong></span></li><li><b>3</b><span><strong>Votez</strong> : le groupe décide de la suite.</span></li><li><b>⚡</b><span><strong>Pas d'accord ?</strong> « Je demande la parole » : 30 s pour convaincre.</span></li><li><b>🎒</b><span><strong>Votre sac</strong> garde vos cartes : citez-en une aux témoignages.</span></li><li><b>🔄</b><span><strong>Le téléphone ne suit plus ?</strong> Rafraîchissez la page : vous gardez profil et cartes.</span></li></ol></section>`
+  :`<section class="solo"><div class="txtcard waitcard"><p class="kick">Webinaire 3 · Le labo de l'attention</p><div class="okc" aria-hidden="true">✓</div><h1>Bienvenue, vous êtes connecté·e !</h1><p>Gardez cette page ouverte : l'histoire s'affichera ici. Vos votes construisent le lycée de Jeanne.</p><p><b>⚡ Pas d'accord avec un vote ?</b> « Je demande la parole » : 30 secondes pour convaincre.</p><p><b>🎒 Votre sac</b> garde les cartes que vous gagnez.</p><p><b>🔄 Le téléphone ne suit plus ?</b> Touchez « Rafraîchir » en bas de page : vous gardez votre profil et vos cartes.</p><p class="msg">Images des scènes générées par IA.</p></div></section>`}
 
 let lastKey='';
 let lastH='',rTimer=null,touching=0;
@@ -3928,6 +3932,7 @@ function next(){if(pgNext())return;if(PREV&&!document.body.classList.contains('l
 function prev(){if(pgPrev())return;if(PREV){if(stageBack(S[cur]))return;if(cur>0){go(cur-1);resetStages(S[cur])}return}if(ANIM&&stageBack(S[cur]))return;const st=game();const p=st.path;const i=p.lastIndexOf(S[cur].id);if(i>0)return go(IDX[p[i-1]]);go(cur-1)}
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tma){if(ANIM&&!PREV)tmAct(b.closest('.tmr').dataset.tm,b.dataset.tma);return}
+  if(b.id==='bRef'){location.reload();return}
   if(b.dataset.chk!==undefined||b.dataset.chu!==undefined||b.dataset.chr!==undefined){chTap(b);return}
   if(b.dataset.ans!==undefined){if(S[cur].vote&&b.dataset.pid==='v'+S[cur].id&&!canVote(S[cur]))return;answer(b.dataset.pid,+b.dataset.ans);setIn(['answers',b.dataset.pid,me],{v:+b.dataset.ans,at:Date.now()});render();return}
   if(b.id==='bPw30'){if(ANIM){const st=game();st.pwt=Object.assign({},st.pwt||{},{[S[cur].id]:Date.now()});saveGame(st)}return}
