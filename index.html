@@ -816,6 +816,8 @@ body:not(.part) .chrec,body:not(.part) .chdo{font-size:clamp(18px,3.1vh,28px)!im
 body:not(.part) .chsrc{font-size:14px!important}
 body:not(.part) .chstat b{font-size:clamp(26px,4.4vh,42px)}
 body:not(.part) .chstat span{font-size:clamp(17px,1.4vw,22px)}
+.r2q{margin:.6em 0 0;padding:.4em .8em;border-left:4px solid #e57a2e;background:#fff7ef;border-radius:8px;font-style:italic;font-weight:600}
+.r2q cite{display:block;font-style:normal;font-weight:400;font-size:.8em;opacity:.8;margin-top:.2em}
 
 </style>
 </head>
@@ -3141,7 +3143,7 @@ var qrcode = function() {
 </script>
 <script>
 {
-const APPV="1798620958";
+const APPV="1798623055";
 /* ===================== RÉGLAGES ===================== */
 const LIEN_COURT="";
 /* Laisser vide : le QR code reprend automatiquement l'adresse où la page est publiée (GitHub, Forge…) */
@@ -3222,7 +3224,7 @@ const S=[
  txt:["Piquée par M. Morel, Mme Lefèvre se renseigne le soir même sur les sciences cognitives. Elle découvre les travaux de Frédéric Guilleray et décide de tenter l'expérience dès le lendemain.","Le principe : entre deux apports, de courtes activités obligent chacun à transformer l'information, plutôt qu'à la relire.","À quoi servent-elles ? D'abord, à sortir de l'illusion de maîtrise : chaque élève voit ce qu'il a vraiment compris, ce qui aide à lutter contre le décrochage. Ensuite, l'IA peut aider l'enseignant à générer des exercices pertinents. Enfin, à distance, ces exercices permettent de vérifier la compréhension.","D'après Frédéric Guilleray, qui s'appuie sur Proust, Penser vite ou penser bien ?, Odile Jacob, 2021."],
  links:[["Conférence de Frédéric Guilleray (Podeduc)","https://podeduc.apps.education.fr/video/171336-conference-de-frederic-guilleray-les-sciences-cognitives-au-service-de-laccessibilite-des-apprentissages/"]],
  mod:{type:"chain",id:"chinter",q:"Reconstituez le schéma du cerveau prédictif et ses liens causaux",steps:["🧠 Mon modèle interne fait une prédiction","✋ Je réponds (engagement actif)","👀 Je compare ma réponse au retour reçu (feedback)","❌ Je repère mon erreur","🔧 J'ajuste mon modèle"],mix:[3,0,4,2,1],src:"D'après le schéma « Le cerveau prédictif » de Frédéric Guilleray (@sciencesco.com, CC BY-NC-ND), vu au §10 bis."},
- reveal2:{btn:"Afficher la bonne chaîne",t:"Et si on enlève le retour sur l'erreur ?",txt:"Sans comparaison avec un retour, l'erreur passe inaperçue : le modèle ne s'ajuste pas, et l'élève répète sans progresser. Et sans erreur, il n'y a plus rien à ajuster."},go:"ludif"},
+ reveal2:{btn:"Afficher la bonne chaîne",t:"Et si on enlève le retour sur l'erreur ?",txt:"Sans comparaison avec un retour, l'erreur passe inaperçue : le modèle ne s'ajuste pas, et l'élève répète sans progresser. Et sans erreur, il n'y a plus rien à ajuster.",q:"L'erreur est « une source d'information essentielle pour apprendre ».",qs:"Margarida Romero, AIdiots, 2026, p. 51"},go:"ludif"},
 {id:"ludif",prePic:["quiz-tablette.jpg","Sur la tablette, un quiz de français avec points, série et classement"],sidePic:["jeanne-ludif.jpg","Jeanne sourit devant un quiz en ligne : barre de progression, série de bonnes réponses, points et classement"],noPg:true,joinTxt:"Le jeu est une mécanique, pas un écran.",nav:"§11 ter",lieu:L1,t:"Faut-il forcément ludifier ?",reveal:true,dur:3,defi:{t:"Mme Lefèvre réfléchit",txt:["Le soir, Mme Lefèvre repense à la panne du Kahoot et aux paroles de M. Morel. Ses élèves adorent les quiz… mais apprennent-ils mieux pour autant ?","Faut-il forcément ludifier ? Et forcément avec du numérique ? Répondez à l'oral ou dans le chat."],an:"Laissez répondre, puis révélez.",ph:"Faut-il forcément ludifier ? Et forcément avec du numérique ?",sub:"Répondez à l'oral ou dans le chat.",btn:"Révéler"},txt:["Ludifier, c'est utiliser des mécaniques de jeu : défis, récit, choix, jauges. Pas forcément un écran. La preuve : vous jouez à un livre-jeu depuis le début, et il marcherait aussi sur papier.","Et le jeu ne fait pas tout : l'effet des jeux sérieux sur la motivation est « en moyenne nul » (Cnesco). Sans jeu, le numérique garde de vrais atouts : évaluer, s'entraîner, signaler l'erreur tout de suite."],apport:["Établi : le feedback est l'un des facteurs de réussite « les plus solidement établis », et le numérique y contribue (Tricot et Chesné, Cnesco, 2020, p. 40).","Nuance : le gain reste modéré en moyenne (p. 9), et un retour élaboré est « difficile à mettre en œuvre » (p. 40)."],sideLinks:[["Rapport de synthèse du Cnesco (2020)","https://www.cnesco.fr/wp-content/uploads/2024/07/Cnesco_Numerique_Tricot__Chesne_Rapport_synthese.pdf"]],rc:"Le jeu n'est pas obligatoire ; le retour sur l'erreur, si.",go:"ouv12"},
 {id:"ouv12",nav:"Le CDI",lieu:L2,t:"Au CDI : rechercher à l'ancienne",dur:0.25,noDisc:true,sidePic:["cdi-porte.jpg","La porte vitrée du CDI, avec l'affichette « Portable interdit, livres et sourires bienvenus ! »"],txt:["Sans IA, sans Google et sans téléphone ?"],short:"Au CDI : rechercher à l'ancienne, sans IA, sans Google et sans téléphone ?",go:"p12"},
 {id:"p12",dur:5,n:12,nav:"§12",lieu:L2,t:"Le jackpot",img:IMG_JFK_DEFI,imgAlt:"Une du New York Times datée du lundi 27 janvier 1973, avec une photo de signature des accords de paix de Paris",
@@ -3511,7 +3513,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 const revd=k=>!!(game().rev||{})[k];
 const optOn=s=>!s.opt||revd('opt:'+s.id);
 const r2On=s=>!!s.reveal2&&revd('r2:'+s.id);
-const r2HTML=s=>!r2On(s)?'':s.reveal2.row?`<div class="r2row">${phHTML({pics:s.reveal2.pics})}<div class="rcard" style="border-style:solid"><small>${esc(s.reveal2.t)}</small>${esc(s.reveal2.txt)}</div></div>`:`<div class="rcard" style="border-style:solid"><small>${esc(s.reveal2.t)}</small>${esc(s.reveal2.txt)}</div>`+phHTML({pics:s.reveal2.pics});
+const r2HTML=s=>!r2On(s)?'':s.reveal2.row?`<div class="r2row">${phHTML({pics:s.reveal2.pics})}<div class="rcard" style="border-style:solid"><small>${esc(s.reveal2.t)}</small>${esc(s.reveal2.txt)}${s.reveal2.q&&ANIM?`<blockquote class="r2q">${esc(s.reveal2.q)}<cite>${esc(s.reveal2.qs)}</cite></blockquote>`:''}</div></div>`:`<div class="rcard" style="border-style:solid"><small>${esc(s.reveal2.t)}</small>${esc(s.reveal2.txt)}${s.reveal2.q&&ANIM?`<blockquote class="r2q">${esc(s.reveal2.q)}<cite>${esc(s.reveal2.qs)}</cite></blockquote>`:''}</div>`+phHTML({pics:s.reveal2.pics});
 const ansOn=s=>!s.after||revd('ans:'+s.id);
 function setRev(k,v){const st=game();st.rev=Object.assign({},st.rev||{});if(v)st.rev[k]=true;else delete st.rev[k];{const s=S[cur];if(s&&s.defi&&s.defi.direct&&k==='zoom2:'+s.id){if(v)st.rev['open:'+s.id]=true;else delete st.rev['open:'+s.id]}}saveGame(st)}
 const needSc=s=>!!(!s.noSc&&(s.ph||s.img||s.pics)&&(s.vote||s.mod||s.q)&&!s.defi);
@@ -3631,7 +3633,7 @@ function chStats(m){const per=m.steps.map((_,k)=>liveAns(m.id+k));const who=Obje
   who.forEach(w=>{let all=true;m.steps.forEach((_,k)=>{if(per[k][w]!==k){bad[k]++;all=false}});if(all)ok++});
   let wk=-1,wn=0;bad.forEach((n,k)=>{if(n>wn){wn=n;wk=k}});return{n:who.length,ok,wk,wn}}
 const chArrow='<li class="charr" aria-hidden="true">↓</li>';const chArrowR='<li class="charr" aria-hidden="true">→</li>';
-function chainHTML(s,m){let h=`<p class="tag">Activité intercalaire</p><h2 class="chq">${esc(m.q)}</h2><p class="chrec">${ANIM?'🧠 Rappelez-vous : ce schéma vous a été expliqué il y a quelques diapos. À vous de le retrouver de mémoire !':'🧠 Vu il y a quelques diapos : retrouvez-le de mémoire !'}</p>`;
+function chainHTML(s,m){const rv=ANIM&&r2On(s);let h=`<p class="tag">Activité intercalaire</p><h2${rv?'':' class="chq"'}>${esc(m.q)}</h2>`+(rv?'':`<p class="chrec">${ANIM?'🧠 Rappelez-vous : ce schéma vous a été expliqué il y a quelques diapos. À vous de le retrouver de mémoire !':'🧠 Vu il y a quelques diapos : retrouvez-le de mémoire !'}</p>`);
   if(ANIM){const t=chStats(m);h+=`<div class="chstat"><div><b>${t.n}</b><span>chaîne${t.n>1?'s':''} envoyée${t.n>1?'s':''}</span></div><div><b>${t.ok}</b><span>juste${t.ok>1?'s':''}</span></div></div>`;
     if(r2On(s)){h+=`<ol class="chain big">${m.steps.map((x,i)=>`${i?chArrowR:''}<li>${esc(x)}</li>`).join('')}</ol><p class="chloop">↺ Le modèle ajusté fait une nouvelle prédiction : la boucle recommence.</p>`;
       if(t.wk>=0)h+=`<p class="chbad">Étape la plus souvent mal placée : <b>${esc(m.steps[t.wk])}</b> (${t.wn} fois)</p>`}
