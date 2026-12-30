@@ -808,6 +808,14 @@ body:not(.part) #stage[data-sid=quiest] .whoc{min-height:40vh;font-size:clamp(18
 .welz .zs li{padding:8px 12px}
 .refb{font:inherit;font-size:13px;font-weight:700;background:var(--soft,#eef4fb);color:var(--ink);border:1px solid var(--line,#d6dde8);border-radius:999px;padding:6px 14px;margin:0 0 6px;cursor:pointer}
 body:not(.part) .refb{display:none}
+.chrec{font-weight:700;color:#2f6db5;background:#eef4fb;border-radius:12px;padding:.5em .8em;margin:.4em 0 .6em}
+.chdo{font-weight:700;margin:.8em 0}
+.chsrc{font-size:.8em;opacity:.75}
+body:not(.part) #stage[data-sid=inter]>.mod h2.chq{font-size:clamp(24px,4.2vh,40px)!important;line-height:1.15}
+body:not(.part) .chrec,body:not(.part) .chdo{font-size:clamp(18px,3.1vh,28px)!important}
+body:not(.part) .chsrc{font-size:14px!important}
+body:not(.part) .chstat b{font-size:clamp(26px,4.4vh,42px)}
+body:not(.part) .chstat span{font-size:clamp(17px,1.4vw,22px)}
 
 </style>
 </head>
@@ -3133,7 +3141,7 @@ var qrcode = function() {
 </script>
 <script>
 {
-const APPV="1798620765";
+const APPV="1798620958";
 /* ===================== RÉGLAGES ===================== */
 const LIEN_COURT="";
 /* Laisser vide : le QR code reprend automatiquement l'adresse où la page est publiée (GitHub, Forge…) */
@@ -3623,11 +3631,11 @@ function chStats(m){const per=m.steps.map((_,k)=>liveAns(m.id+k));const who=Obje
   who.forEach(w=>{let all=true;m.steps.forEach((_,k)=>{if(per[k][w]!==k){bad[k]++;all=false}});if(all)ok++});
   let wk=-1,wn=0;bad.forEach((n,k)=>{if(n>wn){wn=n;wk=k}});return{n:who.length,ok,wk,wn}}
 const chArrow='<li class="charr" aria-hidden="true">↓</li>';const chArrowR='<li class="charr" aria-hidden="true">→</li>';
-function chainHTML(s,m){let h=`<p class="tag">Activité intercalaire</p><h2>${esc(m.q)}</h2>`;
+function chainHTML(s,m){let h=`<p class="tag">Activité intercalaire</p><h2 class="chq">${esc(m.q)}</h2><p class="chrec">${ANIM?'🧠 Rappelez-vous : ce schéma vous a été expliqué il y a quelques diapos. À vous de le retrouver de mémoire !':'🧠 Vu il y a quelques diapos : retrouvez-le de mémoire !'}</p>`;
   if(ANIM){const t=chStats(m);h+=`<div class="chstat"><div><b>${t.n}</b><span>chaîne${t.n>1?'s':''} envoyée${t.n>1?'s':''}</span></div><div><b>${t.ok}</b><span>juste${t.ok>1?'s':''}</span></div></div>`;
     if(r2On(s)){h+=`<ol class="chain big">${m.steps.map((x,i)=>`${i?chArrowR:''}<li>${esc(x)}</li>`).join('')}</ol><p class="chloop">↺ Le modèle ajusté fait une nouvelle prédiction : la boucle recommence.</p>`;
       if(t.wk>=0)h+=`<p class="chbad">Étape la plus souvent mal placée : <b>${esc(m.steps[t.wk])}</b> (${t.wn} fois)</p>`}
-    else h+=`<p class="note2">Sur les téléphones : toucher les étiquettes dans l'ordre. La bonne chaîne reste masquée.</p>`;
+    else h+=`<p class="chdo">📱 Sur votre téléphone, touchez les étiquettes dans le bon ordre.</p>`;
     return h+`<p class="chsrc">${esc(m.src)}</p>`}
   const left=m.mix.filter(k=>!CHN.includes(k));
   h+=`<p class="msg">${CHD?(chOk()?'Bravo, chaîne juste ! 🔗':'Envoyé. Comparez avec la bonne chaîne sur l\'écran partagé.'):'Touchez les étiquettes dans l\'ordre, de la première cause à la dernière.'}</p>`;
