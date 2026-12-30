@@ -3090,7 +3090,7 @@ var qrcode = function() {
 </script>
 <script>
 {
-const APPV="1798613760";
+const APPV="1798614209";
 /* ===================== RÉGLAGES ===================== */
 const LIEN_COURT="";
 /* Laisser vide : le QR code reprend automatiquement l'adresse où la page est publiée (GitHub, Forge…) */
@@ -3341,7 +3341,7 @@ function enter(st,id,extra){const t=S[IDX[id]];const before={...st.g};addFx(st,e
    Pour chaque vote, seul le dernier choix retenu compte (second vote après « Je demande la parole », annulation). */
 const STRICT=['p3','p20','p42'],LAXIST=['p5','p22','p44'];
 function finFor(st){const g=st.g,p=st.path||[];let ns=0,nl=0;
-  S.filter(s=>s.vote).forEach(v=>{const gos=v.vote.o.map(o=>o.go);let last=null;p.forEach(id=>{if(gos.includes(id))last=id});if(STRICT.includes(last))ns++;if(LAXIST.includes(last))nl++});
+  S.filter(s=>s.vote).forEach(v=>{const gos=v.vote.o.map(o=>o.go);let last=null;p.forEach(id=>{if(gos.includes(id))last=id});if(STRICT.includes(last))ns++;if(LAXIST.includes(last))nl++});if(p.includes('p8r'))ns=Math.max(0,ns-1);/* relancer le Kahoot = choix d'écran : annule un choix sévère */
   if(g.b+g.e>=14&&ns<=1&&nl===0)return 'p38';if(ns>=2)return 'p39';return g.a>g.m&&ns>=1?'p39':g.a>g.m&&nl===0?'p39':'p40'}
 function choose(i){const s=S[cur];if(!ANIM||!s.vote)return;const o=s.vote.o[i];const st=game();
   if(o.pw&&st.pw[o.pw])return msg('Ce pouvoir a déjà été utilisé.');if(o.need&&!needOk(st,o))return msg(`Il faut l'atout « ${ITEMS[o.need]} ».`);
