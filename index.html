@@ -753,6 +753,14 @@ body:not(.anim) main,body:not(.anim) #stage{padding-bottom:84px}
 .pwend{display:flex;align-items:center;gap:14px;margin:8px 0;padding:10px 16px;border-radius:14px;background:#fde8f1;color:#8a1f4f;font-size:clamp(22px,2.2vw,34px)}
 .pwclock{font-size:1.6em;animation:wig .6s ease-in-out 3}
 @media (prefers-reduced-motion:reduce){.pwclock{animation:none}}
+body.part #stage>.mod~.mod,#stage.vt>.mod~.mod{grid-column:1/-1}
+body.part #stage>.scene:has(~.mod~.mod),#stage.vt>.scene:has(~.mod~.mod){grid-row:auto;grid-column:1/-1}
+body.part #stage>.mod,#stage.vt>.mod{grid-column:1/-1}
+.bagbtn{padding:7px 12px;font-size:15px;opacity:.96}
+#stage .atline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 16px!important;font-size:clamp(16px,1.3vw,20px);animation:none}
+#stage .atline .ico{width:34px;height:34px}
+#stage .mod .atline{display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;justify-content:flex-start;text-align:left;gap:4px 10px;margin:4px 0 6px;padding:6px 12px!important;border-width:2px;border-radius:12px;font-size:clamp(15px,1.2vw,18px)}
+#stage .mod .atline .ico,#stage .mod .atline .ico img{width:28px!important;height:28px!important}
 
 </style>
 </head>
@@ -3078,7 +3086,7 @@ var qrcode = function() {
 </script>
 <script>
 {
-const APPV="1798613335";
+const APPV="1798613589";
 /* ===================== RÉGLAGES ===================== */
 const LIEN_COURT="";
 /* Laisser vide : le QR code reprend automatiquement l'adresse où la page est publiée (GitHub, Forge…) */
@@ -3522,7 +3530,7 @@ const needOk=(st,o)=>!o.need||st.inv[o.need]||(atUsed(S[cur])[o.need]>0);
 function useHTML(s){if(!s.use)return '';const u=atUsed(s),on=s.use.items.filter(k=>u[k]);
   if(!s.vote&&revd('cl:'+s.id))return '';
   if(ANIM&&!s.vote)return '';
-  if(ANIM){if(!on.length)return '';return `<section class="mod atuse"><div class="atbig">${on.map(k=>ico(k,'xl')).join('')}</div><p class="tag">Atout activé</p><h2>${on.map(k=>`${esc(ITEMS[k])}`).join(' · ')}</h2><p class="msg">Activé par ${on.reduce((n,k)=>n+u[k],0)} participant${on.reduce((n,k)=>n+u[k],0)>1?'s':''}</p><p>${esc(s.use.txt)}</p>${Object.keys(s.use.poster||{}).filter(k=>u[k]).map(k=>`<figure class="pic"><img src="${s.use.poster[k][0]}" alt="${esc(s.use.poster[k][1])}"></figure>`).join('')}</section>`}
+  if(ANIM){if(!on.length)return '';const nn=on.reduce((n,k)=>n+u[k],0);return `<section class="mod atuse atline">${on.map(k=>ico(k,'sm')).join('')}<b>Atout activé : ${on.map(k=>esc(ITEMS[k])).join(' · ')}</b><span>(${nn} participant${nn>1?'s':''})</span><span>${esc(s.use.txt)}</span></section>`;return `<section class="mod atuse"><div class="atbig">${on.map(k=>ico(k,'xl')).join('')}</div><p class="tag">Atout activé</p><h2>${on.map(k=>`${esc(ITEMS[k])}`).join(' · ')}</h2><p class="msg">Activé par ${on.reduce((n,k)=>n+u[k],0)} participant${on.reduce((n,k)=>n+u[k],0)>1?'s':''}</p><p>${esc(s.use.txt)}</p>${Object.keys(s.use.poster||{}).filter(k=>u[k]).map(k=>`<figure class="pic"><img src="${s.use.poster[k][0]}" alt="${esc(s.use.poster[k][1])}"></figure>`).join('')}</section>`}
   const mine=s.use.items.filter(k=>myInv[k]);if(!mine.length)return '';const myUse=liveAns('at'+s.id)[me];
   if(Number.isInteger(myUse))return `<section class="mod atuse"><div class="atbig">${ico(ATL[myUse],'xl')}</div><p class="tag">Atout activé</p><p>${esc(s.use.txt)}</p><p class="msg">${s.vote?'C\'est affiché sur l\'écran partagé.':'Cet indice n\'apparaît que sur votre téléphone.'}</p></section>`;
   return `<section class="mod atuse"><p class="tag">Vous avez un atout</p><div class="ctl">${mine.map(k=>`<button class="main" data-ans="${ATL.indexOf(k)}" data-pid="at${s.id}">${ico(k,'sm')} Utiliser : ${esc(ITEMS[k])}</button>`).join('')}</div></section>`}
@@ -3780,6 +3788,7 @@ function render0(){clearTimeout(rTimer);rTimer=null;const s=S[cur];checkAward();
     else if(s.vote){if(s.mod&&!s.wallFirst){h+=wallRev(s.mod)?voteHTML(s)+modHTML(s):modHTML(s)}else h+=voteHTML(s)}else if(s.qcm){h+=qcmHTML(s);if(s.mod)h+=modHTML(s)}else if(s.dice)h+=diceHTML(s);else if(s.opt&&!optOn(s)){if(ANIM)h+=`<section class="mod"><p class="tag">Activité facultative</p><h2>${esc(s.opt.label)} · ≈ ${s.opt.min} min</h2><p>${esc(s.opt.txt)}</p><div class="ctl"><button id="bOpt">Lancer l'activité</button></div>${nextHTML(s)}<p class="msg" id="msg"></p></section>`}else if(s.mod||s.jury)h+=modHTML(s);
     else if(ANIM)h+=`<section class="mod${PR?' picr':''}${s.sheet?' fiche':''}">${s.vidR&&s.yt?videoHTML(s):''}${s.sidePic&&opened(s)?illHTML({ill:s.sidePic}):s.prePic&&!opened(s)?illHTML({ill:s.prePic}):''}${PR?imgHTML(s)+phHTML(s):''}${s.boxRight?boxesHTML(s):''}${s.sideNote?`<p class="qnote" style="margin:4px 0 14px">${esc(s.sideNote)}</p>`:''}${s.recap?`<p class="tag">Trois idées à garder</p><div class="pill4 rec3">${s.recap.map((p,i)=>`<div class="pil"><b>${i+1}. ${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join('')}</div><p class="recfin">${esc(s.recapFin)}</p>`:''}${s.pillars?`<p class="tag">Les quatre piliers de l'apprentissage</p><div class="pill4">${s.pillars.map((p,i)=>`<div class="pil${i===3?' on':''}"><b>${i+1}. ${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join('')}</div><p class="note2">D'après Stanislas Dehaene, Collège de France</p>`:''}${s.sideLinks?linksHTML({links:s.sideLinks}):''}${s.sheet?ficheHTML(s):''}${s.comptes||s.noDisc||s.sheet?'':`<p class="tag">${s.fin?'Fin de l\'histoire':s.reveal?'Révélation':s.fx?'Conséquence':s.video?'Vidéo':'Discussion'}</p>`}${s.comptes?nextHTML(s):`<h2>${s.fin?`Allez maintenant au paragraphe de votre profil (§34 à §37).</h2><p class="msg">Vos jauges : Bien-être + Engagement = ${game().g.b+game().g.e} · Attention ${game().g.a} · Motivation ${game().g.m}</p><h2 hidden>`:s.reveal?(s.joinTxt!==undefined?s.joinTxt:'Tous les chemins se rejoignent ici.'):s.sheet?'':s.fx?'Les jauges ont bougé.':s.video?'Lancez la bande-annonce.':s.noDisc?'':'À vous la parole.'}</h2>${nextHTML(s)}`}<p class="msg" id="msg"></p></section>`;
     else h+=s.comptes?`<section class="mod"><p class="tag">Les comptes</p><h2>Bien-être + Engagement = ${st.g.b+st.g.e}</h2><p>Attention ${st.g.a} · Motivation ${st.g.m}</p><p class="msg">L'animatrice révèle la fin…</p></section>`:''}
+  if(ANIM&&h.includes('atline')){const m=h.match(/<section class="mod atuse atline">[\s\S]*?<\/section>/);if(m){const rest=h.replace(m[0],''),line=m[0].replace('<section class="mod atuse atline">','<div class="atuse atline">').replace(/<\/section>$/,'</div>');const ix=rest.indexOf('</h2>',rest.indexOf('<section class="mod'));h=ix>0?rest.slice(0,ix+5)+line+rest.slice(ix+5):h}}
   /* éviter de recréer l'iframe du memory à chaque mise à jour */
   const wsc=[...document.querySelectorAll('#stage .wall')].map(w=>w.scrollTop);const wy=scrollY;
   if(s.memory&&!ANIM&&lastKey==='memory'&&$('#stage iframe')){}else if(h!==lastH){const same=lastKey===(s.memory&&!ANIM?'memory':s.id);lastH=h;
