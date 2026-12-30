@@ -3053,7 +3053,7 @@ var qrcode = function() {
 </script>
 <script>
 {
-const APPV="1798573916";
+const APPV="1798612043";
 /* ===================== RÉGLAGES ===================== */
 const LIEN_COURT="";
 /* Laisser vide : le QR code reprend automatiquement l'adresse où la page est publiée (GitHub, Forge…) */
@@ -3927,11 +3927,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if
 function docEmbed(h){let u;try{u=new URL(h,location.href)}catch(e){return null}
   const yt=u.hostname==='youtu.be'?u.pathname.slice(1):/youtube\.com$/.test(u.hostname)?(u.searchParams.get('v')||(u.pathname.match(/\/(?:shorts|embed)\/([^/?]+)/)||[])[1]):null;
   if(yt){const t=parseInt(u.searchParams.get('t')||u.searchParams.get('start')||'0',10)||0;return 'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(yt)+'?autoplay=1&rel=0'+(t?'&start='+t:'')}
-  if(u.hostname==='silverteacher.github.io'||u.origin===location.origin)return u.href;return null}
+  if((u.origin===location.origin||u.protocol==='file:')&&u.pathname===location.pathname)return null;if(!/^https?:$/.test(u.protocol)&&u.protocol!=='file:')return null;return u.href}
 function closeDoc(){const d=document.getElementById('docov');if(d)d.remove()}
-document.addEventListener('click',e=>{if(!ANIM)return;const a=e.target.closest('a[href]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;const src=docEmbed(a.getAttribute('href'));if(!src)return;
+document.addEventListener('click',e=>{if(!ANIM)return;const a=e.target.closest('a[href]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;const hr=a.getAttribute('href')||'';if(hr.startsWith('#')||a.hasAttribute('download')||/^(mailto|tel|javascript):/i.test(hr))return;const src=docEmbed(hr);if(!src)return;
   e.preventDefault();e.stopPropagation();closeDoc();const d=document.createElement('div');d.id='docov';
-  d.innerHTML=`<div class="docbar"><span>${esc(a.textContent.replace(/\s*↗\s*$/,'').trim()).slice(0,140)}</span><a href="${esc(a.href)}" target="_blank" rel="noopener">Nouvel onglet ↗</a><button class="main" id="docx">✕ Fermer</button></div><iframe src="${esc(src)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`;
+  d.innerHTML=`<div class="docbar"><span>${esc(a.textContent.replace(/\s*↗\s*$/,'').trim()).slice(0,140)}</span><a class="docnew" href="${esc(a.href)}" target="_blank" rel="noopener">Page blanche ? Ouvrir dans un nouvel onglet ↗</a><button class="main" id="docx">✕ Fermer</button></div><iframe src="${esc(src)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`;
   document.body.appendChild(d);d.querySelector('#docx').onclick=closeDoc;d.onclick=ev=>{if(ev.target===d)closeDoc()}},true);
 window.addEventListener('keydown',e=>{if(!document.getElementById('docov'))return;if(e.key==='Escape')closeDoc();e.stopImmediatePropagation();e.preventDefault()},true);
 
