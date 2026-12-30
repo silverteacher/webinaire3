@@ -821,6 +821,8 @@ body:not(.part) .chstat span{font-size:clamp(17px,1.4vw,22px)}
 #stage .hero{position:fixed;inset:0;z-index:950;border-radius:0;min-height:0;grid-template-columns:minmax(0,35fr) minmax(0,65fr)}
 #stage .hero h1{font-size:clamp(34px,min(4vw,7.5vh),64px)}
 #stage .herop img{object-position:55% 50%}
+#stage .hero::after{content:"";position:absolute;right:0;bottom:0;width:clamp(80px,9vw,150px);aspect-ratio:1;background:var(--blue);clip-path:polygon(100% 0,100% 100%,0 100%);opacity:.9;pointer-events:none;z-index:2}
+#stage .herop figcaption{right:auto;left:12px}
 
 </style>
 </head>
@@ -3146,7 +3148,7 @@ var qrcode = function() {
 </script>
 <script>
 {
-const APPV="1798648551";
+const APPV="1798648845";
 /* ===================== RÉGLAGES ===================== */
 const LIEN_COURT="";
 /* Laisser vide : le QR code reprend automatiquement l'adresse où la page est publiée (GitHub, Forge…) */
