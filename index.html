@@ -765,6 +765,11 @@ body.part #stage[data-sid^=qz]{grid-template-columns:minmax(0,1fr)!important}
 body.part #stage[data-sid^=qz]>.mod{order:-1}
 body.part .qcmb .choice button{height:auto!important;min-height:0!important;display:flex;align-items:center;gap:10px;white-space:normal;line-height:1.25}
 body.part .qcmb .choice button .lt{flex:none}
+#docov .doccard{flex:1;overflow:auto;background:#fffdf7;color:#1f2a44;padding:clamp(24px,5vh,56px) clamp(24px,7vw,110px);font-size:clamp(20px,2.4vw,30px);line-height:1.4}
+#docov .doccard h2{font-size:clamp(28px,3.6vw,48px);margin:.2em 0 .6em}
+#docov .doccard .dcsrc{font-size:.8em;color:#5b6478;margin:0}
+#docov .doccard li{margin:.4em 0}
+#docov .doccard .dcnote{font-size:.7em;color:#5b6478;margin-top:1.4em}
 
 </style>
 </head>
@@ -3090,7 +3095,7 @@ var qrcode = function() {
 </script>
 <script>
 {
-const APPV="1798615612";
+const APPV="1798616059";
 /* ===================== RÉGLAGES ===================== */
 const LIEN_COURT="";
 /* Laisser vide : le QR code reprend automatiquement l'adresse où la page est publiée (GitHub, Forge…) */
@@ -3987,10 +3992,13 @@ function docEmbed(h){let u;try{u=new URL(h,location.href)}catch(e){return null}
   const yt=u.hostname==='youtu.be'?u.pathname.slice(1):/youtube\.com$/.test(u.hostname)?(u.searchParams.get('v')||(u.pathname.match(/\/(?:shorts|embed)\/([^/?]+)/)||[])[1]):null;
   if(yt){const t=parseInt(u.searchParams.get('t')||u.searchParams.get('start')||'0',10)||0;return 'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(yt)+'?autoplay=1&rel=0'+(t?'&start='+t:'')}
   if((u.origin===location.origin||u.protocol==='file:')&&u.pathname===location.pathname)return null;if(!/^https?:$/.test(u.protocol)&&u.protocol!=='file:')return null;return u.href}
+/* Fiches : documents dont le site refuse l'affichage intégré. N'y mettre que ce que l'appli cite déjà. */
+const DOCCARD={'https://www.anses.fr/fr/content/securiser-les-usages-des-reseaux-sociaux-pour-proteger-la-sante-des-adolescents':{t:"Sécuriser les usages des réseaux sociaux pour protéger la santé des adolescents",src:"Anses (Agence nationale de sécurité sanitaire de l'alimentation, de l'environnement et du travail)",d:"2026",p:["Un adolescent sur deux passe entre 2 et 5 h par jour sur un smartphone.","Cité dans l'appli au §2, avec les chiffres CNL/Ipsos 2026 sur le temps d'écran des 7-19 ans."]}};
+function docCard(h){const c=DOCCARD[h.split('#')[0]];if(!c)return null;return `<div class="doccard"><p class="dcsrc">${esc(c.src)} · ${esc(c.d)}</p><h2>${esc(c.t)}</h2><ul>${c.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="dcnote">Le site de l'Anses bloque l'affichage à l'intérieur de l'appli. <a href="${esc(h)}" target="_blank" rel="noopener">Ouvrir le site dans un nouvel onglet ↗</a></p></div>`}
 function closeDoc(){const d=document.getElementById('docov');if(d)d.remove()}
-document.addEventListener('click',e=>{if(!ANIM)return;const a=e.target.closest('a[href]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;const hr=a.getAttribute('href')||'';if(hr.startsWith('#')||a.hasAttribute('download')||/^(mailto|tel|javascript):/i.test(hr))return;const src=docEmbed(hr);if(!src)return;
+document.addEventListener('click',e=>{if(!ANIM)return;const a=e.target.closest('a[href]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||a.closest('#docov')||a.dataset.newtab!=null)return;const hr=a.getAttribute('href')||'';if(hr.startsWith('#')||a.hasAttribute('download')||/^(mailto|tel|javascript):/i.test(hr))return;const src=docEmbed(hr);if(!src)return;
   e.preventDefault();e.stopPropagation();closeDoc();const d=document.createElement('div');d.id='docov';
-  d.innerHTML=`<div class="docbar"><span>${esc(a.textContent.replace(/\s*↗\s*$/,'').trim()).slice(0,140)}</span><a class="docnew" href="${esc(a.href)}" target="_blank" rel="noopener">Page blanche ? Ouvrir dans un nouvel onglet ↗</a><button class="main" id="docx">✕ Fermer</button></div><iframe src="${esc(src)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`;
+  d.innerHTML=`<div class="docbar"><span>${esc(a.textContent.replace(/\s*↗\s*$/,'').trim()).slice(0,140)}</span><a class="docnew" href="${esc(a.href)}" target="_blank" rel="noopener">Page blanche ? Ouvrir dans un nouvel onglet ↗</a><button class="main" id="docx">✕ Fermer</button></div>${docCard(a.href)||`<iframe src="${esc(src)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`}`;
   document.body.appendChild(d);d.querySelector('#docx').onclick=closeDoc;d.onclick=ev=>{if(ev.target===d)closeDoc()}},true);
 window.addEventListener('keydown',e=>{if(!document.getElementById('docov'))return;if(e.key==='Escape')closeDoc();e.stopImmediatePropagation();e.preventDefault()},true);
 
