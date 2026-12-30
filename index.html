@@ -770,6 +770,28 @@ body.part .qcmb .choice button .lt{flex:none}
 #docov .doccard .dcsrc{font-size:.8em;color:#5b6478;margin:0}
 #docov .doccard li{margin:.4em 0}
 #docov .doccard .dcnote{font-size:.7em;color:#5b6478;margin-top:1.4em}
+.chain{list-style:none;margin:.4em 0;padding:0;display:flex;flex-direction:column;align-items:stretch;gap:2px}
+.chain li{background:var(--soft,#eef4fb);border:2px solid #2f6db5;border-radius:12px;padding:.35em .7em;font-weight:600}
+.chain li.charr{background:none;border:0;text-align:center;color:#2f6db5;font-size:1.3em;padding:0;line-height:1}
+.chain li.loop{font-size:.85em;font-weight:600}
+.chain li.good{border-color:#2e9d5b;background:#e7f6ec}.chain li.bad{border-color:#d0573c;background:#fdeee9}
+.chain.big li{font-size:clamp(17px,1.6vw,24px)}
+.chpick button{text-align:left}
+.chctl{gap:10px;flex-wrap:wrap}
+.chstat{display:flex;gap:18px;margin:.4em 0}.chstat div{background:var(--soft,#eef4fb);border-radius:14px;padding:.4em 1em;text-align:center}
+.chstat b{display:block;font-size:2em;color:var(--ink)}.chstat span{font-size:.9em}
+.chbad{font-size:1.05em}.chsrc{font-size:.8em;color:#5b6478}
+.chain.big{flex-direction:row;align-items:center;gap:6px}
+.chain.big li:not(.charr){flex:1;min-width:0;font-size:clamp(15px,1.35vw,21px);padding:.5em .55em;text-align:center}
+.chloop{margin:.3em 0;color:#2f6db5;font-weight:700}
+body:not(.part) .chstat{display:inline-flex}
+body:not(.part) .chstat{display:flex;gap:10px;margin:.2em 0 .5em}
+body:not(.part) .chstat div{display:flex;align-items:baseline;gap:.4em;padding:.2em .8em}
+body:not(.part) .chstat b{display:inline;font-size:1.5em}
+#stage[data-sid=inter] .mod h2{margin:.1em 0 .3em}
+body:not(.part) #stage[data-sid=inter]:has(.chstat){display:grid!important;grid-template-columns:minmax(0,.85fr) minmax(0,1.45fr)!important;align-items:start}
+body:not(.part) #stage[data-sid=inter]:has(.chstat)>*{grid-column:auto!important;grid-row:auto!important}
+body:not(.part) #stage[data-sid=inter] .chain.big li:not(.charr){font-size:clamp(14px,1.2vw,19px);padding:.45em .35em}
 
 </style>
 </head>
@@ -791,7 +813,7 @@ body.part .qcmb .choice button .lt{flex:none}
   <button id="rstall" hidden>Réinitialiser</button>
   <button id="share" hidden title="Touche M">Mode partage</button>
   <button id="fs">Plein écran</button>
-  <span class="credit">Application conçue par Amélie Silvert<br>avec l'aide de l'IA</span>
+  <span class="credit">Application construite par Amélie Silvert<br>et conçue à l'aide de l'IA</span>
 </div>
 <button id="bagbtn" class="bagbtn" hidden aria-label="Ouvrir mon sac">🎒 Mon sac <b id="bagn"></b></button>
 <div id="bagov" class="bagov" hidden></div>
@@ -3095,7 +3117,7 @@ var qrcode = function() {
 </script>
 <script>
 {
-const APPV="1798616186";
+const APPV="1798617899";
 /* ===================== RÉGLAGES ===================== */
 const LIEN_COURT="";
 /* Laisser vide : le QR code reprend automatiquement l'adresse où la page est publiée (GitHub, Forge…) */
@@ -3174,7 +3196,8 @@ const S=[
 {id:"inter",optional:{label:"Activités intercalaires (§11 bis)",min:6},nav:"§11 bis",lieu:L1,t:"Les activités intercalaires",pics:[["guilleray-comprehension.png","Diapositive de Frédéric Guilleray : activités qui favorisent la compréhension profonde (questionner les chaînes causales, questionner les propriétés avec exemples et contre-exemples, produire des tableaux ou schémas comparatifs, transformer un schéma en texte ou un texte en schéma, réaliser des cartes conceptuelles)","Diapositive de Frédéric Guilleray (@sciencesco.com), licence CC BY-NC-ND, reproduite sans modification"]],short:"Remise en cause, Mme Lefèvre se renseigne sur les sciences cognitives et tente l'expérience : transformer pour comprendre.",
  txt:["Piquée par M. Morel, Mme Lefèvre se renseigne le soir même sur les sciences cognitives. Elle découvre les travaux de Frédéric Guilleray et décide de tenter l'expérience dès le lendemain.","Le principe : entre deux apports, de courtes activités obligent chacun à transformer l'information, plutôt qu'à la relire.","À quoi servent-elles ? D'abord, à sortir de l'illusion de maîtrise : chaque élève voit ce qu'il a vraiment compris, ce qui aide à lutter contre le décrochage. Ensuite, l'IA peut aider l'enseignant à générer des exercices pertinents. Enfin, à distance, ces exercices permettent de vérifier la compréhension.","D'après Frédéric Guilleray, qui s'appuie sur Proust, Penser vite ou penser bien ?, Odile Jacob, 2021."],
  links:[["Conférence de Frédéric Guilleray (Podeduc)","https://podeduc.apps.education.fr/video/171336-conference-de-frederic-guilleray-les-sciences-cognitives-au-service-de-laccessibilite-des-apprentissages/"]],
- mod:{type:"poll",id:"inter",q:"Quelle activité intercalaire testeriez-vous demain en classe ?",o:["Transformer un texte en schéma ou en sketchnote","Trouver des exemples et des contre-exemples","Expliquer le lien entre deux notions","Compléter un tableau"]},go:"ludif"},
+ mod:{type:"chain",id:"chinter",q:"Reconstituez le schéma du cerveau prédictif et ses liens causaux",steps:["🧠 Mon modèle interne fait une prédiction","✋ Je réponds (engagement actif)","👀 Je compare ma réponse au retour reçu (feedback)","❌ Je repère mon erreur","🔧 J'ajuste mon modèle"],mix:[3,0,4,2,1],src:"D'après le schéma « Le cerveau prédictif » de Frédéric Guilleray (@sciencesco.com, CC BY-NC-ND), vu au §10 bis."},
+ reveal2:{btn:"Afficher la bonne chaîne",t:"Et si on enlève le retour sur l'erreur ?",txt:"Sans comparaison avec un retour, l'erreur passe inaperçue : le modèle ne s'ajuste pas, et l'élève répète sans progresser. Et sans erreur, il n'y a plus rien à ajuster."},go:"ludif"},
 {id:"ludif",prePic:["quiz-tablette.jpg","Sur la tablette, un quiz de français avec points, série et classement"],sidePic:["jeanne-ludif.jpg","Jeanne sourit devant un quiz en ligne : barre de progression, série de bonnes réponses, points et classement"],noPg:true,joinTxt:"Le jeu est une mécanique, pas un écran.",nav:"§11 ter",lieu:L1,t:"Faut-il forcément ludifier ?",reveal:true,dur:3,defi:{t:"Mme Lefèvre réfléchit",txt:["Le soir, Mme Lefèvre repense à la panne du Kahoot et aux paroles de M. Morel. Ses élèves adorent les quiz… mais apprennent-ils mieux pour autant ?","Faut-il forcément ludifier ? Et forcément avec du numérique ? Répondez à l'oral ou dans le chat."],an:"Laissez répondre, puis révélez.",ph:"Faut-il forcément ludifier ? Et forcément avec du numérique ?",sub:"Répondez à l'oral ou dans le chat.",btn:"Révéler"},txt:["Ludifier, c'est utiliser des mécaniques de jeu : défis, récit, choix, jauges. Pas forcément un écran. La preuve : vous jouez à un livre-jeu depuis le début, et il marcherait aussi sur papier.","Et le jeu ne fait pas tout : l'effet des jeux sérieux sur la motivation est « en moyenne nul » (Cnesco). Sans jeu, le numérique garde de vrais atouts : évaluer, s'entraîner, signaler l'erreur tout de suite."],apport:["Établi : le feedback est l'un des facteurs de réussite « les plus solidement établis », et le numérique y contribue (Tricot et Chesné, Cnesco, 2020, p. 40).","Nuance : le gain reste modéré en moyenne (p. 9), et un retour élaboré est « difficile à mettre en œuvre » (p. 40)."],sideLinks:[["Rapport de synthèse du Cnesco (2020)","https://www.cnesco.fr/wp-content/uploads/2024/07/Cnesco_Numerique_Tricot__Chesne_Rapport_synthese.pdf"]],rc:"Le jeu n'est pas obligatoire ; le retour sur l'erreur, si.",go:"ouv12"},
 {id:"ouv12",nav:"Le CDI",lieu:L2,t:"Au CDI : rechercher à l'ancienne",dur:0.25,noDisc:true,sidePic:["cdi-porte.jpg","La porte vitrée du CDI, avec l'affichette « Portable interdit, livres et sourires bienvenus ! »"],txt:["Sans IA, sans Google et sans téléphone ?"],short:"Au CDI : rechercher à l'ancienne, sans IA, sans Google et sans téléphone ?",go:"p12"},
 {id:"p12",dur:6,n:12,nav:"§12",lieu:L2,t:"Le jackpot",img:IMG_JFK_DEFI,imgAlt:"Une du New York Times datée du lundi 27 janvier 1973, avec une photo de signature des accords de paix de Paris",
@@ -3308,6 +3331,7 @@ async function lightPoll(){if(lpBusy||document.hidden)return;lpBusy=true;try{
   const[n,g]=await Promise.all([getJ('/now'),getJ('/game')]);setIn(['now'],n);setIn(['game'],g);keepMine();live=true;lastUp=Date.now();followNow();
   const s=S[cur],id=s.mod?s.mod.id:s.qcm?s.qcm.id:s.vote?'v'+s.id:null;
   if(id){const[a,rs]=await Promise.all([getJ('/answers/'+id),getJ('/resets')]);setIn(['answers',id],a);setIn(['resets'],rs)}
+  if(s.mod&&s.mod.type==='chain'){const r=await Promise.all(s.mod.steps.map((_,k)=>getJ('/answers/'+s.mod.id+k)));r.forEach((x,k)=>setIn(['answers',s.mod.id+k],x))}
   if(s.vote){const[pw,cl]=await Promise.all([getJ('/answers/pw'+s.id),getJ('/answers/clap'+s.id)]);setIn(['answers','clap'+s.id],cl);setIn(['answers','pw'+s.id],pw);if(pw){setIn(['people'],await getJ('/people'))}}
   if(s.profil||s.memory){const[p,md,pk]=await Promise.all([getJ('/people'),getJ('/memdone'),getJ('/pick')]);setIn(['people'],p);setIn(['memdone'],md);setIn(['pick'],pk)}
   if(s.mod&&s.mod.type==='wall'&&Date.now()-lpItems>20000){lpItems=Date.now();const[it,hd,vt]=await Promise.all([getJ('/items'),getJ('/hidden'),getJ('/votes')]);setIn(['items'],it);setIn(['hidden'],hd);setIn(['votes'],vt)}
@@ -3393,7 +3417,7 @@ let flash=null;
 const optItem=o=>o.pw==='cpe'?'charte':(S[IDX[o.go]]||{}).inv||null;
 function checkAward(){if(ANIM)return;const ra=+get('resets','all')||0;let seen=0;try{seen=+localStorage.getItem('w3-reset')||0}catch(e){}
   if(ra>seen){let old=!!seen;if(!old){const pm=get('people',me);let has=false;try{has=['w3-prof','w3-myinv','w3-myaw','w3-notes','w3-jury','w3-mine'].some(k=>localStorage.getItem(k))}catch(e){}old=has&&!(pm&&(+pm.at||0)>ra)}
-    try{localStorage.setItem('w3-reset',String(ra));if(old){['w3-prof','w3-name','w3-myinv','w3-myaw','w3-notes','w3-cnt','w3-jury','w3-mine','w3-cite'].forEach(k=>localStorage.removeItem(k))}}catch(e){}if(old){myCite='';bagLastN=-1;bagOpen=false;myProf='';myName='';myInv={};myAw={};notes={};meOpen=false}}
+    try{localStorage.setItem('w3-reset',String(ra));if(old){['w3-prof','w3-name','w3-myinv','w3-myaw','w3-notes','w3-cnt','w3-jury','w3-mine','w3-cite','w3-chain'].forEach(k=>localStorage.removeItem(k))}}catch(e){}if(old){myCite='';CHN=[];CHD=false;bagLastN=-1;bagOpen=false;myProf='';myName='';myInv={};myAw={};notes={};meOpen=false}}
   {const s=S[cur],q=s.qcm,g=game();if(q&&g.rev&&g.rev[q.id]&&isOk(q,liveAns(q.id)[me])&&!myAw['q:'+q.id]){myAw['q:'+q.id]=q.item;myInv[q.item]=true;try{localStorage.setItem('w3-myinv',JSON.stringify(myInv));localStorage.setItem('w3-myaw',JSON.stringify(myAw))}catch(e){}}}
   const st=game(),l=st.last;if(!l||!l.from)return;const vs=S[IDX[l.from]];if(!vs||!vs.vote)return;
   const key=l.from+'>'+l.to+'@'+(st.path||[]).length;if(myAw[key]!==undefined){flash=myAw[key]&&S[cur].id===l.to?myAw[key]:null;return}
@@ -3554,8 +3578,34 @@ const clapTot=s=>{const a=get('answers','clap'+s.id)||{},t=since('clap'+s.id);le
 const clapN=s=>{const n=clapTot(s);return n?`<span class="clapc">👏 ${n}</span>`:''};
 const clapBtn=(s,k)=>ANIM||!k||k===me?'':`<div class="ctl"><button class="clapb" data-clap="${esc(s.id)}" ${(CLAP[s.id]||0)>=5?'disabled':''}>👏 Applaudir${CLAP[s.id]?` (${CLAP[s.id]})`:''}</button></div>`;
 function clap(id){const n=Math.min(5,(CLAP[id]||0)+1);CLAP[id]=n;clearTimeout(clapT);clapT=setTimeout(()=>req(`/answers/clap${id}/${me}`,'PUT',{v:n,at:{'.sv':'timestamp'}}),600);render()}
+/* activité « chaîne causale » : chaque téléphone touche les étiquettes dans l'ordre ; une réponse par étape (position 0-4) */
+let CHN=[],CHD=false;try{const x=JSON.parse(localStorage.getItem('w3-chain')||'null');if(x){CHN=x.s||[];CHD=!!x.d}}catch(e){}
+const chOk=()=>CHD&&CHN.length===5&&CHN.every((v,i)=>v===i);
+const chSave=()=>{try{localStorage.setItem('w3-chain',JSON.stringify({s:CHN,d:CHD}))}catch(e){}};
+function chStats(m){const per=m.steps.map((_,k)=>liveAns(m.id+k));const who=Object.keys(per[0]);let ok=0;const bad=m.steps.map(()=>0);
+  who.forEach(w=>{let all=true;m.steps.forEach((_,k)=>{if(per[k][w]!==k){bad[k]++;all=false}});if(all)ok++});
+  let wk=-1,wn=0;bad.forEach((n,k)=>{if(n>wn){wn=n;wk=k}});return{n:who.length,ok,wk,wn}}
+const chArrow='<li class="charr" aria-hidden="true">↓</li>';const chArrowR='<li class="charr" aria-hidden="true">→</li>';
+function chainHTML(s,m){let h=`<p class="tag">Activité intercalaire</p><h2>${esc(m.q)}</h2>`;
+  if(ANIM){const t=chStats(m);h+=`<div class="chstat"><div><b>${t.n}</b><span>chaîne${t.n>1?'s':''} envoyée${t.n>1?'s':''}</span></div><div><b>${t.ok}</b><span>juste${t.ok>1?'s':''}</span></div></div>`;
+    if(r2On(s)){h+=`<ol class="chain big">${m.steps.map((x,i)=>`${i?chArrowR:''}<li>${esc(x)}</li>`).join('')}</ol><p class="chloop">↺ Le modèle ajusté fait une nouvelle prédiction : la boucle recommence.</p>`;
+      if(t.wk>=0)h+=`<p class="chbad">Étape la plus souvent mal placée : <b>${esc(m.steps[t.wk])}</b> (${t.wn} fois)</p>`}
+    else h+=`<p class="note2">Sur les téléphones : toucher les étiquettes dans l'ordre. La bonne chaîne reste masquée.</p>`;
+    return h+`<p class="chsrc">${esc(m.src)}</p>`}
+  const left=m.mix.filter(k=>!CHN.includes(k));
+  h+=`<p class="msg">${CHD?(chOk()?'Bravo, chaîne juste ! 🔗':'Envoyé. Comparez avec la bonne chaîne sur l\'écran partagé.'):'Touchez les étiquettes dans l\'ordre, de la première cause à la dernière.'}</p>`;
+  h+=`<ol class="chain">${CHN.map((k,i)=>`${i?chArrow:''}<li${CHD?` class="${CHN[i]===i?'good':'bad'}"`:''}>${esc(m.steps[k])}</li>`).join('')}</ol>`;
+  if(!CHD&&left.length)h+=`<div class="choice chpick">${left.map(k=>`<button data-chk="${k}">${esc(m.steps[k])}</button>`).join('')}</div>`;
+  h+=`<div class="ctl chctl">${CHN.length&&!CHD?'<button data-chu="1">↶ Annuler</button>':''}${CHN.length?'<button data-chr="1">↺ Recommencer</button>':''}</div>`;
+  return h}
+function chTap(b){const s=S[cur],m=s.mod;if(!m||m.type!=='chain')return false;
+  if(b.dataset.chk!==undefined){const k=+b.dataset.chk;if(CHD||CHN.includes(k))return true;CHN.push(k);
+    if(CHN.length===m.steps.length){CHD=true;CHN.forEach((k,pos)=>{answer(m.id+k,pos);setIn(['answers',m.id+k,me],{v:pos,at:Date.now()})});if(chOk())bagUI()}}
+  else if(b.dataset.chu!==undefined){if(!CHD)CHN.pop()}
+  else if(b.dataset.chr!==undefined){CHN=[];CHD=false}
+  else return false;chSave();render();return true}
 /* badges gagnés en prenant la parole */
-function myBadges(){const r=game().rvk||{},o=[];for(const id in r){const x=r[id];if(x&&x.k===me){o.push({id:'voix'+id,t:'🎤 Grande voix',d:'Vous avez osé prendre la parole devant le groupe.',gold:false});if(x.f)o.push({id:'salle'+id,t:'🏆 A convaincu la salle',d:'Votre intervention a fait changer le vote du groupe.',gold:true})}}return o}
+function myBadges(){const r=game().rvk||{},o=[];for(const id in r){const x=r[id];if(x&&x.k===me){o.push({id:'voix'+id,t:'🎤 Grande voix',d:'Vous avez osé prendre la parole devant le groupe.',gold:false});if(x.f)o.push({id:'salle'+id,t:'🏆 A convaincu la salle',d:'Votre intervention a fait changer le vote du groupe.',gold:true})}}if(chOk())o.push({id:'maillon',t:'🔗 Maillon fort',d:'Vous avez reconstitué la chaîne du cerveau prédictif.',gold:false});return o}
 const paroleReq=s=>{const a=get('answers','pw'+s.id)||{},t=since('pw'+s.id),st=game();let best=null;for(const k in a){const x=ans(a[k]);const p=PIDX[x.v];if(x.at>t&&p&&!st.pw[p]&&(!best||x.at<best.at))best={p,at:x.at}}return best};
 const pwHint=s=>{if(!ANIM||!s.vote)return false;const st=game();return !rvOn(s)&&!paroleReq(s)&&nUsed(st)<2&&PIDX.some(p=>!st.pw[p])};
 const canAsk=s=>{const st=game();return !ANIM&&myProf&&!st.pw[myProf]&&nUsed(st)<2&&!rvOn(s)&&!paroleReq(s)};
@@ -3639,6 +3689,7 @@ function modHTML(s){const m=s.mod;let h=`<section class="mod" aria-live="polite"
   if(s.profil)h+=profilHTML();
   if(s.jury){h+=ANIM?`<div class="apport" style="background:var(--soft);border-radius:14px;padding:12px 16px"><ul style="margin:0;padding-left:18px">${Object.keys(PROFILS).map(k=>`<li><b>${esc(PROFILS[k])}</b> ${esc(s.jury[k])}</li>`).join('')}</ul></div>`
     :`<p class="tag">Votre question de jury</p><h2>${esc(myProf?s.jury[myProf]:'Choisissez votre profil en haut de l\'écran pour voir votre question.')}</h2>`+citeHTML()}
+  if(m.type==='chain')h+=chainHTML(s,m);
   if(m.type==='poll'){const{a}=counts(m.id,m.o.length),my=a[me];h+=`<p class="tag">${s.profil?'La grande question':'Sondage'}</p><h2>${esc(m.q)}</h2>`;
     if(!ANIM)h+=`<div class="choice">${m.o.map((o,i)=>`<button data-ans="${i}" data-pid="${m.id}" aria-pressed="${my===i}">${esc(o)}</button>`).join('')}</div>`;
     if(!ANIM&&m.txtOpt!==undefined&&my===m.txtOpt)h+=`<form class="add" id="add"><input id="inp" maxlength="140" placeholder="Qu'avez-vous vu de bizarre ?" aria-label="Ce que vous avez vu" autocomplete="off"><button id="send" disabled>Envoyer ➤</button></form>`;
@@ -3791,7 +3842,7 @@ function render0(){clearTimeout(rTimer);rTimer=null;const s=S[cur];checkAward();
   else if(s.memory)h=sceneHTML(s)+memoryHTML(s);
   else if(s.merci&&ANIM)h=`<section class="merci"><figure class="pic"><img src="merci.jpg" alt="Merci pour votre attention, à bientôt"><figcaption class="msg">Image générée par IA</figcaption></figure></section>`;else if(s.res)h=(s.merci?'<p class="merci1">Merci et à bientôt !</p>':'')+resHTML();
   else{h=sceneHTML(s)+(scOn(s)?useHTML(s):'');
-    if(!scOn(s))h+=ANIM?`<section class="mod picr">${PR?imgHTML(s)+phHTML(s):''}<div class="ctl"><button class="main" id="bSc">${s.vote?'Passer au vote':s.mod?(s.mod.type==='wall'?(s.mod.cloud?'Passer au nuage de mots':'Passer au mur'):'Passer au sondage'):'Passer à la question'}</button><span class="note2">Touche →</span></div></section>`:'';
+    if(!scOn(s))h+=ANIM?`<section class="mod picr">${PR?imgHTML(s)+phHTML(s):''}<div class="ctl"><button class="main" id="bSc">${s.vote?'Passer au vote':s.mod?(s.mod.type==='wall'?(s.mod.cloud?'Passer au nuage de mots':'Passer au mur'):s.mod.type==='chain'?'🧠 Passer à l\'activité':'Passer au sondage'):'Passer à la question'}</button><span class="note2">Touche →</span></div></section>`:'';
     else if(!zoomed(s))h+=ANIM?`<section class="mod picr"><figure class="pic"><img src="${esc(zst(s).img)}" alt="${esc(zst(s).alt)}"><figcaption class="msg">Image générée par IA</figcaption></figure><div class="ctl"><button class="main" id="bZoom">${esc(zst(s).btn)}</button><span class="note2">Touche →</span></div></section>`:`<section class="mod"><p class="tag">La scène</p><h2>Regardez l'écran partagé.</h2></section>`;
     else if(!opened(s))h+=(s.defi.showMod&&s.mod?modHTML(s):'')+(ANIM?`<section class="mod${PR||s.defi.imgR?' picr':''}${s.wallFirst&&s.mod&&s.vote&&!wallRev(s.mod)?' waitwall':''}">${s.prePic?illHTML({ill:s.prePic}):''}${s.defi.imgR?`<figure class="pic"><img src="${esc(s.defi.img)}" alt="${esc(s.imgAlt||'')}"></figure>`:''}${PR?imgHTML(s)+phHTML(s):''}${s.defi.clues&&revd('cl:'+s.id)?(s.defi.imgR?'':boxesD(s.defi)):(s.wallFirst&&s.mod?'':`<p class="tag">À vous</p><h2 class="askq">${esc(s.defi.ph)}</h2>${s.defi.sub?`<p class="asksub">${esc(s.defi.sub)}</p>`:''}`)}<div class="ctl">${s.defi.clues&&!revd('cl:'+s.id)?`<button class="main" id="bClue">Révéler les indices</button>`:`<button class="main" id="bOpen">${esc(s.defi.btn)}</button>`}<span class="note2">Touche →</span>${(()=>{const op=s.defiOnly&&revd('cl:'+s.id)&&s.go&&S[IDX[s.go]].optional;return op?`<button id="bDoOpt">Si vous avez le temps : ${esc(op.label)}, ≈ ${op.min} min</button>`:''})()}</div></section>`:`<section class="mod"><p class="tag">À vous</p><h2>${esc(s.defi.ph)}</h2>${s.defi.sub?`<p class="asksub">${esc(s.defi.sub)}</p>`:""}${s.defi.count?cntHTML(s):""}</section>`);
     else if(s.vote){if(s.mod&&!s.wallFirst){h+=wallRev(s.mod)?voteHTML(s)+modHTML(s):modHTML(s)}else h+=voteHTML(s)}else if(s.qcm){h+=qcmHTML(s);if(s.mod)h+=modHTML(s)}else if(s.dice)h+=diceHTML(s);else if(s.opt&&!optOn(s)){if(ANIM)h+=`<section class="mod"><p class="tag">Activité facultative</p><h2>${esc(s.opt.label)} · ≈ ${s.opt.min} min</h2><p>${esc(s.opt.txt)}</p><div class="ctl"><button id="bOpt">Lancer l'activité</button></div>${nextHTML(s)}<p class="msg" id="msg"></p></section>`}else if(s.mod||s.jury)h+=modHTML(s);
@@ -3836,6 +3887,7 @@ function next(){if(pgNext())return;if(PREV&&!document.body.classList.contains('l
 function prev(){if(pgPrev())return;if(PREV){if(stageBack(S[cur]))return;if(cur>0){go(cur-1);resetStages(S[cur])}return}if(ANIM&&stageBack(S[cur]))return;const st=game();const p=st.path;const i=p.lastIndexOf(S[cur].id);if(i>0)return go(IDX[p[i-1]]);go(cur-1)}
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tma){if(ANIM&&!PREV)tmAct(b.closest('.tmr').dataset.tm,b.dataset.tma);return}
+  if(b.dataset.chk!==undefined||b.dataset.chu!==undefined||b.dataset.chr!==undefined){chTap(b);return}
   if(b.dataset.ans!==undefined){if(S[cur].vote&&b.dataset.pid==='v'+S[cur].id&&!canVote(S[cur]))return;answer(b.dataset.pid,+b.dataset.ans);setIn(['answers',b.dataset.pid,me],{v:+b.dataset.ans,at:Date.now()});render();return}
   if(b.id==='bPw30'){if(ANIM){const st=game();st.pwt=Object.assign({},st.pwt||{},{[S[cur].id]:Date.now()});saveGame(st)}return}
   if(b.dataset.clap){clap(b.dataset.clap);return}
